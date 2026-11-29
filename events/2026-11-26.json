@@ -399,6 +399,115 @@
           "importance": "minor"
         }
       ]
+    },
+    {
+      "event_id": "ev-20261126-05",
+      "title": "Tencent opens DFly2 for sparse long-context speculative decoding",
+      "title_zh": "Tencent 开源 DFly2 加速稀疏长上下文推理",
+      "category": "ai-engineering",
+      "organization": [
+        "Tencent"
+      ],
+      "published_at": "2026-11-26",
+      "first_seen_at": "2026-11-29T16:59:04Z",
+      "last_updated_at": "2026-11-29T16:59:04Z",
+      "last_reviewed_at": "2026-11-29T16:59:04Z",
+      "source_type": "github",
+      "primary_source": "https://github.com/Tencent/AngelSpec",
+      "secondary_sources": [
+        "https://arxiv.org/abs/2611.34776",
+        "https://huggingface.co/collections/AngelSlim/angelspec"
+      ],
+      "summary_en": "Tencent released DFly2 code, weights and a technical report for speculative decoding on sparse long-context models. The drafter reuses the target model’s KV cache and sparse position selection instead of maintaining its own cache. Publisher tests cover Hy4 Flash, DeepSeek-V4.1-Flash and GLM-5.3-Flash; independent end-to-end reproduction is still missing.",
+      "summary": "Tencent released DFly2 code, weights and a technical report for speculative decoding on sparse long-context models. The drafter reuses the target model’s KV cache and sparse position selection instead of maintaining its own cache. Publisher tests cover Hy4 Flash, DeepSeek-V4.1-Flash and GLM-5.3-Flash; independent end-to-end reproduction is still missing.",
+      "summary_zh": "Tencent 公开 DFly2 的代码、权重与技术报告，用于稀疏长上下文模型的推测解码。draft model 直接复用目标模型的 KV cache 与稀疏位置选择，不再维护自己的上下文缓存。厂商测试覆盖 Hy4 Flash、DeepSeek-V4.1-Flash 与 GLM-5.3-Flash，但尚无独立端到端复现。",
+      "why_it_matters_en": "For teams serving long-context open models, DFly2 may raise decode throughput without changing target outputs or adding another KV cache, but the gain must be measured end to end on the actual concurrency and prompt mix.",
+      "why_it_matters": "For teams serving long-context open models, DFly2 may raise decode throughput without changing target outputs or adding another KV cache, but the gain must be measured end to end on the actual concurrency and prompt mix.",
+      "why_it_matters_zh": "对部署长上下文开放模型的团队来说，DFly2 可能在不改变目标输出、也不增加一份 KV cache 的前提下提高解码吞吐；但收益必须按真实并发与提示组合做端到端测量。",
+      "technical_details": {
+        "architecture": "Block-parallel drafter sharing the target sparse-attention KV cache and top-k indices; no separate drafter KV cache or scoring pass",
+        "targets": "Hy4 Flash, DeepSeek-V4.1-Flash and GLM-5.3-Flash public drafters",
+        "availability": "Apache-2.0 AngelSpec training code, public Hugging Face weights and a 20-page arXiv report",
+        "publisher_results": "10.0%-31.5% more accepted tokens than the stronger baseline on long-context and agentic workloads; 62% and 81% higher DS-V4.1-Flash throughput on two 64K sets at matched per-user decode speed",
+        "runtime_limit": "Uses the project’s vLLM backend; results are publisher-run and production integration remains workload- and hardware-specific",
+        "evidence_limit": "No independent end-to-end reproduction found; speedup differs sharply between decode-only and end-to-end measurements",
+        "time_basis": "The official repository gives the full open-source release date as 2026-11-26 without a time; the paper was submitted 2026-11-25T17:37:49Z. Weekly gap review recovered it outside overlap."
+      },
+      "technical_details_zh": {
+        "架构": "block-parallel draft model，复用目标稀疏注意力的 KV cache 与 top-k 位置；不维护独立 draft cache，也不另跑评分",
+        "目标模型": "Hy4 Flash、DeepSeek-V4.1-Flash 与 GLM-5.3-Flash 的公开 drafters",
+        "可用性": "Apache-2.0 AngelSpec 训练代码、公开 Hugging Face 权重与 20 页 arXiv 报告",
+        "厂商结果": "长上下文与 agent 任务的 accepted tokens 比更强基线高 10.0%–31.5%；在相同单用户解码速度下，两组 64K DS-V4.1-Flash 负载吞吐高 62% 和 81%",
+        "runtime 限制": "使用项目自带 vLLM backend；结果来自发布方，生产集成仍取决于具体负载与硬件",
+        "证据限制": "未找到独立端到端复现；decode-only 与端到端加速幅度差异明显",
+        "时间依据": "官方仓库只给出 2026-11-26 的完整开源日期，没有时分；论文提交于 2026-11-25T17:37:49Z。本周定向补漏在 overlap 外发现。"
+      },
+      "tags": [
+        "speculative-decoding",
+        "long-context",
+        "sparse-attention",
+        "vllm",
+        "open-source"
+      ],
+      "technical_impact": 4,
+      "engineering_value": 4,
+      "adoption_signal": 1,
+      "maturity": 2,
+      "verification_cost": 4,
+      "risk": 2,
+      "recommendation": "TRIAL",
+      "event_fingerprint": "tencent-dfly2-sparse-long-context-speculative-decoding",
+      "late_discovery": true,
+      "short_label_zh": "DFly2",
+      "short_label_en": "DFly2",
+      "next_action_zh": "一天内用公开 DFly2 权重与 AngelSpec vLLM backend 跑 32K–64K 真实负载，对比端到端延迟、吞吐、显存和输出一致性。",
+      "next_action_en": "Within one day, run 32K-64K real workloads with public DFly2 weights and the AngelSpec vLLM backend; compare end-to-end latency, throughput, memory and output equivalence.",
+      "source_ids": [
+        "src-2f0e585c4591d7c1",
+        "src-3509bbc2b0652d84",
+        "src-18bf7b7ae113e756"
+      ],
+      "project_ids": [
+        "dfly2",
+        "hy4"
+      ],
+      "scenario_ids": [
+        "local",
+        "research"
+      ],
+      "evidence_stage": "frontier",
+      "evidence": [
+        {
+          "id": "ev-20261126-05-release-evidence",
+          "claim_zh": "DFly2 的训练代码、三组公开权重与论文已发布；性能数字仍是发布方结果。",
+          "claim_en": "DFly2 training code, three public drafter weights and the paper are released; performance numbers remain publisher-reported.",
+          "source_ids": [
+            "src-2f0e585c4591d7c1",
+            "src-3509bbc2b0652d84",
+            "src-18bf7b7ae113e756"
+          ],
+          "event_ids": [
+            "ev-20261126-05"
+          ],
+          "relation": "support",
+          "verification": "primary artifacts verified; performance not independently reproduced"
+        }
+      ],
+      "changes": [
+        {
+          "id": "ev-20261126-05-release",
+          "kind": "new",
+          "occurred_at": "2026-11-26",
+          "discovered_at": "2026-11-29T16:59:04Z",
+          "summary_zh": "Tencent 完整开放 DFly2 代码、权重与技术报告",
+          "summary_en": "Tencent fully releases DFly2 code, weights and technical report",
+          "evidence_ids": [
+            "ev-20261126-05-release-evidence"
+          ],
+          "historical": false,
+          "importance": "major"
+        }
+      ]
     }
   ]
 }

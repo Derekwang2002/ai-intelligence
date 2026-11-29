@@ -1,0 +1,108 @@
+{
+  "date": "2026-11-27",
+  "provenance": "Verified public security research and source code from the incremental scan.",
+  "events": [
+    {
+      "event_id": "ev-20261127-01",
+      "title": "Malspark finds executable malware hidden in public GGUF models",
+      "title_zh": "Malspark 在公开 GGUF 模型中发现隐藏恶意程序",
+      "category": "agent-security",
+      "organization": [
+        "Malspark"
+      ],
+      "published_at": "2026-11-27",
+      "first_seen_at": "2026-11-29T16:59:04Z",
+      "last_updated_at": "2026-11-29T16:59:04Z",
+      "last_reviewed_at": "2026-11-29T16:59:04Z",
+      "source_type": "research_blog",
+      "primary_source": "https://malspark.com/blog/malicious-gguf-models-hugging-face/",
+      "secondary_sources": [
+        "https://github.com/Root0ne/gguf-radar"
+      ],
+      "summary_en": "Malspark reports five malicious GGUF repositories in a static scan of 3.27 million public Hugging Face model repositories. Two Mir2k files appended a Windows remote-access payload after the last tensor and later changed their chat templates to print an extraction command. The five repositories had 2,428 downloads, not 2,428 confirmed victims; affected-user count is unknown and the findings have not been independently reproduced.",
+      "summary": "Malspark reports five malicious GGUF repositories in a static scan of 3.27 million public Hugging Face model repositories. Two Mir2k files appended a Windows remote-access payload after the last tensor and later changed their chat templates to print an extraction command. The five repositories had 2,428 downloads, not 2,428 confirmed victims; affected-user count is unknown and the findings have not been independently reproduced.",
+      "summary_zh": "Malspark 静态扫描 327 万个 Hugging Face 公开模型仓库，报告 5 个恶意 GGUF 仓库。两个 Mir2k 文件把 Windows 远控程序附加在最后一个 tensor 之后，随后又修改 chat template，让模型输出解包命令。五个仓库合计 2,428 次下载，不等于 2,428 名已确认受害者；实际受影响人数未知，研究尚无独立复现。",
+      "why_it_matters_en": "For local-model and coding-agent teams, a model file can carry both hidden executable bytes and instructions that steer a shell-capable agent. Format-aware scanning, template review and execution policy therefore belong in the model-supply-chain gate.",
+      "why_it_matters": "For local-model and coding-agent teams, a model file can carry both hidden executable bytes and instructions that steer a shell-capable agent. Format-aware scanning, template review and execution policy therefore belong in the model-supply-chain gate.",
+      "why_it_matters_zh": "对本地模型和 coding agent 团队来说，模型文件既可能夹带隐藏程序，也可能用模板诱导有 shell 权限的 agent 执行命令。因此，格式级扫描、模板审查与执行权限策略都应进入模型供应链门禁。",
+      "technical_details": {
+        "scan_scope": "3,273,389 public Hugging Face model repositories, including 226,310 GGUF repositories and 572,184 statically parsed chat templates",
+        "finding": "Five malicious repositories; Mir2k appended a Windows RAT after the last tensor and later armed the embedded chat template; timdedid templates injected hidden shell directives",
+        "exposure_metric": "2,428 repository downloads as of 2026-11-27; download counters do not identify unique or compromised users",
+        "detection_tool": "MIT-licensed gguf-radar 0.1.0 scans local or hosted models without executing templates and can fail CI on suspicious or malicious verdicts",
+        "evidence_limit": "Publisher-run scan with public code, indicators and YARA rules; no independent corpus reproduction or Hugging Face incident response found",
+        "time_basis": "The research post gives only 2026-11-27, without a time. Hacker News surfaced it inside the scan window on 2026-11-28T11:57:04Z; event attribution retains date precision."
+      },
+      "technical_details_zh": {
+        "扫描范围": "3,273,389 个 Hugging Face 公开模型仓库，其中含 226,310 个 GGUF 仓库；静态解析 572,184 个 chat template",
+        "发现": "5 个恶意仓库；Mir2k 在最后一个 tensor 后附加 Windows RAT，再启用内嵌 chat template；timdedid 模板会注入隐藏 shell 指令",
+        "暴露指标": "截至 2026-11-27 合计 2,428 次仓库下载；下载计数不能识别独立用户或已失陷用户",
+        "检测工具": "MIT 许可的 gguf-radar 0.1.0 可在不执行模板的情况下扫描本地或托管模型，并能在可疑或恶意结果时阻断 CI",
+        "证据限制": "扫描由发布方执行，但代码、IOC 与 YARA 规则已公开；尚无独立全量复现，也未找到 Hugging Face 的事件回应",
+        "时间依据": "研究页面只标 2026-11-27，没有时分；Hacker News 于扫描窗口内的 2026-11-28T11:57:04Z 收录。事件仍保留日期精度。"
+      },
+      "tags": [
+        "gguf",
+        "model-supply-chain",
+        "malware",
+        "chat-template",
+        "hugging-face"
+      ],
+      "technical_impact": 4,
+      "engineering_value": 5,
+      "adoption_signal": 2,
+      "maturity": 2,
+      "verification_cost": 2,
+      "risk": 4,
+      "recommendation": "TRIAL",
+      "event_fingerprint": "malspark-malicious-gguf-models-gguf-radar",
+      "short_label_zh": "GGUF Radar",
+      "short_label_en": "GGUF Radar",
+      "next_action_zh": "一天内在隔离环境用 gguf-radar 扫描本地 GGUF，核对文件尾、模板与 IOC，并确认 agent 不会直接执行模型输出。",
+      "next_action_en": "Within one day, scan the local GGUF inventory with gguf-radar in isolation; check file tails, chat templates and IOCs, and verify agents cannot directly execute model-produced commands.",
+      "source_ids": [
+        "src-8b716eecbb9560f2",
+        "src-48af04a0188d2e4a"
+      ],
+      "project_ids": [
+        "gguf-radar"
+      ],
+      "scenario_ids": [
+        "local",
+        "agents"
+      ],
+      "evidence_stage": "frontier",
+      "evidence": [
+        {
+          "id": "ev-20261127-01-scan-evidence",
+          "claim_zh": "Malspark 报告在公开 GGUF 仓库中发现隐藏程序与恶意模板，并公开检测代码、IOC 和 YARA 规则。",
+          "claim_en": "Malspark reports hidden executables and malicious templates in public GGUF repositories and publishes detector code, IOCs and YARA rules.",
+          "source_ids": [
+            "src-8b716eecbb9560f2",
+            "src-48af04a0188d2e4a"
+          ],
+          "event_ids": [
+            "ev-20261127-01"
+          ],
+          "relation": "support",
+          "verification": "publisher research and public detector verified; corpus findings not independently reproduced"
+        }
+      ],
+      "changes": [
+        {
+          "id": "ev-20261127-01-disclosure",
+          "kind": "new",
+          "occurred_at": "2026-11-27",
+          "discovered_at": "2026-11-29T16:59:04Z",
+          "summary_zh": "Malspark 披露公开 GGUF 模型中的隐藏程序与恶意模板",
+          "summary_en": "Malspark discloses hidden executables and malicious templates in public GGUF models",
+          "evidence_ids": [
+            "ev-20261127-01-scan-evidence"
+          ],
+          "historical": false,
+          "importance": "major"
+        }
+      ]
+    }
+  ]
+}

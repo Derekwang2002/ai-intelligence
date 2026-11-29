@@ -873,7 +873,7 @@
         "src-2bd2158312c4d19c",
         "src-b49f2f9239a32873"
       ],
-      "last_reviewed_at": "2026-11-28T17:06:57Z",
+      "last_reviewed_at": "2026-11-29T16:59:04Z",
       "judgment": {
         "recommendation": "TRIAL",
         "judgment_zh": "MCP 生态继续扩大，但 Claude Code 与 LiteLLM 的本轮修复说明 skill 加载、重连和 provider schema 仍需逐部署验证。",
@@ -886,7 +886,7 @@
           "ev-20260917-07",
           "ev-20260814-03"
         ],
-        "reviewed_at": "2026-11-28T17:06:57Z"
+        "reviewed_at": "2026-11-29T16:59:04Z"
       }
     },
     {
@@ -1074,7 +1074,8 @@
       "pattern": "Hy4",
       "event_ids": [
         "ev-20260828-02",
-        "ev-20261116-02"
+        "ev-20261116-02",
+        "ev-20261126-05"
       ],
       "source_ids": [
         "src-f55004a573850a67",
@@ -1082,7 +1083,10 @@
         "src-86501c6c2d3499f2",
         "src-c4d292d2b965e2c3",
         "src-cb45faf5c7c32bcd",
-        "src-364859f834c86602"
+        "src-364859f834c86602",
+        "src-2f0e585c4591d7c1",
+        "src-3509bbc2b0652d84",
+        "src-18bf7b7ae113e756"
       ],
       "current_judgment_event_id": "ev-20261116-02",
       "official_source_ids": [
@@ -1090,19 +1094,23 @@
         "src-87553218d4be0ba9",
         "src-c4d292d2b965e2c3",
         "src-cb45faf5c7c32bcd",
-        "src-364859f834c86602"
+        "src-364859f834c86602",
+        "src-2f0e585c4591d7c1",
+        "src-3509bbc2b0652d84",
+        "src-18bf7b7ae113e756"
       ],
-      "last_reviewed_at": "2026-11-18T17:04:38Z",
+      "last_reviewed_at": "2026-11-29T16:59:04Z",
       "judgment": {
         "recommendation": "TRIAL",
-        "judgment_zh": "HY4 Flash 已开放指令与 base 权重，可自托管和微调；自定义许可、硬件需求与厂商性能仍需验证。",
-        "judgment_en": "HY4 Flash now has instruction and base weights for self-hosting and fine-tuning; custom licensing, hardware needs and vendor performance still need validation.",
-        "next_action_zh": "审查许可，并验证 vLLM 启动、显存、图文工具调用与吞吐。",
-        "next_action_en": "Review the license and test vLLM startup, memory, multimodal tool use and throughput.",
+        "judgment_zh": "HY4 Flash 已开放权重，DFly2 又提供公开 draft model 与训练路径；许可、硬件和厂商加速幅度仍需按真实负载验证。",
+        "judgment_en": "HY4 Flash has public weights, and DFly2 now adds public drafter weights and a training path. Licensing, hardware needs and publisher speedups still require workload-specific validation.",
+        "next_action_zh": "审查许可，并用 DFly2 对 32K–64K 真实负载验证端到端延迟、显存、吞吐与输出一致性。",
+        "next_action_en": "Review the license and validate DFly2 on 32K-64K real workloads for end-to-end latency, memory, throughput and output equivalence.",
         "basis_event_ids": [
-          "ev-20261116-02"
+          "ev-20261116-02",
+          "ev-20261126-05"
         ],
-        "reviewed_at": "2026-11-18T17:04:38Z"
+        "reviewed_at": "2026-11-29T16:59:04Z"
       }
     },
     {
@@ -7338,7 +7346,8 @@
         "src-2bd2158312c4d19c",
         "src-c26bdc217845572f",
         "src-1a9fa9ea3375fe61",
-        "src-b49f2f9239a32873"
+        "src-b49f2f9239a32873",
+        "src-3d7e3ee70bde629c"
       ],
       "current_judgment_event_id": "ev-20260913-01",
       "official_source_ids": [
@@ -7373,19 +7382,20 @@
         "src-2bd2158312c4d19c",
         "src-c26bdc217845572f",
         "src-1a9fa9ea3375fe61",
-        "src-b49f2f9239a32873"
+        "src-b49f2f9239a32873",
+        "src-3d7e3ee70bde629c"
       ],
-      "last_reviewed_at": "2026-11-28T17:06:57Z",
+      "last_reviewed_at": "2026-11-29T16:59:04Z",
       "judgment": {
         "recommendation": "TRIAL",
-        "judgment_zh": "1.108.20 LTS 修复取消流计费、审计查询与异常 tool-call ID。跨 provider 回归面仍大，适合带账单和审计断言的 canary。",
-        "judgment_en": "Version 1.108.20 LTS fixes cancelled-stream billing, audit queries and invalid tool-call IDs. Cross-provider regression risk remains broad, favoring canaries with billing and audit assertions.",
-        "next_action_zh": "一天内取消 OpenAI／Azure 流，并回放旧审计行与异常 tool-call ID，核对 usage、账单和审计结果。",
-        "next_action_en": "Within one day, cancel OpenAI/Azure streams and replay old audit rows plus invalid tool-call IDs; verify usage, billing and audit output.",
+        "judgment_zh": "1.108.21 LTS 修复失败请求费用漏记；跨 provider 计费与审计回归面仍大，适合带预算和账单断言的 canary。",
+        "judgment_en": "Version 1.108.21 LTS fixes failed-request spend undercounting. Cross-provider billing and audit risk remains broad, favoring canaries with budget and chargeback assertions.",
+        "next_action_zh": "一天内构造有计费用量的上游 4xx、5xx 与超时请求，核对 spend log、daily usage、预算和内部计费不再归零。",
+        "next_action_en": "Within one day, send metered upstream 4xx, 5xx and timeout failures; verify spend logs, daily usage, budgets and chargeback no longer zero them.",
         "basis_event_ids": [
           "ev-20260913-01"
         ],
-        "reviewed_at": "2026-11-28T17:06:57Z"
+        "reviewed_at": "2026-11-29T16:59:04Z"
       },
       "changes": []
     },
@@ -11151,9 +11161,79 @@
         ],
         "reviewed_at": "2026-11-28T17:06:57Z"
       }
+    },
+    {
+      "id": "dfly2",
+      "name_zh": "DFly2",
+      "name_en": "DFly2",
+      "type": "infrastructure",
+      "aliases": [
+        "Tencent DFly2"
+      ],
+      "pattern": "DFly2",
+      "event_ids": [
+        "ev-20261126-05"
+      ],
+      "source_ids": [
+        "src-2f0e585c4591d7c1",
+        "src-3509bbc2b0652d84",
+        "src-18bf7b7ae113e756"
+      ],
+      "current_judgment_event_id": "ev-20261126-05",
+      "official_source_ids": [
+        "src-2f0e585c4591d7c1",
+        "src-3509bbc2b0652d84",
+        "src-18bf7b7ae113e756"
+      ],
+      "last_reviewed_at": "2026-11-29T16:59:04Z",
+      "judgment": {
+        "recommendation": "TRIAL",
+        "judgment_zh": "代码、权重和论文均已公开，适合有长上下文稀疏模型负载的团队做一天 POC。性能仍是厂商结果，集成依赖 AngelSpec 的 vLLM backend。",
+        "judgment_en": "Code, weights and the paper are public, supporting a one-day POC for teams serving sparse long-context models. Performance remains publisher-reported and integration depends on the AngelSpec vLLM backend.",
+        "next_action_zh": "一天内用公开 DFly2 权重与 AngelSpec vLLM backend 跑 32K–64K 真实负载，对比端到端延迟、吞吐、显存和输出一致性。",
+        "next_action_en": "Within one day, run 32K-64K real workloads with public DFly2 weights and the AngelSpec vLLM backend; compare end-to-end latency, throughput, memory and output equivalence.",
+        "basis_event_ids": [
+          "ev-20261126-05"
+        ],
+        "reviewed_at": "2026-11-29T16:59:04Z"
+      }
+    },
+    {
+      "id": "gguf-radar",
+      "name_zh": "GGUF Radar",
+      "name_en": "GGUF Radar",
+      "type": "security-tool",
+      "aliases": [
+        "gguf-radar"
+      ],
+      "pattern": "GGUF Radar|gguf-radar",
+      "event_ids": [
+        "ev-20261127-01"
+      ],
+      "source_ids": [
+        "src-8b716eecbb9560f2",
+        "src-48af04a0188d2e4a"
+      ],
+      "current_judgment_event_id": "ev-20261127-01",
+      "official_source_ids": [
+        "src-8b716eecbb9560f2",
+        "src-48af04a0188d2e4a"
+      ],
+      "last_reviewed_at": "2026-11-29T16:59:04Z",
+      "judgment": {
+        "recommendation": "TRIAL",
+        "judgment_zh": "代码与 IOC 已公开，可在隔离环境快速验证；检测覆盖和全量扫描结论仍缺独立复现。",
+        "judgment_en": "Code and IOCs are public and quickly testable in isolation; detector coverage and the corpus findings still lack independent reproduction.",
+        "next_action_zh": "一天内在隔离环境用 gguf-radar 扫描本地 GGUF，核对文件尾、模板与 IOC，并确认 agent 不会直接执行模型输出。",
+        "next_action_en": "Within one day, scan the local GGUF inventory with gguf-radar in isolation; check file tails, chat templates and IOCs, and verify agents cannot directly execute model-produced commands.",
+        "basis_event_ids": [
+          "ev-20261127-01"
+        ],
+        "reviewed_at": "2026-11-29T16:59:04Z"
+      }
     }
   ],
-  "last_updated": "2026-11-29",
-  "total_projects": 310,
-  "last_updated_at": "2026-11-28T17:06:57Z"
+  "last_updated": "2026-11-30",
+  "total_projects": 313,
+  "last_updated_at": "2026-11-29T16:59:04Z"
 }
