@@ -103,6 +103,108 @@
           "importance": "major"
         }
       ]
+    },
+    {
+      "event_id": "ev-20261127-02",
+      "title": "nvdriver claims a Rust replacement for NVIDIA’s Linux kernel driver",
+      "title_zh": "nvdriver 声称可用 Rust 替代 NVIDIA Linux 内核驱动",
+      "category": "infrastructure",
+      "organization": [
+        "QuixiAI"
+      ],
+      "published_at": "2026-11-27T20:42:34Z",
+      "first_seen_at": "2026-11-30T17:06:52Z",
+      "last_updated_at": "2026-11-30T17:06:52Z",
+      "last_reviewed_at": "2026-11-30T17:06:52Z",
+      "source_type": "github",
+      "primary_source": "https://github.com/QuixiAI/nvdriver",
+      "secondary_sources": [],
+      "summary_en": "QuixiAI published nvdriver, a clean-room Rust Linux kernel module that claims compatibility with NVIDIA user-space software and broader GPU controls. The repository reports physical testing only on eight Tesla V100 GPUs; most other architectures are offline-verified or untested. No repository license is declared, and the extensive compatibility and performance claims have no independent reproduction.",
+      "summary": "QuixiAI published nvdriver, a clean-room Rust Linux kernel module that claims compatibility with NVIDIA user-space software and broader GPU controls. The repository reports physical testing only on eight Tesla V100 GPUs; most other architectures are offline-verified or untested. No repository license is declared, and the extensive compatibility and performance claims have no independent reproduction.",
+      "summary_zh": "QuixiAI 发布 nvdriver，声称用 Rust clean-room 实现替代 NVIDIA Linux 内核模块，并兼容现有 NVIDIA 用户态软件、开放更多 GPU 控制。仓库只报告在 8 张 Tesla V100 上做过物理测试；其他大多数架构仅离线验证或尚未测试。仓库没有声明许可证，大量兼容性与性能主张也没有独立复现。",
+      "why_it_matters_en": "For self-hosted GPU teams, a credible alternative kernel driver could change hardware control and lifecycle management. This artifact currently asks operators to replace a privileged kernel component without a usable license or independent validation, so it is not worth deployment effort.",
+      "why_it_matters": "For self-hosted GPU teams, a credible alternative kernel driver could change hardware control and lifecycle management. This artifact currently asks operators to replace a privileged kernel component without a usable license or independent validation, so it is not worth deployment effort.",
+      "why_it_matters_zh": "对自托管 GPU 团队来说，可信的替代内核驱动会改变硬件控制与生命周期管理。但当前产物要求替换高权限内核组件，却没有可用许可证和独立验证，不值得投入部署。",
+      "technical_details": {
+        "repository_created_at": "2026-11-27T20:42:34Z",
+        "implementation": "Rust no_std core with Linux kernel modules",
+        "claimed_compatibility": "Unmodified CUDA, PyTorch, cuDNN, NCCL, llama.cpp and NVIDIA user-space libraries",
+        "physical_test_scope": "Eight Tesla V100-SXM2-32GB GPUs; other listed architectures are mostly offline-verified or awaiting physical tests",
+        "license": "No GitHub repository license declared at review time",
+        "publisher_benchmarks": "Claims 77/77 CUDA parity checks and several V100 throughput improvements versus NVIDIA 580.178.04",
+        "evidence_limit": "Publisher repository only; no independent kernel audit, compatibility reproduction or performance verification found",
+        "time_basis": "GitHub repository created 2026-11-27T20:42:34Z; recall audit surfaced it outside overlap, so it is stored as late discovery."
+      },
+      "technical_details_zh": {
+        "仓库创建时间": "2026-11-27T20:42:34Z",
+        "实现": "Rust no_std 核心与 Linux 内核模块",
+        "声称兼容": "无需修改 CUDA、PyTorch、cuDNN、NCCL、llama.cpp 与 NVIDIA 用户态库",
+        "物理测试范围": "8 张 Tesla V100-SXM2-32GB；其他所列架构大多只做离线验证或等待实机测试",
+        "许可": "复核时 GitHub 仓库未声明许可证",
+        "发布方测试": "声称通过 77/77 项 CUDA parity 检查，并在 V100 上相对 NVIDIA 580.178.04 提升多项吞吐",
+        "证据限制": "只有发布方仓库；未找到独立内核审计、兼容性复现或性能验证",
+        "时间依据": "GitHub 仓库创建于 2026-11-27T20:42:34Z；召回自检在 overlap 外发现，因此按 late discovery 入库。"
+      },
+      "tags": [
+        "gpu-driver",
+        "linux-kernel",
+        "rust",
+        "nvidia",
+        "self-hosting"
+      ],
+      "technical_impact": 4,
+      "engineering_value": 2,
+      "adoption_signal": 2,
+      "maturity": 1,
+      "verification_cost": 5,
+      "risk": 5,
+      "recommendation": "IGNORE",
+      "event_fingerprint": "quixiai-nvdriver-rust-nvidia-kernel-driver",
+      "short_label_zh": "nvdriver",
+      "short_label_en": "nvdriver",
+      "next_action_zh": "当前不要替换生产 GPU 驱动；等许可证明确、第三方内核审计和至少一种非 V100 实机复现后再评估。",
+      "next_action_en": "Do not replace production GPU drivers now; reassess after a clear license, third-party kernel audit and physical reproduction on at least one non-V100 architecture.",
+      "late_discovery": true,
+      "source_ids": [
+        "src-d4afb9e7ceab0894"
+      ],
+      "project_ids": [
+        "nvdriver"
+      ],
+      "scenario_ids": [
+        "local"
+      ],
+      "evidence_stage": "frontier",
+      "evidence": [
+        {
+          "id": "ev-20261127-02-repository-evidence",
+          "claim_zh": "公开仓库包含 Rust 内核驱动源码、构建工具与发布方 V100 测试记录，但未声明许可证。",
+          "claim_en": "The public repository contains Rust kernel-driver source, build tools and publisher V100 test records, but declares no license.",
+          "source_ids": [
+            "src-d4afb9e7ceab0894"
+          ],
+          "event_ids": [
+            "ev-20261127-02"
+          ],
+          "relation": "support",
+          "verification": "repository and metadata verified; compatibility and performance not independently reproduced"
+        }
+      ],
+      "changes": [
+        {
+          "id": "ev-20261127-02-repository",
+          "kind": "new",
+          "occurred_at": "2026-11-27T20:42:34Z",
+          "discovered_at": "2026-11-30T17:06:52Z",
+          "summary_zh": "nvdriver 公开 Rust NVIDIA 内核驱动实验",
+          "summary_en": "nvdriver publishes an experimental Rust NVIDIA kernel driver",
+          "evidence_ids": [
+            "ev-20261127-02-repository-evidence"
+          ],
+          "historical": false,
+          "importance": "major"
+        }
+      ]
     }
   ]
 }

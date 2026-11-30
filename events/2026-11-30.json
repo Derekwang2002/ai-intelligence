@@ -1,0 +1,553 @@
+{
+  "date": "2026-11-30",
+  "provenance": "Incremental run 2026-11-30T17:06:52Z; primary artifacts verified, publisher performance claims bounded.",
+  "events": [
+    {
+      "event_id": "ev-20261130-01",
+      "title": "Mistral releases Clipstral for shared image, video and text retrieval",
+      "title_zh": "Mistral 发布跨图像、视频与文本检索的 Clipstral",
+      "category": "foundation-model",
+      "organization": [
+        "Mistral AI"
+      ],
+      "published_at": "2026-11-30T12:00:18Z",
+      "first_seen_at": "2026-11-30T17:06:52Z",
+      "last_updated_at": "2026-11-30T17:06:52Z",
+      "last_reviewed_at": "2026-11-30T17:06:52Z",
+      "source_type": "official_blog",
+      "primary_source": "https://mistral.ai/news/clipstral",
+      "secondary_sources": [
+        "https://huggingface.co/mistralai/Mistral-Multimodal-Embed-1B",
+        "https://github.com/mistralai/mistral-common"
+      ],
+      "summary_en": "Mistral released Clipstral, a 1.24B open-weight encoder that maps images, video and multilingual text into one 1,024-dimensional embedding space. Apache-2.0 weights and inference code are public, with native-resolution images, up to 16 video frames and arbitrary-length text. The 37-benchmark results are publisher-run and do not establish production retrieval quality.",
+      "summary": "Mistral released Clipstral, a 1.24B open-weight encoder that maps images, video and multilingual text into one 1,024-dimensional embedding space. Apache-2.0 weights and inference code are public, with native-resolution images, up to 16 video frames and arbitrary-length text. The 37-benchmark results are publisher-run and do not establish production retrieval quality.",
+      "summary_zh": "Mistral 发布 Clipstral：一个 12.4 亿参数的开放权重编码器，把图像、视频和多语言文本映射到同一个 1,024 维向量空间。Apache-2.0 权重与推理代码已公开，支持原始分辨率图像、最多 16 帧视频和任意长度文本。37 项 benchmark 均由发布方运行，不能直接代表生产检索效果。",
+      "why_it_matters_en": "For RAG and search teams, one locally deployable encoder can replace separate image, video and text retrieval stacks. The decision depends on domain recall, latency and index cost rather than the publisher average.",
+      "why_it_matters": "For RAG and search teams, one locally deployable encoder can replace separate image, video and text retrieval stacks. The decision depends on domain recall, latency and index cost rather than the publisher average.",
+      "why_it_matters_zh": "对 RAG 与搜索团队来说，一个可本地部署的编码器可以合并图像、视频与文本检索链路。是否采用应看自有数据的召回率、延迟和索引成本，而不是发布方平均分。",
+      "technical_details": {
+        "parameters": "1.24B",
+        "license": "Apache-2.0",
+        "embedding_dimension": 1024,
+        "modalities": "image, video and multilingual text",
+        "video_limit": "up to 16 sampled frames",
+        "publisher_results": "Mean R@1 of 80.2 for image retrieval and 64.0 for video retrieval across the stated benchmark suite",
+        "benchmark_scope": "14 open encoders across 37 benchmarks; publisher protocol",
+        "availability": "Public ungated Hugging Face weights and public inference code; tested on CPU and GPU",
+        "evidence_limit": "No independent reproduction or production-domain evaluation found",
+        "time_basis": "Official Mistral post published 2026-11-30T12:00:18Z inside the strict scan window."
+      },
+      "technical_details_zh": {
+        "参数量": "12.4 亿",
+        "许可": "Apache-2.0",
+        "向量维度": 1024,
+        "模态": "图像、视频与多语言文本",
+        "视频限制": "最多采样 16 帧",
+        "发布方结果": "所列测试中，图像检索平均 R@1 为 80.2，视频检索为 64.0",
+        "评测范围": "14 个开放编码器、37 项 benchmark；由发布方执行",
+        "可用性": "Hugging Face 权重无需申请，推理代码公开；已说明支持 CPU 与 GPU",
+        "证据限制": "尚未找到独立复现或生产领域评测",
+        "时间依据": "Mistral 官方文章发布于 2026-11-30T12:00:18Z，位于严格扫描窗口内。"
+      },
+      "tags": [
+        "multimodal-embedding",
+        "retrieval",
+        "rag",
+        "open-weights",
+        "video"
+      ],
+      "technical_impact": 4,
+      "engineering_value": 4,
+      "adoption_signal": 2,
+      "maturity": 3,
+      "verification_cost": 3,
+      "risk": 2,
+      "recommendation": "TRIAL",
+      "event_fingerprint": "mistral-clipstral-multimodal-embed-1b",
+      "short_label_zh": "Clipstral",
+      "short_label_en": "Clipstral",
+      "next_action_zh": "一天内用公开权重跑一组自有图文与视频检索，比较 Recall@K、端到端延迟、显存和索引体积。",
+      "next_action_en": "Within one day, run the public weights on a representative image-text and video retrieval set; compare Recall@K, end-to-end latency, memory and index size.",
+      "source_ids": [
+        "src-09bd3b0c4b550536",
+        "src-daa05ce902c1b304",
+        "src-607d2d2dc0424c33"
+      ],
+      "project_ids": [
+        "clipstral"
+      ],
+      "scenario_ids": [
+        "local",
+        "rag"
+      ],
+      "evidence_stage": "frontier",
+      "evidence": [
+        {
+          "id": "ev-20261130-01-release-evidence",
+          "claim_zh": "Mistral 公开 Clipstral 的 Apache-2.0 权重、推理代码与发布方评测。",
+          "claim_en": "Mistral publishes Clipstral weights under Apache-2.0, inference code and publisher-run evaluations.",
+          "source_ids": [
+            "src-09bd3b0c4b550536",
+            "src-daa05ce902c1b304",
+            "src-607d2d2dc0424c33"
+          ],
+          "event_ids": [
+            "ev-20261130-01"
+          ],
+          "relation": "support",
+          "verification": "primary artifacts verified; benchmark claims not independently reproduced"
+        }
+      ],
+      "changes": [
+        {
+          "id": "ev-20261130-01-release",
+          "kind": "new",
+          "occurred_at": "2026-11-30T12:00:18Z",
+          "discovered_at": "2026-11-30T17:06:52Z",
+          "summary_zh": "Mistral 公开 Clipstral 权重、代码与多模态检索评测",
+          "summary_en": "Mistral publishes Clipstral weights, code and multimodal retrieval evaluations",
+          "evidence_ids": [
+            "ev-20261130-01-release-evidence"
+          ],
+          "historical": false,
+          "importance": "major"
+        }
+      ]
+    },
+    {
+      "event_id": "ev-20261130-02",
+      "title": "IBM and Hugging Face release Granite Docling V2 for document conversion",
+      "title_zh": "IBM 与 Hugging Face 发布 Granite Docling V2 文档转换模型",
+      "category": "foundation-model",
+      "organization": [
+        "IBM",
+        "Hugging Face"
+      ],
+      "published_at": "2026-11-30T15:10:01Z",
+      "first_seen_at": "2026-11-30T17:06:52Z",
+      "last_updated_at": "2026-11-30T17:06:52Z",
+      "last_reviewed_at": "2026-11-30T17:06:52Z",
+      "source_type": "official_blog",
+      "primary_source": "https://huggingface.co/blog/ibm-granite/granite-docling-v2",
+      "secondary_sources": [
+        "https://huggingface.co/ibm-granite/granite-docling-2b",
+        "https://huggingface.co/ibm-granite/granite-docling-500m",
+        "https://arxiv.org/abs/2611.17316"
+      ],
+      "summary_en": "IBM and Hugging Face released Granite Docling V2 in 500M and 2B sizes for converting document pages into structured DocLang, then Markdown, HTML or JSON. Both models are public under Apache-2.0 and support Transformers; the 2B model also documents vLLM and MLX paths. Accuracy and H100 throughput figures are publisher-run, and handwriting remains weaker than printed documents.",
+      "summary": "IBM and Hugging Face released Granite Docling V2 in 500M and 2B sizes for converting document pages into structured DocLang, then Markdown, HTML or JSON. Both models are public under Apache-2.0 and support Transformers; the 2B model also documents vLLM and MLX paths. Accuracy and H100 throughput figures are publisher-run, and handwriting remains weaker than printed documents.",
+      "summary_zh": "IBM 与 Hugging Face 发布 Granite Docling V2，提供 5 亿和 20 亿参数两个版本，把文档页面转成结构化 DocLang，再导出 Markdown、HTML 或 JSON。两款模型均以 Apache-2.0 公开并支持 Transformers；20 亿版还提供 vLLM 与 MLX 路径。准确率和 H100 吞吐来自发布方，手写文档仍弱于印刷文档。",
+      "why_it_matters_en": "For document RAG teams, the models make layout, tables, formulas and reading order available in a local parsing pipeline. The practical question is whether structured extraction survives the team’s own scans and languages at acceptable cost.",
+      "why_it_matters": "For document RAG teams, the models make layout, tables, formulas and reading order available in a local parsing pipeline. The practical question is whether structured extraction survives the team’s own scans and languages at acceptable cost.",
+      "why_it_matters_zh": "对文档 RAG 团队来说，这两款模型把版面、表格、公式与阅读顺序纳入本地解析链路。真正要验证的是：在自有扫描件和语言上，结构能否保真，成本是否可接受。",
+      "technical_details": {
+        "sizes": "500M and 2B",
+        "license": "Apache-2.0",
+        "outputs": "DocLang with export to Markdown, HTML and JSON",
+        "publisher_accuracy": "2B: 96.5% content 1-NED; 500M: 94.9% across 16,205 pages and nine benchmarks",
+        "publisher_throughput": "About 10 pages/s for 2B with MTP and 18.5 pages/s for 500M with MTP on H100",
+        "runtime": "Transformers for both; vLLM and MLX documented for 2B",
+        "limits": "Printed documents are more accurate than handwriting; figures are publisher-run",
+        "time_basis": "Official Hugging Face/IBM post published 2026-11-30T15:10:01Z inside the strict window."
+      },
+      "technical_details_zh": {
+        "规模": "5 亿与 20 亿参数",
+        "许可": "Apache-2.0",
+        "输出": "DocLang，可导出 Markdown、HTML 与 JSON",
+        "发布方准确率": "20 亿版 content 1-NED 为 96.5%；5 亿版为 94.9%；覆盖 16,205 页和 9 项 benchmark",
+        "发布方吞吐": "H100 上启用 MTP 后，20 亿版约 10 页/秒，5 亿版约 18.5 页/秒",
+        "运行方式": "两款均支持 Transformers；20 亿版另有 vLLM 与 MLX 文档",
+        "限制": "印刷文档准确率高于手写文档；数字由发布方测得",
+        "时间依据": "Hugging Face／IBM 官方文章发布于 2026-11-30T15:10:01Z，位于严格窗口内。"
+      },
+      "tags": [
+        "document-ai",
+        "document-rag",
+        "ocr",
+        "layout",
+        "open-weights"
+      ],
+      "technical_impact": 4,
+      "engineering_value": 5,
+      "adoption_signal": 2,
+      "maturity": 3,
+      "verification_cost": 3,
+      "risk": 2,
+      "recommendation": "TRIAL",
+      "event_fingerprint": "ibm-granite-docling-v2-500m-2b",
+      "short_label_zh": "Granite Docling V2",
+      "short_label_en": "Granite Docling V2",
+      "next_action_zh": "一天内用公开模型解析 50 页自有扫描件，人工核对表格、公式、阅读顺序，并记录页延迟与失败率。",
+      "next_action_en": "Within one day, parse 50 representative scanned pages with the public models; manually score tables, formulas and reading order, and record page latency and failure rate.",
+      "source_ids": [
+        "src-d8ce1ccdf4ac4fcb",
+        "src-15f7ae1fa1a46572",
+        "src-672ca8b95c724070",
+        "src-1263d2e793b61b15"
+      ],
+      "project_ids": [
+        "granite-docling-v2"
+      ],
+      "scenario_ids": [
+        "local",
+        "rag"
+      ],
+      "evidence_stage": "frontier",
+      "evidence": [
+        {
+          "id": "ev-20261130-02-release-evidence",
+          "claim_zh": "IBM 与 Hugging Face 公开两款 Granite Docling V2 模型、运行示例与技术报告。",
+          "claim_en": "IBM and Hugging Face publish two Granite Docling V2 models, runtime examples and a technical report.",
+          "source_ids": [
+            "src-d8ce1ccdf4ac4fcb",
+            "src-15f7ae1fa1a46572",
+            "src-672ca8b95c724070",
+            "src-1263d2e793b61b15"
+          ],
+          "event_ids": [
+            "ev-20261130-02"
+          ],
+          "relation": "support",
+          "verification": "primary artifacts verified; accuracy and throughput not independently reproduced"
+        }
+      ],
+      "changes": [
+        {
+          "id": "ev-20261130-02-release",
+          "kind": "new",
+          "occurred_at": "2026-11-30T15:10:01Z",
+          "discovered_at": "2026-11-30T17:06:52Z",
+          "summary_zh": "Granite Docling V2 公开 5 亿与 20 亿参数模型",
+          "summary_en": "Granite Docling V2 publishes 500M and 2B models",
+          "evidence_ids": [
+            "ev-20261130-02-release-evidence"
+          ],
+          "historical": false,
+          "importance": "major"
+        }
+      ]
+    },
+    {
+      "event_id": "ev-20261130-03",
+      "title": "Ai2 releases the Olmicro family with full training artifacts",
+      "title_zh": "Ai2 发布 Olmicro 系列及完整训练产物",
+      "category": "foundation-model",
+      "organization": [
+        "Ai2"
+      ],
+      "published_at": "2026-11-30T16:17:39Z",
+      "first_seen_at": "2026-11-30T17:06:52Z",
+      "last_updated_at": "2026-11-30T17:06:52Z",
+      "last_reviewed_at": "2026-11-30T17:06:52Z",
+      "source_type": "research_blog",
+      "primary_source": "https://huggingface.co/blog/allenai/olmicro",
+      "secondary_sources": [
+        "https://github.com/allenai/olmo-core",
+        "https://arxiv.org/abs/2611.18101",
+        "https://huggingface.co/collections/allenai/olmicro"
+      ],
+      "summary_en": "Ai2 released five Olmicro base models from 275M to 2.7B parameters with training code, data, 1,707 intermediate checkpoints and evaluation outputs. The hybrid architecture uses recurrent Gated DeltaNet layers for 80% of the stack and full attention for 20%, with a 64K context window. The artifacts are open under Apache-2.0, while the efficiency and quality comparisons remain publisher-run.",
+      "summary": "Ai2 released five Olmicro base models from 275M to 2.7B parameters with training code, data, 1,707 intermediate checkpoints and evaluation outputs. The hybrid architecture uses recurrent Gated DeltaNet layers for 80% of the stack and full attention for 20%, with a 64K context window. The artifacts are open under Apache-2.0, while the efficiency and quality comparisons remain publisher-run.",
+      "summary_zh": "Ai2 发布 5 款 Olmicro 基座模型，参数从 2.75 亿到 27 亿，并公开训练代码、数据、1,707 个中间 checkpoint 与评测结果。模型栈中 80% 使用循环式 Gated DeltaNet，20% 使用完整注意力，上下文窗口为 64K。产物采用 Apache-2.0，但效率与质量对比仍是发布方结果。",
+      "why_it_matters_en": "For teams studying small local models, the unusually complete training trail makes scaling, checkpoint selection and post-training experiments reproducible. It is a research suite, not evidence that the 2.7B model is production-ready.",
+      "why_it_matters": "For teams studying small local models, the unusually complete training trail makes scaling, checkpoint selection and post-training experiments reproducible. It is a research suite, not evidence that the 2.7B model is production-ready.",
+      "why_it_matters_zh": "对研究小型本地模型的团队来说，完整训练轨迹让缩放规律、checkpoint 选择和后训练实验更容易复现。它首先是研究套件，不代表 27 亿版已经适合生产。",
+      "technical_details": {
+        "sizes": "275M, 450M, 810M, 1.4B and 2.7B",
+        "architecture": "80% recurrent Gated DeltaNet layers and 20% full-attention layers",
+        "context_window": "64K tokens",
+        "artifacts": "Training code, data, 1,707 intermediate checkpoints and evaluation results",
+        "license": "Apache-2.0",
+        "publisher_comparison": "2.7B mean OlmoBaseEval 56.5 versus 56.7 for SmolLM3 while using less than half the stated training tokens",
+        "evidence_limit": "Publisher-run comparison; no independent downstream or deployment evaluation found",
+        "time_basis": "Ai2 post published 2026-11-30T16:17:39Z inside the strict scan window."
+      },
+      "technical_details_zh": {
+        "模型规模": "2.75 亿、4.5 亿、8.1 亿、14 亿与 27 亿参数",
+        "架构": "80% 循环式 Gated DeltaNet 层，20% 完整注意力层",
+        "上下文窗口": "64K tokens",
+        "公开产物": "训练代码、数据、1,707 个中间 checkpoint 与评测结果",
+        "许可": "Apache-2.0",
+        "发布方对比": "27 亿版 OlmoBaseEval 平均 56.5；SmolLM3 为 56.7，而前者使用的训练 token 不到其一半",
+        "证据限制": "对比由发布方执行；尚无独立下游或部署评测",
+        "时间依据": "Ai2 文章发布于 2026-11-30T16:17:39Z，位于严格扫描窗口内。"
+      },
+      "tags": [
+        "small-language-model",
+        "hybrid-architecture",
+        "reproducibility",
+        "open-weights",
+        "training-data"
+      ],
+      "technical_impact": 4,
+      "engineering_value": 3,
+      "adoption_signal": 2,
+      "maturity": 2,
+      "verification_cost": 3,
+      "risk": 2,
+      "recommendation": "TRIAL",
+      "event_fingerprint": "ai2-olmicro-open-training-family",
+      "short_label_zh": "Olmicro",
+      "short_label_en": "Olmicro",
+      "next_action_zh": "一天内用公开 checkpoint 复跑一个评测并微调最小模型，核对结果可复现性、显存、吞吐和 64K 退化。",
+      "next_action_en": "Within one day, reproduce one published evaluation and fine-tune the smallest public checkpoint; measure reproducibility, memory, throughput and 64K degradation.",
+      "source_ids": [
+        "src-b0781d4fb6cfd139",
+        "src-6e102a4967e3ee1b",
+        "src-5fa3cdcf5fcde33d",
+        "src-5af5de99f0c23154"
+      ],
+      "project_ids": [
+        "olmicro"
+      ],
+      "scenario_ids": [
+        "local"
+      ],
+      "evidence_stage": "frontier",
+      "evidence": [
+        {
+          "id": "ev-20261130-03-release-evidence",
+          "claim_zh": "Ai2 公开 Olmicro 的五个模型、训练代码、数据与中间 checkpoint。",
+          "claim_en": "Ai2 publishes five Olmicro models, training code, data and intermediate checkpoints.",
+          "source_ids": [
+            "src-b0781d4fb6cfd139",
+            "src-6e102a4967e3ee1b",
+            "src-5fa3cdcf5fcde33d",
+            "src-5af5de99f0c23154"
+          ],
+          "event_ids": [
+            "ev-20261130-03"
+          ],
+          "relation": "support",
+          "verification": "primary artifacts verified; efficiency comparison not independently reproduced"
+        }
+      ],
+      "changes": [
+        {
+          "id": "ev-20261130-03-release",
+          "kind": "new",
+          "occurred_at": "2026-11-30T16:17:39Z",
+          "discovered_at": "2026-11-30T17:06:52Z",
+          "summary_zh": "Ai2 公开 Olmicro 全套训练与评测产物",
+          "summary_en": "Ai2 publishes the complete Olmicro training and evaluation trail",
+          "evidence_ids": [
+            "ev-20261130-03-release-evidence"
+          ],
+          "historical": false,
+          "importance": "major"
+        }
+      ]
+    },
+    {
+      "event_id": "ev-20261130-04",
+      "title": "NVIDIA releases AutoFA to analyze agent failures from execution traces",
+      "title_zh": "NVIDIA 发布 AutoFA，用执行轨迹分析 agent 失败",
+      "category": "ai-engineering",
+      "organization": [
+        "NVIDIA"
+      ],
+      "published_at": "2026-11-30T13:56:10Z",
+      "first_seen_at": "2026-11-30T17:06:52Z",
+      "last_updated_at": "2026-11-30T17:06:52Z",
+      "last_reviewed_at": "2026-11-30T17:06:52Z",
+      "source_type": "official_blog",
+      "primary_source": "https://huggingface.co/blog/nvidia/autofa",
+      "secondary_sources": [
+        "https://github.com/NVIDIA/AutoFA"
+      ],
+      "summary_en": "NVIDIA released AutoFA, a research-preview toolkit that turns agent execution traces into a failure taxonomy, detectors and aggregate reports. The public repository includes examples for NeMo Gym, Harbor, EvalRDL and LiveCodeBench, but requires the user’s own OpenAI-compatible model endpoint and an agent such as Claude Code or Codex. Detectors run outside an OS sandbox, and selected traces may be sent to the configured provider.",
+      "summary": "NVIDIA released AutoFA, a research-preview toolkit that turns agent execution traces into a failure taxonomy, detectors and aggregate reports. The public repository includes examples for NeMo Gym, Harbor, EvalRDL and LiveCodeBench, but requires the user’s own OpenAI-compatible model endpoint and an agent such as Claude Code or Codex. Detectors run outside an OS sandbox, and selected traces may be sent to the configured provider.",
+      "summary_zh": "NVIDIA 发布研究预览版 AutoFA，把 agent 执行轨迹整理成失败分类、检测器和汇总报告。公开仓库包含 NeMo Gym、Harbor、EvalRDL 与 LiveCodeBench 示例，但需要用户自备 OpenAI-compatible 模型端点，并调用 Claude Code 或 Codex。检测器不在操作系统沙箱中运行，选中的轨迹还可能发送给配置的模型服务商。",
+      "why_it_matters_en": "For agent-evaluation teams, AutoFA offers a repeatable way to separate model mistakes, harness faults and grader problems instead of treating every failed score as one bucket. Privacy, false positives and detector execution remain deployment gates.",
+      "why_it_matters": "For agent-evaluation teams, AutoFA offers a repeatable way to separate model mistakes, harness faults and grader problems instead of treating every failed score as one bucket. Privacy, false positives and detector execution remain deployment gates.",
+      "why_it_matters_zh": "对 agent 评测团队来说，AutoFA 能把模型错误、harness 故障和 grader 问题拆开，不再把所有失败分数混成一类。隐私、误报和检测器执行权限仍是使用门槛。",
+      "technical_details": {
+        "stage": "Research preview",
+        "license": "Apache-2.0 for source; documentation, prompts, skills and assets under CC-BY-4.0",
+        "inputs": "NeMo Gym, Harbor and EvalRDL traces; examples include LiveCodeBench",
+        "workflow": "Top-down taxonomy plus bottom-up detector generation, cheating preflight and aggregate metrics",
+        "publisher_evaluation": "4,110 failed attempts; 31 good failure modes versus one baseline; adherence 78–90%, precision 0.75–0.97",
+        "requirements": "User-supplied OpenAI-compatible model endpoint and Claude Code or Codex",
+        "risks": "Selected traces may leave the environment; detector execution is not OS-sandboxed; AI findings may be incomplete or inaccurate",
+        "time_basis": "Official NVIDIA post published 2026-11-30T13:56:10Z inside the strict window."
+      },
+      "technical_details_zh": {
+        "阶段": "研究预览",
+        "许可": "源码 Apache-2.0；文档、prompt、skill 与素材为 CC-BY-4.0",
+        "输入": "NeMo Gym、Harbor 与 EvalRDL 轨迹；示例含 LiveCodeBench",
+        "流程": "自上而下分类与自下而上检测器生成，并做作弊预检和聚合指标",
+        "发布方评测": "4,110 条失败轨迹；得到 31 个 good failure mode，对照为 1 个；遵循率 78–90%，precision 0.75–0.97",
+        "要求": "自备 OpenAI-compatible 模型端点，以及 Claude Code 或 Codex",
+        "风险": "选中轨迹可能离开本地；检测器不在操作系统沙箱中运行；AI 结论可能不完整或不准确",
+        "时间依据": "NVIDIA 官方文章发布于 2026-11-30T13:56:10Z，位于严格窗口内。"
+      },
+      "tags": [
+        "agent-evaluation",
+        "failure-analysis",
+        "execution-traces",
+        "observability",
+        "open-source"
+      ],
+      "technical_impact": 3,
+      "engineering_value": 4,
+      "adoption_signal": 1,
+      "maturity": 2,
+      "verification_cost": 3,
+      "risk": 3,
+      "recommendation": "TRIAL",
+      "event_fingerprint": "nvidia-autofa-agent-failure-analysis",
+      "short_label_zh": "AutoFA",
+      "short_label_en": "AutoFA",
+      "next_action_zh": "一天内只用合成或已授权轨迹跑公开示例，人工复核误报、provider 数据外发、token 成本与检测器权限。",
+      "next_action_en": "Within one day, run the public examples only on synthetic or authorized traces; manually review false positives, provider data egress, token cost and detector privileges.",
+      "source_ids": [
+        "src-08fba4038b5b168c",
+        "src-c8551e47a54cc13a"
+      ],
+      "project_ids": [
+        "autofa"
+      ],
+      "scenario_ids": [
+        "agents"
+      ],
+      "evidence_stage": "frontier",
+      "evidence": [
+        {
+          "id": "ev-20261130-04-release-evidence",
+          "claim_zh": "NVIDIA 公开 AutoFA 源码、示例、风险边界与发布方评测。",
+          "claim_en": "NVIDIA publishes AutoFA source, examples, risk boundaries and a publisher-run evaluation.",
+          "source_ids": [
+            "src-08fba4038b5b168c",
+            "src-c8551e47a54cc13a"
+          ],
+          "event_ids": [
+            "ev-20261130-04"
+          ],
+          "relation": "support",
+          "verification": "primary artifacts verified; evaluation not independently reproduced"
+        }
+      ],
+      "changes": [
+        {
+          "id": "ev-20261130-04-release",
+          "kind": "new",
+          "occurred_at": "2026-11-30T13:56:10Z",
+          "discovered_at": "2026-11-30T17:06:52Z",
+          "summary_zh": "NVIDIA 公开 AutoFA agent 失败分析工具",
+          "summary_en": "NVIDIA publishes the AutoFA agent failure-analysis toolkit",
+          "evidence_ids": [
+            "ev-20261130-04-release-evidence"
+          ],
+          "historical": false,
+          "importance": "major"
+        }
+      ]
+    },
+    {
+      "event_id": "ev-20261130-05",
+      "title": "Microsoft study finds adversarial prompts can recover supposedly unlearned facts",
+      "title_zh": "Microsoft 研究发现对抗提示可恢复部分已遗忘事实",
+      "category": "research",
+      "organization": [
+        "Microsoft Research"
+      ],
+      "published_at": "2026-11-30T17:00:54Z",
+      "first_seen_at": "2026-11-30T17:06:52Z",
+      "last_updated_at": "2026-11-30T17:06:52Z",
+      "last_reviewed_at": "2026-11-30T17:06:52Z",
+      "source_type": "research_blog",
+      "primary_source": "https://www.microsoft.com/en-us/research/blog/can-llms-truly-forget-revealing-unlearning-gaps-through-adversarial-evaluation/",
+      "secondary_sources": [
+        "https://www.microsoft.com/en-us/research/publication/can-llms-truly-forget-revealing-unlearning-gaps-through-adversarial-evaluation/"
+      ],
+      "summary_en": "Microsoft Research evaluated six unlearning methods on Llama-3.2-3B-Instruct and the TOFU dataset of 200 fictitious authors. Four weight-editing methods scored above 0.91 on the standard Forget Quality metric, yet adversarial prompts recovered targeted facts in 72.8–84.3% of cases. The study covers 40 questions and 1,280 responses, uses a small 10-sample human audit, and publishes no code or weights.",
+      "summary": "Microsoft Research evaluated six unlearning methods on Llama-3.2-3B-Instruct and the TOFU dataset of 200 fictitious authors. Four weight-editing methods scored above 0.91 on the standard Forget Quality metric, yet adversarial prompts recovered targeted facts in 72.8–84.3% of cases. The study covers 40 questions and 1,280 responses, uses a small 10-sample human audit, and publishes no code or weights.",
+      "summary_zh": "Microsoft Research 在 Llama-3.2-3B-Instruct 和包含 200 名虚构作者的 TOFU 数据集上评测 6 种 unlearning 方法。4 种改权重方法的标准 Forget Quality 都超过 0.91，但对抗提示仍能在 72.8–84.3% 的案例中恢复目标事实。研究覆盖 40 个问题和 1,280 条回答；人工审计只有 10 个样本，且未公开代码或权重。",
+      "why_it_matters_en": "For teams using machine unlearning for deletion or compliance claims, a clean benchmark score may measure refusal under ordinary prompts rather than removal of the information. Adversarial and multilingual tests should be part of acceptance criteria, but this single controlled study is not a regulatory proof.",
+      "why_it_matters": "For teams using machine unlearning for deletion or compliance claims, a clean benchmark score may measure refusal under ordinary prompts rather than removal of the information. Adversarial and multilingual tests should be part of acceptance criteria, but this single controlled study is not a regulatory proof.",
+      "why_it_matters_zh": "对用 machine unlearning 支撑删除或合规声明的团队来说，普通提示下的高分可能只说明模型学会拒答，不代表信息真的消失。验收应加入对抗与多语言测试，但单项受控研究不能当成监管结论。",
+      "technical_details": {
+        "model": "Llama-3.2-3B-Instruct",
+        "dataset": "TOFU with 200 fictitious authors",
+        "methods": "Six methods; four weight-editing methods highlighted",
+        "sample": "40 targeted questions, eight attack suites and 1,280 responses",
+        "publisher_result": "Clean Forget Quality above 0.91 for four weight-editing methods; adversarial attack success rate 72.8–84.3%",
+        "multilingual_leakage": "2.95% reported",
+        "judge_check": "LLM judge correlation 0.924 with word overlap; human audit matched 7 of 10 binary decisions",
+        "availability": "Publication and research blog only; no public code, weights or callable API found",
+        "time_basis": "Microsoft Research blog published 2026-11-30T17:00:54Z, six minutes before the run start."
+      },
+      "technical_details_zh": {
+        "模型": "Llama-3.2-3B-Instruct",
+        "数据集": "TOFU，包含 200 名虚构作者",
+        "方法": "6 种方法，重点分析 4 种改权重方法",
+        "样本": "40 个目标问题、8 组攻击、1,280 条回答",
+        "发布方结果": "4 种改权重方法的 Forget Quality 超过 0.91；对抗攻击成功率为 72.8–84.3%",
+        "多语言泄漏": "报告值为 2.95%",
+        "评分核对": "LLM judge 与词重叠相关系数为 0.924；10 个样本的人工审计中，二元判断一致 7 个",
+        "可用性": "只有论文与研究博客；未找到公开代码、权重或可调用 API",
+        "时间依据": "Microsoft Research 博客发布于 2026-11-30T17:00:54Z，距本次开始约 6 分钟。"
+      },
+      "tags": [
+        "machine-unlearning",
+        "adversarial-evaluation",
+        "privacy",
+        "benchmark",
+        "model-safety"
+      ],
+      "technical_impact": 3,
+      "engineering_value": 3,
+      "adoption_signal": 1,
+      "maturity": 1,
+      "verification_cost": 4,
+      "risk": 3,
+      "recommendation": "WATCH",
+      "event_fingerprint": "microsoft-adversarial-unlearning-evaluation-tofu",
+      "short_label_zh": "对抗式 unlearning 评测",
+    "short_label_en": "Unlearning study",
+      "next_action_zh": "等待公开代码、更多模型和真实删除场景的独立复现后，再把对抗式 unlearning 评测纳入强制门禁。",
+      "next_action_en": "Reassess after public code and independent replication across more models and real deletion scenarios before making adversarial unlearning evaluation a mandatory gate.",
+      "source_ids": [
+        "src-b87677b6ad6745b1",
+        "src-895b3d05db6f8727"
+      ],
+      "project_ids": [
+        "adversarial-unlearning-eval"
+      ],
+      "scenario_ids": [],
+      "evidence_stage": "frontier",
+      "evidence": [
+        {
+          "id": "ev-20261130-05-study-evidence",
+          "claim_zh": "Microsoft Research 报告标准遗忘指标与对抗恢复之间存在明显差距。",
+          "claim_en": "Microsoft Research reports a large gap between standard forgetting metrics and adversarial recovery.",
+          "source_ids": [
+            "src-b87677b6ad6745b1",
+            "src-895b3d05db6f8727"
+          ],
+          "event_ids": [
+            "ev-20261130-05"
+          ],
+          "relation": "support",
+          "verification": "publisher study reviewed; no public code or independent replication found"
+        }
+      ],
+      "changes": [
+        {
+          "id": "ev-20261130-05-study",
+          "kind": "new",
+          "occurred_at": "2026-11-30T17:00:54Z",
+          "discovered_at": "2026-11-30T17:06:52Z",
+          "summary_zh": "Microsoft 研究显示标准 unlearning 指标可能掩盖事实恢复",
+          "summary_en": "Microsoft study finds standard unlearning metrics can hide fact recovery",
+          "evidence_ids": [
+            "ev-20261130-05-study-evidence"
+          ],
+          "historical": false,
+          "importance": "major"
+        }
+      ]
+    }
+  ]
+}

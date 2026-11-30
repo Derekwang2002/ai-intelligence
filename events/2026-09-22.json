@@ -500,8 +500,8 @@
     },
     {
       "event_id": "ev-20260922-04",
-      "title": "Qwen Code 0.29.0 adds broker failover recovery and VM-staged PR checks",
-      "title_zh": "Qwen Code 0.29.0 增加故障恢复与 VM 验证",
+      "title": "Qwen Code 0.29.1 adds shared workspaces and microVM PR verification",
+      "title_zh": "Qwen Code 0.29.1 增加共享 workspace 与 microVM 验证",
       "category": "developer-tools",
       "organization": [
         "Alibaba",
@@ -509,9 +509,9 @@
       ],
       "published_at": "2026-09-22T15:15:06Z",
       "first_seen_at": "2026-09-24T16:01:46Z",
-      "last_updated_at": "2026-11-28T17:06:57Z",
+      "last_updated_at": "2026-11-30T17:06:52Z",
       "source_type": "release_notes",
-      "primary_source": "https://github.com/QwenLM/qwen-code/releases/tag/v0.29.0",
+      "primary_source": "https://github.com/QwenLM/qwen-code/releases/tag/v0.29.1",
       "secondary_sources": [
         "https://github.com/QwenLM/qwen-code/releases/tag/v0.24.5",
         "https://github.com/QwenLM/qwen-code/releases/tag/v0.24.6",
@@ -541,14 +541,15 @@
         "https://github.com/QwenLM/qwen-code/releases/tag/v0.28.4",
         "https://github.com/QwenLM/qwen-code/releases",
         "https://github.com/QwenLM/qwen-code/releases/tag/v0.28.6",
-        "https://github.com/QwenLM/qwen-code/releases/tag/v0.28.7"
+        "https://github.com/QwenLM/qwen-code/releases/tag/v0.28.7",
+        "https://github.com/QwenLM/qwen-code/releases/tag/v0.29.1"
       ],
-      "summary": "Qwen Code 0.29.0 can resume managed Turns after Broker failover once the surviving Hosted Harness verifies the result and checkpoint. Workspace memory now persists across task worktrees, and PR verification adds fail-closed host probes plus per-round VM staging. These are project release notes and tests, not independent production evidence.",
-      "why_it_matters": "For long-running coding-agent teams, recovery is moving from best-effort restart toward evidence-checked continuation, while untrusted PR execution gains a clearer isolation gate.",
-      "summary_zh": "Qwen Code 0.29.0 可在 Broker 故障转移后恢复托管 Turn，但要先由存活的 Hosted Harness 核对结果与 checkpoint。Workspace memory 现在能跨任务 worktree 保留，PR 验证也加入失败关闭的主机探测和逐轮 VM 暂存。证据来自项目 release notes 与测试，并非独立生产数据。",
-      "summary_en": "Qwen Code 0.29.0 can resume managed Turns after Broker failover once the surviving Hosted Harness verifies the result and checkpoint. Workspace memory now persists across task worktrees, and PR verification adds fail-closed host probes plus per-round VM staging. These are project release notes and tests, not independent production evidence.",
-      "why_it_matters_zh": "对长时程 coding agent 团队来说，恢复正从尽力重启转向基于证据的续跑，不可信 PR 执行也多了一道明确隔离门槛。",
-      "why_it_matters_en": "For long-running coding-agent teams, recovery is moving from best-effort restart toward evidence-checked continuation, while untrusted PR execution gains a clearer isolation gate.",
+      "summary": "Qwen Code 0.29.1 adds opt-in hosted work polling with claims, shared resident external workspaces and automatic write-permission PR runs. Its PR workflows now include multi-round audit and local checks plus microVM verification with a golden root filesystem on Apple VZ/vfkit. These are project release notes and tests, not independent production evidence.",
+      "why_it_matters": "For long-running coding-agent teams, shared work claiming and reusable workspaces move orchestration closer to a persistent worker pool, while microVM checks offer a stronger isolation path for untrusted PRs.",
+      "summary_zh": "Qwen Code 0.29.1 增加可选的托管任务轮询与认领、共享常驻外部 workspace，以及自动执行有写权限的 PR 任务。PR 流程加入多轮审计、本地检查和基于 Apple VZ／vfkit 的 golden rootfs microVM 验证。证据来自项目 release notes 与测试，并非独立生产数据。",
+      "summary_en": "Qwen Code 0.29.1 adds opt-in hosted work polling with claims, shared resident external workspaces and automatic write-permission PR runs. Its PR workflows now include multi-round audit and local checks plus microVM verification with a golden root filesystem on Apple VZ/vfkit. These are project release notes and tests, not independent production evidence.",
+      "why_it_matters_zh": "对长时程 coding agent 团队来说，任务认领和可复用 workspace 让编排更接近持久 worker pool；microVM 则为不可信 PR 提供更强的隔离验证路径。",
+      "why_it_matters_en": "For long-running coding-agent teams, shared work claiming and reusable workspaces move orchestration closer to a persistent worker pool, while microVM checks offer a stronger isolation path for untrusted PRs.",
       "technical_details": {
         "latest_version": "1.0.0-preview.1",
         "availability": "public GitHub release",
@@ -581,7 +582,7 @@
         "update_2026_11_17": "v0.28.0 uses one shared agent loop across headless, TUI and subagents, adds external-workspace execution, managed worktree sessions and cross-session messaging, and hardens transcript and protected-workspace handling.",
         "update_2026_11_21": "v0.28.3 adds managed channels, evidence-settled chat lifecycle, identity-bound ledgers, idle suspension, restart recovery and bounded SSE admission.",
         "time_basis_2026_11_21": "GitHub stable release published 2026-11-21T01:45:48Z.",
-        "stable_version": "0.29.0",
+        "stable_version": "0.29.1",
         "update_2026_11_23": "Local Web Shell artifact library; owner-private runtime state directory; protected persisted tool-output recovery; Autofix terminal-control and bidi sanitization; managed-agent lifecycle fixes",
         "time_basis_2026_11_23": "GitHub release published 2026-11-22T12:04:21Z inside the strict scan window.",
         "update_2026_11_26": "Managed sessions park on approvals, questions and background work, recover after cold harness restarts, default to the event bus, background queued shell work and retry idempotent Web Shell reads.",
@@ -589,7 +590,9 @@
         "update_2026_11_27": "Removed loop detection and tool-call caps; added cross-control-plane takeover, SQL-backed single-use terminal tickets, configurable worktree snapshot retention and per-model effort/context persistence.",
         "time_basis_2026_11_27": "GitHub stable release published 2026-11-26T18:04:26Z, inside the strict scan window.",
         "update_2026_11_29": "Broker failover recovery after result/checkpoint verification; workspace memory across worktrees; fail-closed host probes and per-round VM staging for PR verification.",
-        "time_basis_2026_11_29": "Official GitHub stable release published 2026-11-28T10:00:05Z; desktop release followed at 2026-11-28T11:24:42Z."
+        "time_basis_2026_11_29": "Official GitHub stable release published 2026-11-28T10:00:05Z; desktop release followed at 2026-11-28T11:24:42Z.",
+        "update_2026_12_01": "Opt-in hosted work polling with claims; shared resident external workspaces; automatic write-permission PR runs; multi-round /autofix-pr audits; /verify-pr microVM checks with a golden rootfs on Apple VZ/vfkit.",
+        "time_basis_2026_12_01": "Official GitHub stable release published 2026-11-29T17:43:37Z inside the strict scan window."
       },
       "technical_details_zh": {
         "最新版本": "1.0.0-preview.1",
@@ -622,14 +625,16 @@
         "2026-11-17 更新": "v0.28.0 让 headless、TUI 与 subagent 共用同一套 agent loop，加入外部 workspace 执行、托管 worktree 会话与跨会话消息，并加固 transcript 和受保护 workspace。",
         "2026-11-21 更新": "v0.28.3 加入托管渠道、基于证据的 chat 生命周期、绑定身份的账本、闲置挂起、重启恢复与受限 SSE 准入。",
         "2026-11-21 时间依据": "GitHub 稳定版时间为 2026-11-21T01:45:48Z。",
-        "稳定版本": "0.29.0",
+        "稳定版本": "0.29.1",
         "2026-11-23 更新": "本地 Web Shell artifact library；仅属主可访问的 runtime 状态目录；持久化工具输出恢复保护；Autofix 终端控制字符与双向文本覆盖符清洗；托管 agent 生命周期修复",
         "2026-11-23 时间依据": "GitHub release 发布于 2026-11-22T12:04:21Z，位于严格扫描窗口内。",
         "2026-11-26 更新": "托管会话可在审批、提问与后台任务时暂停，harness 冷启动后恢复；event bus 默认开启；排队 shell 转后台；幂等 Web Shell 读取可重试",
         "2026-11-27 更新": "取消循环检测与工具调用上限；增加跨 control plane 接管、SQL 单次 terminal ticket、可配置 worktree 快照保留，以及按模型保存 effort/上下文设置。",
         "2026-11-27 时间依据": "GitHub 稳定版发布于 2026-11-26T18:04:26Z，位于严格扫描窗口内。",
         "2026-11-29 更新": "核对结果与 checkpoint 后恢复 Broker 故障转移；workspace memory 跨 worktree 保留；PR 验证加入失败关闭主机探测与逐轮 VM 暂存。",
-        "2026-11-29 时间依据": "GitHub 官方稳定版发布于 2026-11-28T10:00:05Z；Desktop 版发布于 2026-11-28T11:24:42Z。"
+        "2026-11-29 时间依据": "GitHub 官方稳定版发布于 2026-11-28T10:00:05Z；Desktop 版发布于 2026-11-28T11:24:42Z。",
+        "2026-12-01 更新": "可选托管任务轮询与认领；共享常驻外部 workspace；自动执行有写权限的 PR 任务；多轮 /autofix-pr 审计；基于 Apple VZ／vfkit golden rootfs 的 /verify-pr microVM 验证。",
+        "2026-12-01 时间依据": "GitHub 官方稳定版发布于 2026-11-29T17:43:37Z，位于严格扫描窗口内。"
       },
       "tags": [
         "qwen-code",
@@ -682,7 +687,8 @@
         "src-51c01b0a9ef73c74",
         "src-cc7c15279b456959",
         "src-3a1fb42fcbe33fb6",
-        "src-dbe1dcd65021a0cd"
+        "src-dbe1dcd65021a0cd",
+        "src-743dcd3273cba29e"
       ],
       "project_ids": [
         "qwen-code"
@@ -1071,6 +1077,19 @@
           ],
           "relation": "support",
           "verification": "verified-primary-source; behavior not independently reproduced"
+        },
+        {
+          "id": "ev-20260922-04-qwen-0-29-1-evidence",
+          "claim_zh": "Qwen Code 0.29.1 增加托管任务认领、共享 workspace 与 microVM PR 验证。",
+          "claim_en": "Qwen Code 0.29.1 adds hosted work claiming, shared workspaces and microVM PR verification.",
+          "source_ids": [
+            "src-743dcd3273cba29e"
+          ],
+          "event_ids": [
+            "ev-20260922-04"
+          ],
+          "relation": "support",
+          "verification": "verified-primary-source; behavior not independently reproduced"
         }
       ],
       "changes": [
@@ -1447,6 +1466,19 @@
           ],
           "historical": false,
           "importance": "major"
+        },
+        {
+          "id": "ev-20260922-04-qwen-0-29-1",
+          "kind": "update",
+          "occurred_at": "2026-11-29T17:43:37Z",
+          "discovered_at": "2026-11-30T17:06:52Z",
+          "summary_zh": "Qwen Code 0.29.1 增加共享 workspace 与 microVM 验证",
+          "summary_en": "Qwen Code 0.29.1 adds shared workspaces and microVM verification",
+          "evidence_ids": [
+            "ev-20260922-04-qwen-0-29-1-evidence"
+          ],
+          "historical": false,
+          "importance": "major"
         }
       ],
       "editorial_pick": {
@@ -1456,11 +1488,11 @@
           "src-5c24af93d6fa5960"
         ]
       },
-      "short_label_zh": "Qwen Code 0.29.0",
-      "short_label_en": "Qwen Code 0.29.0",
-      "next_action_zh": "一天内强制 Broker 故障转移，并在 VM 中跑不可信 PR，核对副作用去重、checkpoint 恢复与隔离失败行为。",
-      "next_action_en": "Within one day, force Broker failover and run an untrusted PR in a VM; verify side-effect deduplication, checkpoint recovery and isolation failure behavior.",
-      "last_reviewed_at": "2026-11-28T17:06:57Z"
+      "short_label_zh": "Qwen Code 0.29.1",
+      "short_label_en": "Qwen Code 0.29.1",
+      "next_action_zh": "一天内让两个 worker 认领同一队列，并用 microVM 跑不可信 PR，核对重复领取、workspace 串扰与隔离失败。",
+      "next_action_en": "Within one day, have two workers claim from one queue and run an untrusted PR in a microVM; test duplicate claims, workspace cross-talk and isolation failure.",
+      "last_reviewed_at": "2026-11-30T17:06:52Z"
     },
     {
       "event_id": "ev-20260922-05",

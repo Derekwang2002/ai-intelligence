@@ -194,7 +194,8 @@
         "src-51c01b0a9ef73c74",
         "src-cc7c15279b456959",
         "src-3a1fb42fcbe33fb6",
-        "src-dbe1dcd65021a0cd"
+        "src-dbe1dcd65021a0cd",
+        "src-743dcd3273cba29e"
       ],
       "current_judgment_event_id": "ev-20260922-04",
       "official_source_ids": [
@@ -229,19 +230,20 @@
         "src-51c01b0a9ef73c74",
         "src-cc7c15279b456959",
         "src-3a1fb42fcbe33fb6",
-        "src-dbe1dcd65021a0cd"
+        "src-dbe1dcd65021a0cd",
+        "src-743dcd3273cba29e"
       ],
-      "last_reviewed_at": "2026-11-28T17:06:57Z",
+      "last_reviewed_at": "2026-11-30T17:06:52Z",
       "judgment": {
         "recommendation": "TRIAL",
-        "judgment_zh": "0.29.0 把托管 Turn 的恢复推进到核对结果与 checkpoint 后续跑，并为不可信 PR 增加 VM 暂存。可靠性与隔离仍只有项目测试，适合受控故障注入。",
-        "judgment_en": "Version 0.29.0 advances managed-Turn recovery to evidence-checked continuation and adds VM staging for untrusted PRs. Reliability and isolation still rely on project tests, favoring controlled fault injection.",
-        "next_action_zh": "一天内强制 Broker 故障转移，并在 VM 中跑不可信 PR，核对副作用去重、checkpoint 恢复与隔离失败行为。",
-        "next_action_en": "Within one day, force Broker failover and run an untrusted PR in a VM; verify side-effect deduplication, checkpoint recovery and isolation failure behavior.",
+        "judgment_zh": "0.29.1 增加队列认领、共享常驻 workspace 与 microVM PR 验证，但调度正确性与隔离仍只有项目证据。",
+        "judgment_en": "Version 0.29.1 adds queue claiming, shared resident workspaces and microVM PR verification, but scheduling correctness and isolation still rely on project evidence.",
+        "next_action_zh": "一天内让两个 worker 认领同一队列，并用 microVM 跑不可信 PR，核对重复领取、workspace 串扰与隔离失败。",
+        "next_action_en": "Within one day, have two workers claim from one queue and run an untrusted PR in a microVM; test duplicate claims, workspace cross-talk and isolation failure.",
         "basis_event_ids": [
           "ev-20260922-04"
         ],
-        "reviewed_at": "2026-11-28T17:06:57Z"
+        "reviewed_at": "2026-11-30T17:06:52Z"
       }
     },
     {
@@ -11231,9 +11233,222 @@
         ],
         "reviewed_at": "2026-11-29T16:59:04Z"
       }
+    },
+    {
+      "id": "clipstral",
+      "name_zh": "Clipstral",
+      "name_en": "Clipstral",
+      "type": "foundation-model",
+      "aliases": [
+        "Clipstral"
+      ],
+      "pattern": "Clipstral",
+      "event_ids": [
+        "ev-20261130-01"
+      ],
+      "source_ids": [
+        "src-09bd3b0c4b550536",
+        "src-daa05ce902c1b304",
+        "src-607d2d2dc0424c33"
+      ],
+      "current_judgment_event_id": "ev-20261130-01",
+      "official_source_ids": [
+        "src-09bd3b0c4b550536",
+        "src-daa05ce902c1b304",
+        "src-607d2d2dc0424c33"
+      ],
+      "last_reviewed_at": "2026-11-30T17:06:52Z",
+      "judgment": {
+        "recommendation": "TRIAL",
+        "judgment_zh": "公开权重和代码已可试，但跨模态检索分数仍是发布方结果。",
+        "judgment_en": "Public weights and code are testable, but cross-modal retrieval scores remain publisher-run.",
+        "next_action_zh": "一天内用公开权重跑一组自有图文与视频检索，比较 Recall@K、端到端延迟、显存和索引体积。",
+        "next_action_en": "Within one day, run the public weights on a representative image-text and video retrieval set; compare Recall@K, end-to-end latency, memory and index size.",
+        "basis_event_ids": [
+          "ev-20261130-01"
+        ],
+        "reviewed_at": "2026-11-30T17:06:52Z"
+      }
+    },
+    {
+      "id": "granite-docling-v2",
+      "name_zh": "Granite Docling V2",
+      "name_en": "Granite Docling V2",
+      "type": "document-model",
+      "aliases": [
+        "Granite Docling V2"
+      ],
+      "pattern": "Granite Docling V2",
+      "event_ids": [
+        "ev-20261130-02"
+      ],
+      "source_ids": [
+        "src-d8ce1ccdf4ac4fcb",
+        "src-15f7ae1fa1a46572",
+        "src-672ca8b95c724070",
+        "src-1263d2e793b61b15"
+      ],
+      "current_judgment_event_id": "ev-20261130-02",
+      "official_source_ids": [
+        "src-d8ce1ccdf4ac4fcb",
+        "src-15f7ae1fa1a46572",
+        "src-672ca8b95c724070",
+        "src-1263d2e793b61b15"
+      ],
+      "last_reviewed_at": "2026-11-30T17:06:52Z",
+      "judgment": {
+        "recommendation": "TRIAL",
+        "judgment_zh": "两档开放模型可直接用于文档解析 POC；准确率、吞吐和手写边界需要自有材料验证。",
+        "judgment_en": "Two open model sizes support a direct document-parsing POC; accuracy, throughput and handwriting limits need local validation.",
+        "next_action_zh": "一天内用公开模型解析 50 页自有扫描件，人工核对表格、公式、阅读顺序，并记录页延迟与失败率。",
+        "next_action_en": "Within one day, parse 50 representative scanned pages with the public models; manually score tables, formulas and reading order, and record page latency and failure rate.",
+        "basis_event_ids": [
+          "ev-20261130-02"
+        ],
+        "reviewed_at": "2026-11-30T17:06:52Z"
+      }
+    },
+    {
+      "id": "olmicro",
+      "name_zh": "Olmicro",
+      "name_en": "Olmicro",
+      "type": "foundation-model",
+      "aliases": [
+        "Olmicro"
+      ],
+      "pattern": "Olmicro",
+      "event_ids": [
+        "ev-20261130-03"
+      ],
+      "source_ids": [
+        "src-b0781d4fb6cfd139",
+        "src-6e102a4967e3ee1b",
+        "src-5fa3cdcf5fcde33d",
+        "src-5af5de99f0c23154"
+      ],
+      "current_judgment_event_id": "ev-20261130-03",
+      "official_source_ids": [
+        "src-b0781d4fb6cfd139",
+        "src-6e102a4967e3ee1b",
+        "src-5fa3cdcf5fcde33d",
+        "src-5af5de99f0c23154"
+      ],
+      "last_reviewed_at": "2026-11-30T17:06:52Z",
+      "judgment": {
+        "recommendation": "TRIAL",
+        "judgment_zh": "训练轨迹公开程度高，适合复现实验；仍是早期基座模型研究套件。",
+        "judgment_en": "The unusually complete training trail supports reproduction, but this remains an early base-model research suite.",
+        "next_action_zh": "一天内用公开 checkpoint 复跑一个评测并微调最小模型，核对结果可复现性、显存、吞吐和 64K 退化。",
+        "next_action_en": "Within one day, reproduce one published evaluation and fine-tune the smallest public checkpoint; measure reproducibility, memory, throughput and 64K degradation.",
+        "basis_event_ids": [
+          "ev-20261130-03"
+        ],
+        "reviewed_at": "2026-11-30T17:06:52Z"
+      }
+    },
+    {
+      "id": "autofa",
+      "name_zh": "AutoFA",
+      "name_en": "AutoFA",
+      "type": "evaluation-tool",
+      "aliases": [
+        "AutoFA"
+      ],
+      "pattern": "AutoFA",
+      "event_ids": [
+        "ev-20261130-04"
+      ],
+      "source_ids": [
+        "src-08fba4038b5b168c",
+        "src-c8551e47a54cc13a"
+      ],
+      "current_judgment_event_id": "ev-20261130-04",
+      "official_source_ids": [
+        "src-08fba4038b5b168c",
+        "src-c8551e47a54cc13a"
+      ],
+      "last_reviewed_at": "2026-11-30T17:06:52Z",
+      "judgment": {
+        "recommendation": "TRIAL",
+        "judgment_zh": "源码与示例已公开，可在授权轨迹上试跑；数据外发、误报和检测器权限必须先审查。",
+        "judgment_en": "Source and examples are public for authorized traces; data egress, false positives and detector privileges need review first.",
+        "next_action_zh": "一天内只用合成或已授权轨迹跑公开示例，人工复核误报、provider 数据外发、token 成本与检测器权限。",
+        "next_action_en": "Within one day, run the public examples only on synthetic or authorized traces; manually review false positives, provider data egress, token cost and detector privileges.",
+        "basis_event_ids": [
+          "ev-20261130-04"
+        ],
+        "reviewed_at": "2026-11-30T17:06:52Z"
+      }
+    },
+    {
+      "id": "adversarial-unlearning-eval",
+      "name_zh": "Adversarial unlearning evaluation",
+      "name_en": "Adversarial unlearning evaluation",
+      "type": "research",
+      "aliases": [
+        "Can LLMs Truly Forget"
+      ],
+      "pattern": "Can LLMs Truly Forget",
+      "event_ids": [
+        "ev-20261130-05"
+      ],
+      "source_ids": [
+        "src-b87677b6ad6745b1",
+        "src-895b3d05db6f8727"
+      ],
+      "current_judgment_event_id": "ev-20261130-05",
+      "official_source_ids": [
+        "src-b87677b6ad6745b1",
+        "src-895b3d05db6f8727"
+      ],
+      "last_reviewed_at": "2026-11-30T17:06:52Z",
+      "judgment": {
+        "recommendation": "WATCH",
+        "judgment_zh": "受控研究提示现有遗忘指标有盲区，但无代码、跨模型复现或真实删除场景。",
+        "judgment_en": "The controlled study exposes a blind spot in forgetting metrics but lacks code, cross-model replication and real deletion scenarios.",
+        "next_action_zh": "等待公开代码、更多模型和真实删除场景的独立复现后，再把对抗式 unlearning 评测纳入强制门禁。",
+        "next_action_en": "Reassess after public code and independent replication across more models and real deletion scenarios before making adversarial unlearning evaluation a mandatory gate.",
+        "basis_event_ids": [
+          "ev-20261130-05"
+        ],
+        "reviewed_at": "2026-11-30T17:06:52Z"
+      }
+    },
+    {
+      "id": "nvdriver",
+      "name_zh": "nvdriver",
+      "name_en": "nvdriver",
+      "type": "infrastructure",
+      "aliases": [
+        "nvdriver",
+        "nvidia_rs.ko"
+      ],
+      "pattern": "nvdriver|nvidia_rs",
+      "event_ids": [
+        "ev-20261127-02"
+      ],
+      "source_ids": [
+        "src-d4afb9e7ceab0894"
+      ],
+      "current_judgment_event_id": "ev-20261127-02",
+      "official_source_ids": [
+        "src-d4afb9e7ceab0894"
+      ],
+      "last_reviewed_at": "2026-11-30T17:06:52Z",
+      "judgment": {
+        "recommendation": "IGNORE",
+        "judgment_zh": "高权限内核组件没有声明许可证，且只有发布方 V100 测试；当前不值得部署。",
+        "judgment_en": "The privileged kernel component has no declared license and only publisher V100 tests; it is not worth deployment now.",
+        "next_action_zh": "当前不要替换生产 GPU 驱动；等许可证明确、第三方内核审计和至少一种非 V100 实机复现后再评估。",
+        "next_action_en": "Do not replace production GPU drivers now; reassess after a clear license, third-party kernel audit and physical reproduction on at least one non-V100 architecture.",
+        "basis_event_ids": [
+          "ev-20261127-02"
+        ],
+        "reviewed_at": "2026-11-30T17:06:52Z"
+      }
     }
   ],
-  "last_updated": "2026-11-30",
-  "total_projects": 313,
-  "last_updated_at": "2026-11-29T16:59:04Z"
+  "last_updated": "2026-12-01",
+  "total_projects": 319,
+  "last_updated_at": "2026-11-30T17:06:52Z"
 }
