@@ -4,8 +4,10 @@
   "events": [
     {
       "first_seen_at": "2026-10-01T16:01:43Z",
-      "last_updated_at": "2026-10-13T16:00:00Z",
-      "secondary_sources": [],
+      "last_updated_at": "2026-12-01T17:27:49Z",
+      "secondary_sources": [
+        "https://cloud.google.com/model-garden/pricing"
+      ],
       "technical_impact": 5,
       "engineering_value": 4,
       "adoption_signal": 3,
@@ -28,10 +30,10 @@
       "published_at": "2026-09-30T20:00:00Z",
       "source_type": "official_blog",
       "primary_source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-argon/",
-      "summary_zh": "Google 已向 AI Studio 和 Gemini API 付费层开发者开放 Gemini 4 Argon，并把它带入 Antigravity、Android Studio、Gemini 应用和 Search。模型支持统一的 1M token 输入输出预算。介绍价仍为每百万输入 2 美元、输出 10 美元，2026 年 11 月 30 日后翻倍。",
-      "summary_en": "Google has opened Gemini 4 Argon to paid-tier developers through AI Studio and the Gemini API, with access also reaching Antigravity, Android Studio, the Gemini app and Search. The model supports a unified one-million-token input-output budget. Introductory pricing remains $2 per million input tokens and $10 output, doubling after November 30, 2026.",
-      "why_it_matters_zh": "对长时程 agent 团队来说，Argon 已从受控预览变成可调用模型，终于可以核对真实任务成功率、漂移和成本。1M token 是输入与输出共用的预算，且价格将在明确日期翻倍，因此试验必须同时记录 token 分布、人工审查和失败恢复。",
-      "why_it_matters_en": "For long-horizon agent teams, Argon has moved from a controlled preview to a callable model, making real task success, drift and cost measurable. The one-million-token limit is a shared input-output budget and pricing doubles on a fixed date, so trials should track token mix, human review and failure recovery together.",
+      "summary_zh": "Gemini 4 Argon 已通过 AI Studio 与 Gemini API 面向付费开发者开放，输入输出合计上限为 100 万 token。全球标准价现为输入每百万 token 4 美元、缓存读取 0.20 美元、输出 20 美元；非全球 endpoint 贵 10%。五折促销 credits 已于 11 月 30 日结束。",
+      "summary_en": "Gemini 4 Argon is available to paid developers through AI Studio and the Gemini API with a unified one-million-token input-output budget. Standard global pricing is now $4 per million input tokens, $0.20 for cache reads and $20 output; non-global pricing is 10% higher. The introductory 50% credit period ended November 30.",
+      "why_it_matters_zh": "对长上下文和 agent 工作负载来说，计划中的涨价现已生效，会直接改变路由和预算计算。已有试验应按标准价重算成本，不再使用促销 credits。",
+      "why_it_matters_en": "For long-context and agent workloads, the scheduled price increase is now effective and directly changes routing and budget calculations. Existing trials should rerun cost projections at standard rates rather than promotional credits.",
       "technical_details": {
         "availability": "paid-tier developers in AI Studio and the Gemini API; Ultra or Pro access also varies across Antigravity, Android Studio, Gemini app and Search",
         "token_limit": "1M unified input-output tokens with a continuation protocol",
@@ -46,7 +48,17 @@
         },
         "vendor_benchmarks": "DeepSWE v1.1 77.9%; AutomationBench 51.3%; CWE-bench v1 68%",
         "controls": "prompt-injection red teaming, chain-of-thought/action monitoring and hardened sandboxes",
-        "time_basis": "Google's official models feed published the availability update at 2026-10-13T16:00:00Z"
+        "time_basis": "Google pricing table states the new rates apply from 2026-12-01; page exposes date precision, not an hourly change timestamp",
+        "standard_global_pricing_from_2026_12_01": {
+          "input_per_million": 4,
+          "cache_read_per_million": 0.2,
+          "output_per_million": 20
+        },
+        "non_global_pricing_from_2026_12_01": {
+          "input_per_million": 4.4,
+          "cache_read_per_million": 0.22,
+          "output_per_million": 22
+        }
       },
       "technical_details_zh": {
         "可用性": "AI Studio 与 Gemini API 付费层开发者可用；Antigravity、Android Studio、Gemini 应用和 Search 分别提供 Ultra 或 Pro 访问",
@@ -62,7 +74,17 @@
         },
         "厂商_benchmark": "DeepSWE v1.1 77.9%；AutomationBench 51.3%；CWE-bench v1 68%",
         "控制措施": "提示注入红队、思维链/动作监控与加固沙箱",
-        "时间依据": "Google 官方 models feed 将可用性更新标为 2026-10-13T16:00:00Z"
+        "时间依据": "Google 定价表注明新价格自 2026-12-01 生效；页面只有日期精度，没有小时级变更时间",
+        "2026-12-01 起全球标准价": {
+          "输入每百万 token": 4,
+          "缓存读取每百万 token": 0.2,
+          "输出每百万 token": 20
+        },
+        "2026-12-01 起非全球价": {
+          "输入每百万 token": 4.4,
+          "缓存读取每百万 token": 0.22,
+          "输出每百万 token": 22
+        }
       },
       "tags": [
         "gemini-4-argon",
@@ -75,17 +97,18 @@
       "event_fingerprint": "google-gemini-4-argon-controlled-preview",
       "source_ids": [
         "src-8a18dee8ca8f941c",
-        "src-ed1be8ea5f53c737"
+        "src-ed1be8ea5f53c737",
+        "src-bcbc3ac943258066"
       ],
       "project_ids": [
         "gemini"
       ],
       "short_label_zh": "Gemini 4 Argon",
       "short_label_en": "Gemini 4 Argon",
-      "next_action_zh": "一天内用固定长时程任务测试成功率、漂移、人工审查、失败恢复和 11 月 30 日前后的总成本。",
-      "next_action_en": "Within one day, test fixed long-horizon tasks for success, drift, human review, failure recovery and total cost before and after November 30 pricing.",
-      "summary": "Google has opened Gemini 4 Argon to paid-tier developers through AI Studio and the Gemini API, with access also reaching Antigravity, Android Studio, the Gemini app and Search. The model supports a unified one-million-token input-output budget. Introductory pricing remains $2 per million input tokens and $10 output, doubling after November 30, 2026.",
-      "why_it_matters": "For long-horizon agent teams, Argon has moved from a controlled preview to a callable model, making real task success, drift and cost measurable. The one-million-token limit is a shared input-output budget and pricing doubles on a fixed date, so trials should track token mix, human review and failure recovery together.",
+      "next_action_zh": "按新标准价重算月度成本，并在路由测试中比较质量、缓存命中率与总价。",
+      "next_action_en": "Recalculate monthly cost at standard rates and compare quality, cache hit rate and total cost in routing tests.",
+      "summary": "Gemini 4 Argon is available to paid developers through AI Studio and the Gemini API with a unified one-million-token input-output budget. Standard global pricing is now $4 per million input tokens, $0.20 for cache reads and $20 output; non-global pricing is 10% higher. The introductory 50% credit period ended November 30.",
+      "why_it_matters": "For long-context and agent workloads, the scheduled price increase is now effective and directly changes routing and budget calculations. Existing trials should rerun cost projections at standard rates rather than promotional credits.",
       "evidence": [
         {
           "id": "ev-20260930-01-release-evidence",
@@ -112,6 +135,19 @@
           ],
           "relation": "support",
           "verification": "verified-primary-source; performance remains vendor-reported"
+        },
+        {
+          "id": "ev-20260930-01-standard-pricing-evidence",
+          "claim_zh": "Google 定价页确认 Gemini 4 Argon 标准价格自 2026-12-01 生效。",
+          "claim_en": "Google pricing confirms Gemini 4 Argon standard rates apply from 2026-12-01.",
+          "source_ids": [
+            "src-bcbc3ac943258066"
+          ],
+          "event_ids": [
+            "ev-20260930-01"
+          ],
+          "relation": "support",
+          "verification": "official pricing verified; page provides date but no hourly change timestamp"
         }
       ],
       "changes": [
@@ -140,8 +176,22 @@
           ],
           "historical": false,
           "importance": "major"
+        },
+        {
+          "id": "ev-20260930-01-standard-pricing-effective",
+          "kind": "update",
+          "occurred_at": "2026-12-01",
+          "discovered_at": "2026-12-01T17:27:49Z",
+          "summary_zh": "Gemini 4 Argon 标准价格正式生效",
+          "summary_en": "Gemini 4 Argon standard pricing takes effect",
+          "evidence_ids": [
+            "ev-20260930-01-standard-pricing-evidence"
+          ],
+          "historical": false,
+          "importance": "major"
         }
-      ]
+      ],
+      "last_reviewed_at": "2026-12-01T17:27:49Z"
     },
     {
       "first_seen_at": "2026-10-01T16:01:43Z",

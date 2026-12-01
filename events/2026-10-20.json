@@ -12,10 +12,13 @@
       ],
       "published_at": "2026-10-20T12:00:22Z",
       "first_seen_at": "2026-10-20T16:04:41Z",
-      "last_updated_at": "2026-10-20T16:04:41Z",
+      "last_updated_at": "2026-12-01T17:27:49Z",
       "source_type": "official_blog",
       "primary_source": "https://mistral.ai/news/voxtral-3/",
-      "secondary_sources": [],
+      "secondary_sources": [
+        "https://mistral.ai/news/voxtral-transcribe-3-tech-deep-dive",
+        "https://github.com/mistralai/asr-multilingual-fleurs-normalizer"
+      ],
       "summary": "Mistral has released Voxtral 3, a speech stack spanning batch and real-time transcription, text-to-speech and a voice-agent SDK. The API is available through European, US and global endpoints. Prices start at $0.0035 per minute for transcription, $0.008 per minute for real-time transcription and $13 per million characters for TTS. Mistral says the family supports more than 50 transcription languages and more than 35 TTS languages; benchmark results are vendor-run.",
       "summary_en": "Mistral has released Voxtral 3, a speech stack spanning batch and real-time transcription, text-to-speech and a voice-agent SDK. The API is available through European, US and global endpoints. Prices start at $0.0035 per minute for transcription, $0.008 per minute for real-time transcription and $13 per million characters for TTS. Mistral says the family supports more than 50 transcription languages and more than 35 TTS languages; benchmark results are vendor-run.",
       "summary_zh": "Mistral 发布 Voxtral 3，覆盖批量与实时转写、TTS 和 voice agent SDK。API 已在欧洲、美国与全球 endpoint 开放。转写起价 0.0035 美元/分钟，实时转写 0.008 美元/分钟，TTS 为每百万字符 13 美元。Mistral 称转写支持 50 多种语言、TTS 支持 35 多种语言；性能结果均由厂商测试。",
@@ -27,14 +30,20 @@
         "pricing": "transcription from $0.0035/min; realtime transcription $0.008/min; TTS $13/1M characters",
         "language_coverage": "50+ transcription languages; 35+ TTS languages and 50+ dialects",
         "evidence_limit": "accuracy, latency and TTS quality comparisons are vendor-run",
-        "time_basis": "official RSS and page metadata publish at 2026-10-20T12:00:22Z"
+        "time_basis": "official RSS and page metadata publish at 2026-10-20T12:00:22Z",
+        "technical_report_2026_12_01": "53 languages; FLEURS tests use about three hours per language; Small and Mini are based on Mistral Small 4 and Ministral 3B; normalizer code is public",
+        "diarization_metric": "Mistral argues cpWER better reflects who-said-what quality than timing-only DER",
+        "realtime_claim": "vendor reports lower false cut-off at sub-second latency than LiveKit Turn Detector v1"
       },
       "technical_details_zh": {
         "可用性": "API 已在欧洲、美国与全球 endpoint 开放；厂商也宣称支持自部署",
         "价格": "转写起价 0.0035 美元/分钟；实时转写 0.008 美元/分钟；TTS 每百万字符 13 美元",
         "语言覆盖": "转写 50 多种语言；TTS 35 多种语言和 50 多种方言",
         "证据限制": "准确率、延迟与 TTS 质量对比均由厂商测试",
-        "时间依据": "官方 RSS 与页面元数据均给出 2026-10-20T12:00:22Z"
+        "时间依据": "官方 RSS 与页面元数据均给出 2026-10-20T12:00:22Z",
+        "2026-12-01 技术报告": "支持 53 种语言；FLEURS 每种语言约 3 小时；Small 与 Mini 分别基于 Mistral Small 4 和 Ministral 3B；normalizer 代码已公开",
+        "说话人分离指标": "Mistral 认为 cpWER 比只看时间的 DER 更能反映“谁说了什么”",
+        "实时主张": "发布方称亚秒延迟下误截断率低于 LiveKit Turn Detector v1"
       },
       "tags": [
         "Voxtral-3",
@@ -53,10 +62,12 @@
       "event_fingerprint": "mistral-voxtral-3-voice-agent-stack",
       "short_label_zh": "Voxtral 3",
       "short_label_en": "Voxtral 3",
-      "next_action_zh": "一天内用 30 段含噪声、口音和行业词汇的真实样本，比较 WER、P95 首音频延迟与整通成本。",
-      "next_action_en": "Within one day, use 30 real samples with noise, accents and domain terms to compare WER, P95 time to first audio and full-call cost.",
+      "next_action_zh": "一天内用 30 段真实音频比较 WER、cpWER、误截断率、P95 延迟与成本。",
+      "next_action_en": "Within one day, use 30 real clips to compare WER, cpWER, false cut-offs, P95 latency and cost.",
       "source_ids": [
-        "src-cb0bf0e1617ea810"
+        "src-cb0bf0e1617ea810",
+        "src-f4a660aad11ca908",
+        "src-89b30399215e6f6b"
       ],
       "project_ids": [
         "mistral-voxtral-3"
@@ -79,6 +90,20 @@
           ],
           "relation": "support",
           "verification": "verified-primary-source; benchmarks are vendor-reported"
+        },
+        {
+          "id": "ev-20261020-01-technical-deep-dive-evidence",
+          "claim_zh": "Mistral 补充 Voxtral 3 架构、评测方法与开源 normalizer；性能仍是厂商结果。",
+          "claim_en": "Mistral adds Voxtral 3 architecture, evaluation methodology and an open normalizer; performance remains vendor-reported.",
+          "source_ids": [
+            "src-f4a660aad11ca908",
+            "src-89b30399215e6f6b"
+          ],
+          "event_ids": [
+            "ev-20261020-01"
+          ],
+          "relation": "support",
+          "verification": "technical methodology verified; performance not independently reproduced"
         }
       ],
       "changes": [
@@ -94,8 +119,22 @@
           ],
           "historical": false,
           "importance": "major"
+        },
+        {
+          "id": "ev-20261020-01-technical-deep-dive",
+          "kind": "update",
+          "occurred_at": "2026-12-01T12:00:23Z",
+          "discovered_at": "2026-12-01T17:27:49Z",
+          "summary_zh": "Voxtral 3 公开多语转写、说话人分离与回合检测方法",
+          "summary_en": "Voxtral 3 publishes multilingual ASR, diarization and turn-detection methods",
+          "evidence_ids": [
+            "ev-20261020-01-technical-deep-dive-evidence"
+          ],
+          "historical": false,
+          "importance": "major"
         }
-      ]
+      ],
+      "last_reviewed_at": "2026-12-01T17:27:49Z"
     },
     {
       "event_id": "ev-20261020-02",

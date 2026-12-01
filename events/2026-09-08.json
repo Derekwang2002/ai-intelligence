@@ -1690,29 +1690,34 @@
       ],
       "published_at": "2026-09-08T11:30:00Z",
       "first_seen_at": "2026-09-11T18:31:48Z",
-      "last_updated_at": "2026-09-11T18:31:48Z",
+      "last_updated_at": "2026-12-01T17:27:49Z",
       "source_type": "official_blog",
       "primary_source": "https://openai.com/index/introducing-chatgpt-images-2-5/",
       "secondary_sources": [
         "https://community.openai.com/t/introducing-gpt-images-2-5-in-the-api-and-chatgpt/1395897",
         "https://developers.openai.com/api/docs/models/gpt-image-2.5-sunburst",
-        "https://vercel.com/changelog/gpt-image-2-5-flare-and-sunburst-now-available-on-ai-gateway"
+        "https://vercel.com/changelog/gpt-image-2-5-flare-and-sunburst-now-available-on-ai-gateway",
+        "https://developers.openai.com/api/docs/models/gpt-image-1.5"
       ],
-      "summary": "OpenAI introduced GPT-Image-2.5 in the API and ChatGPT as two models: Sunburst, its most capable image model (sharper detail, more natural lighting, finer editing control), and Flare, a faster variant with roughly 50% lower latency than GPT Image 2 at the same quality. Official guidance is to default to Flare and switch to Sunburst when precision edits matter. Community reports place the pair first and second on Image Arena (Tier-4 signal), and third-party availability (Vercel AI Gateway, fal.ai, ComfyUI partner nodes) landed within days.",
-      "why_it_matters": "For product teams doing image generation at scale, Flare's latency claim changes the interactive-use calculus (inline generation, agents that render), while Sunburst becomes the quality ceiling to benchmark against. Same-day gateway and workflow-tool availability shows distribution for OpenAI image models now happens within hours.",
-      "summary_zh": "OpenAI 在 API 与 ChatGPT 中推出 GPT-Image-2.5 双模型：Sunburst 为其最强图像模型（细节更锐、光照更自然、编辑控制更细），Flare 为更快档——质量相当、延迟较 GPT Image 2 约低 50%。官方建议默认用 Flare，需要精细编辑时换 Sunburst。社区报告称两模型在 Image Arena 分列前二（Tier-4 信号）；Vercel AI Gateway、fal.ai、ComfyUI 合作节点数日内即上线。",
-      "summary_en": "OpenAI introduced GPT-Image-2.5 in the API and ChatGPT as two models: Sunburst, its most capable image model (sharper detail, more natural lighting, finer editing control), and Flare, a faster variant with roughly 50% lower latency than GPT Image 2 at the same quality. Official guidance is to default to Flare and switch to Sunburst when precision edits matter. Community reports place the pair first and second on Image Arena (Tier-4 signal), and third-party availability (Vercel AI Gateway, fal.ai, ComfyUI partner nodes) landed within days.",
-      "why_it_matters_zh": "对规模化做图像生成的产品团队，Flare 的延迟指标改变了交互式场景（内联生成、需要渲染的 agent）的成本账；Sunburst 则是新的质量上限基准。网关与工作流工具当天可用，说明 OpenAI 图像模型的分发速度已经以小时计。",
-      "why_it_matters_en": "For product teams doing image generation at scale, Flare's latency claim changes the interactive-use calculus (inline generation, agents that render), while Sunburst becomes the quality ceiling to benchmark against. Same-day gateway and workflow-tool availability shows distribution for OpenAI image models now happens within hours.",
+      "summary": "OpenAI now directs image generation and editing users to GPT-Image-2.5 Sunburst or Flare after shutting down GPT Image 1.5 on December 1. Sunburst remains the fidelity tier and Flare the lower-latency default. This is an effective migration deadline, not a new capability release.",
+      "why_it_matters": "For applications still pinned to GPT Image 1.5, requests now require migration rather than optional evaluation. Teams should verify snapshot names, output fidelity and latency before treating the newer line as a drop-in replacement.",
+      "summary_zh": "OpenAI 已于 12 月 1 日关停 GPT Image 1.5，并将图像生成与编辑用户引导到 GPT-Image-2.5 Sunburst 或 Flare。Sunburst 仍主打精细质量，Flare 是低延迟默认选项。这是已生效的迁移截止，不是新能力发布。",
+      "summary_en": "OpenAI now directs image generation and editing users to GPT-Image-2.5 Sunburst or Flare after shutting down GPT Image 1.5 on December 1. Sunburst remains the fidelity tier and Flare the lower-latency default. This is an effective migration deadline, not a new capability release.",
+      "why_it_matters_zh": "对仍固定使用 GPT Image 1.5 的应用来说，现在必须迁移，而不是可选评估。团队应核对 snapshot 名称、输出质量与延迟，不能默认新模型完全兼容。",
+      "why_it_matters_en": "For applications still pinned to GPT Image 1.5, requests now require migration rather than optional evaluation. Teams should verify snapshot names, output fidelity and latency before treating the newer line as a drop-in replacement.",
       "technical_details": {
         "models": "gpt-image-2.5-sunburst (quality/edit-control tier) and gpt-image-2.5-flare (~50% lower latency than GPT Image 2, same quality); guidance: default Flare, Sunburst for precision",
         "availability": "API + ChatGPT (9/8); Vercel AI Gateway, fal.ai, ComfyUI partner nodes within days",
-        "community": "Image Arena #1/#2 per Reddit (Tier-4, unverified)"
+        "community": "Image Arena #1/#2 per Reddit (Tier-4, unverified)",
+        "retirement_2026_12_01": "gpt-image-1.5 and gpt-image-1.5-2025-12-16 shut down; migrate to GPT-Image-2.5 Sunburst or Flare",
+        "time_basis": "OpenAI model page lists shutdown on 2026-12-01 with date precision only"
       },
       "technical_details_zh": {
         "模型": "gpt-image-2.5-sunburst（质量 / 编辑控制档）与 gpt-image-2.5-flare（较 GPT Image 2 延迟约低 50%、质量相当）；官方建议默认 Flare，精细场景用 Sunburst",
         "可用性": "9/8 起 API + ChatGPT；Vercel AI Gateway、fal.ai、ComfyUI 合作节点数日内跟进",
-        "社区": "Reddit 报告称 Image Arena 前二（Tier-4，未独立验证）"
+        "社区": "Reddit 报告称 Image Arena 前二（Tier-4，未独立验证）",
+        "2026-12-01 关停": "gpt-image-1.5 与 gpt-image-1.5-2025-12-16 已关停；迁移到 GPT-Image-2.5 Sunburst 或 Flare",
+        "时间依据": "OpenAI 模型页只给出 2026-12-01 日期精度"
       },
       "tags": [
         "image-generation",
@@ -1732,7 +1737,8 @@
         "src-1dcea8b0f8acab14",
         "src-83ddc97f8b94c016",
         "src-1a9fcf8d6701b480",
-        "src-75debd6f9fb36c57"
+        "src-75debd6f9fb36c57",
+        "src-6ee167afdc604189"
       ],
       "project_ids": [],
       "scenario_ids": [
@@ -1753,6 +1759,19 @@
           ],
           "verification": "historical",
           "relation": "background"
+        },
+        {
+          "id": "ev-20260908-20-gpt-image-1-5-shutdown-evidence",
+          "claim_zh": "OpenAI 模型页确认 GPT Image 1.5 已在 2026-12-01 关停。",
+          "claim_en": "OpenAI model documentation confirms GPT Image 1.5 shut down on 2026-12-01.",
+          "source_ids": [
+            "src-6ee167afdc604189"
+          ],
+          "event_ids": [
+            "ev-20260908-20"
+          ],
+          "relation": "support",
+          "verification": "official model retirement page verified; date precision only"
         }
       ],
       "changes": [
@@ -1767,8 +1786,26 @@
             "ev-20260908-20-evidence-summary"
           ],
           "historical": true
+        },
+        {
+          "id": "ev-20260908-20-gpt-image-1-5-shutdown",
+          "kind": "update",
+          "occurred_at": "2026-12-01",
+          "discovered_at": "2026-12-01T17:27:49Z",
+          "summary_zh": "GPT Image 1.5 关停并要求迁移",
+          "summary_en": "GPT Image 1.5 shuts down and requires migration",
+          "evidence_ids": [
+            "ev-20260908-20-gpt-image-1-5-shutdown-evidence"
+          ],
+          "historical": false,
+          "importance": "major"
         }
-      ]
+      ],
+      "next_action_zh": "立即把固定 1.5 的请求迁移到 Flare 或 Sunburst，并回归 snapshot、质量、延迟与成本。",
+      "next_action_en": "Migrate pinned 1.5 requests to Flare or Sunburst now, regressing snapshots, quality, latency and cost.",
+      "short_label_zh": "GPT-Image-2.5",
+      "short_label_en": "GPT-Image-2.5",
+      "last_reviewed_at": "2026-12-01T17:27:49Z"
     }
   ]
 }

@@ -1,0 +1,846 @@
+{
+  "date": "2026-12-01",
+  "provenance": "Incremental intelligence scan 2026-12-01T17:27:49Z.",
+  "events": [
+    {
+      "event_id": "ev-20261201-01",
+      "title": "Ai2 opens DR Tulu 2 and its simulated research-training stack",
+      "title_zh": "Ai2 开放 DR Tulu 2 及模拟研究训练栈",
+      "category": "ai-agent",
+      "organization": [
+        "Ai2"
+      ],
+      "published_at": "2026-12-01T15:56:55Z",
+      "source_type": "official_blog",
+      "primary_source": "https://huggingface.co/blog/allenai/dr-tulu2",
+      "secondary_sources": [
+        "https://huggingface.co/allenai/DR-Tulu2-4B",
+        "https://github.com/allenai/dr-tulu2",
+        "https://allenai.org/papers/dr-tulu2"
+      ],
+      "summary_en": "Ai2 released the 4B-parameter DR Tulu 2 model, weights, code, data and DR-Anything training framework. DR-Anything builds local search environments and grading criteria from document collections, avoiding live-search calls during reinforcement learning. Ai2 reports strong results across ten research benchmarks, but the comparisons and sim-to-real claim are publisher-run.",
+      "summary_zh": "Ai2 发布 40 亿参数 DR Tulu 2，并开放权重、代码、数据与 DR-Anything 训练框架。DR-Anything 从文档集合构建本地检索环境和评分标准，在强化学习时不再反复调用在线搜索。十项 research benchmark 与“模拟训练可迁移到真实网页”的结论均来自发布方。",
+      "why_it_matters_en": "For teams training domain research agents, the public artifacts make search-environment construction reproducible and can remove a major API-cost bottleneck. The evidence is strong enough for a bounded trial, not a production accuracy claim.",
+      "why_it_matters_zh": "对训练垂直领域 research agent 的团队来说，公开产物让检索环境构建可以复现，也可能去掉一项主要 API 成本。现有证据足以做受控试验，但不能直接证明生产准确率。",
+      "technical_details": {
+        "model": "DR-Tulu2-4B based on Qwen3.5-4B",
+        "artifacts": "weights, code, data, simulated environments and technical report",
+        "training": "128K context and up to 150 tool calls per attempt",
+        "publisher_result": "49.3 average across ten benchmarks; 9.7 points above the strongest open baseline reported by Ai2",
+        "cost_claim": "$17.52 simulated-search construction versus $4,548 live-web search in the reported run",
+        "license": "model card terms must be checked before commercial use",
+        "evidence_limit": "benchmarks, cost comparison and transfer claim are publisher-run",
+        "time_basis": "Hugging Face blog timestamp 2026-12-01T15:56:55Z"
+      },
+      "technical_details_zh": {
+        "模型": "DR-Tulu2-4B，基于 Qwen3.5-4B",
+        "公开产物": "权重、代码、数据、模拟环境与技术报告",
+        "训练": "128K 上下文，每次最多 150 次工具调用",
+        "发布方结果": "十项 benchmark 平均 49.3；Ai2 报告比最强开放基线高 9.7 点",
+        "成本主张": "报告中的模拟检索构建成本 17.52 美元，在线检索为 4,548 美元",
+        "许可": "商业使用前需核对模型卡条款",
+        "证据限制": "benchmark、成本对比和迁移结论均由发布方测试",
+        "时间依据": "Hugging Face 博客时间 2026-12-01T15:56:55Z"
+      },
+      "tags": [
+        "deep-research",
+        "agent",
+        "reinforcement-learning",
+        "open-weight",
+        "search"
+      ],
+      "technical_impact": 4,
+      "engineering_value": 5,
+      "adoption_signal": 2,
+      "maturity": 2,
+      "verification_cost": 3,
+      "risk": 3,
+      "recommendation": "TRIAL",
+      "event_fingerprint": "ai2-dr-tulu-2-dr-anything-release",
+      "short_label_zh": "DR Tulu 2",
+      "short_label_en": "DR Tulu 2",
+      "next_action_zh": "一天内用公开代码在 20 个自有问题上比较召回率、引用正确率、检索成本与基线。",
+      "next_action_en": "Within one day, use the public code on 20 domain questions to compare recall, citation correctness, search cost and the current baseline.",
+      "source_ids": [
+        "src-4429878c784dc5cc",
+        "src-ff7c6a9db274d606",
+        "src-ddfddd40222a680a",
+        "src-1a6818704daa8209"
+      ],
+      "project_ids": [
+        "dr-tulu-2"
+      ],
+      "scenario_ids": [
+        "agents",
+        "models",
+        "local"
+      ],
+      "evidence_stage": "frontier",
+      "evidence": [
+        {
+          "id": "ev-20261201-01-release-evidence",
+          "claim_zh": "Ai2 已开放 DR Tulu 2 的权重、代码、数据与训练环境；效果和成本数字仍是发布方结果。",
+          "claim_en": "Ai2 has released DR Tulu 2 weights, code, data and training environments; performance and cost figures remain publisher-reported.",
+          "source_ids": [
+            "src-4429878c784dc5cc",
+            "src-ff7c6a9db274d606",
+            "src-ddfddd40222a680a",
+            "src-1a6818704daa8209"
+          ],
+          "event_ids": [
+            "ev-20261201-01"
+          ],
+          "relation": "support",
+          "verification": "artifacts verified; results not independently reproduced"
+        }
+      ],
+      "changes": [
+        {
+          "id": "ev-20261201-01-release",
+          "kind": "new",
+          "occurred_at": "2026-12-01T15:56:55Z",
+          "discovered_at": "2026-12-01T17:27:49Z",
+          "summary_zh": "Ai2 开放 DR Tulu 2 与 DR-Anything",
+          "summary_en": "Ai2 opens DR Tulu 2 and DR-Anything",
+          "evidence_ids": [
+            "ev-20261201-01-release-evidence"
+          ],
+          "historical": false,
+          "importance": "major"
+        }
+      ],
+      "first_seen_at": "2026-12-01T17:27:49Z",
+      "last_updated_at": "2026-12-01T17:27:49Z",
+      "summary": "Ai2 released the 4B-parameter DR Tulu 2 model, weights, code, data and DR-Anything training framework. DR-Anything builds local search environments and grading criteria from document collections, avoiding live-search calls during reinforcement learning. Ai2 reports strong results across ten research benchmarks, but the comparisons and sim-to-real claim are publisher-run.",
+      "why_it_matters": "For teams training domain research agents, the public artifacts make search-environment construction reproducible and can remove a major API-cost bottleneck. The evidence is strong enough for a bounded trial, not a production accuracy claim.",
+      "record_origin": "incremental-scan"
+    },
+    {
+      "event_id": "ev-20261201-02",
+      "title": "IBM shows harness changes can triple CUGA multihop success",
+      "title_zh": "IBM 用 harness 改造将 CUGA 多跳成功率提高近三倍",
+      "category": "ai-engineering",
+      "organization": [
+        "IBM"
+      ],
+      "published_at": "2026-12-01T15:50:26Z",
+      "source_type": "research_blog",
+      "primary_source": "https://huggingface.co/blog/ibm-research/cuga-lessons-from-vakra",
+      "secondary_sources": [
+        "https://github.com/cuga-project/cuga-agent",
+        "https://github.com/IBM/vakra"
+      ],
+      "summary_en": "IBM evaluated the open CUGA agent and a LangGraph ReAct baseline on VAKRA with the same GPT-OSS-120B model. Configuration changes to tool selection, task execution and answer formatting raised CUGA multihop success from 19% to 52.8%. The code and benchmark adapters are public, but the reported gains come from IBM’s own evaluation.",
+      "summary_zh": "IBM 用同一 GPT-OSS-120B 模型，在 VAKRA 上比较开放的 CUGA agent 与 LangGraph ReAct 基线。工具选择、任务执行和答案格式等配置改造，把 CUGA 的多跳成功率从 19% 提高到 52.8%。代码与 benchmark adapter 已公开，但增益来自 IBM 自测。",
+      "why_it_matters_en": "For agent builders, this quantifies how much model-constant harness work can change outcomes. It supports testing orchestration before paying for a larger model, while leaving generalization and production reliability open.",
+      "why_it_matters_zh": "对 agent 开发者来说，这项结果量化了不换模型时 harness 工程能改变多少表现。团队可先试验编排层，再决定是否升级大模型；跨任务泛化和生产可靠性仍未证明。",
+      "technical_details": {
+        "model": "GPT-OSS-120B held constant",
+        "benchmark": "VAKRA enterprise-agent benchmark",
+        "publisher_result": "multihop success 19.0% to 52.8%",
+        "changes": "tool selection, multistep execution and answer production exposed as reusable configuration",
+        "artifacts": "CUGA and VAKRA repositories are public",
+        "evidence_limit": "IBM evaluated its own agent and configuration; no independent reproduction yet",
+        "time_basis": "Hugging Face blog timestamp 2026-12-01T15:50:26Z"
+      },
+      "technical_details_zh": {
+        "模型": "固定使用 GPT-OSS-120B",
+        "benchmark": "VAKRA 企业 agent benchmark",
+        "发布方结果": "多跳成功率从 19.0% 升至 52.8%",
+        "改造内容": "工具选择、多步执行与答案生成做成可复用配置",
+        "公开产物": "CUGA 与 VAKRA 仓库已公开",
+        "证据限制": "IBM 自测自家 agent 与配置，尚无独立复现",
+        "时间依据": "Hugging Face 博客时间 2026-12-01T15:50:26Z"
+      },
+      "tags": [
+        "agent",
+        "harness",
+        "evaluation",
+        "tool-use",
+        "open-source"
+      ],
+      "technical_impact": 3,
+      "engineering_value": 5,
+      "adoption_signal": 2,
+      "maturity": 2,
+      "verification_cost": 3,
+      "risk": 2,
+      "recommendation": "TRIAL",
+      "event_fingerprint": "ibm-cuga-vakra-harness-configuration-study",
+      "short_label_zh": "CUGA / VAKRA",
+      "short_label_en": "CUGA / VAKRA",
+      "next_action_zh": "一天内用公开配置重跑一组 VAKRA 任务，记录成功率、token、工具错误与基线差异。",
+      "next_action_en": "Within one day, rerun a VAKRA task slice with the public configuration and record success, tokens, tool errors and baseline deltas.",
+      "source_ids": [
+        "src-167cc122864d48b1",
+        "src-2d15abd8a5757aef",
+        "src-cf692d9b8592a7c9"
+      ],
+      "project_ids": [
+        "cuga"
+      ],
+      "scenario_ids": [
+        "agents",
+        "research"
+      ],
+      "evidence_stage": "frontier",
+      "evidence": [
+        {
+          "id": "ev-20261201-02-study-evidence",
+          "claim_zh": "IBM 公布同模型下的 CUGA harness 对比，并开放实现与 benchmark；结果尚待独立复现。",
+          "claim_en": "IBM reports a same-model CUGA harness comparison and opens the implementation and benchmark; results await independent reproduction.",
+          "source_ids": [
+            "src-167cc122864d48b1",
+            "src-2d15abd8a5757aef",
+            "src-cf692d9b8592a7c9"
+          ],
+          "event_ids": [
+            "ev-20261201-02"
+          ],
+          "relation": "support",
+          "verification": "public artifacts verified; publisher-run evaluation"
+        }
+      ],
+      "changes": [
+        {
+          "id": "ev-20261201-02-study",
+          "kind": "new",
+          "occurred_at": "2026-12-01T15:50:26Z",
+          "discovered_at": "2026-12-01T17:27:49Z",
+          "summary_zh": "IBM 公开 CUGA harness 配置实验",
+          "summary_en": "IBM publishes the CUGA harness configuration study",
+          "evidence_ids": [
+            "ev-20261201-02-study-evidence"
+          ],
+          "historical": false,
+          "importance": "major"
+        }
+      ],
+      "first_seen_at": "2026-12-01T17:27:49Z",
+      "last_updated_at": "2026-12-01T17:27:49Z",
+      "summary": "IBM evaluated the open CUGA agent and a LangGraph ReAct baseline on VAKRA with the same GPT-OSS-120B model. Configuration changes to tool selection, task execution and answer formatting raised CUGA multihop success from 19% to 52.8%. The code and benchmark adapters are public, but the reported gains come from IBM’s own evaluation.",
+      "why_it_matters": "For agent builders, this quantifies how much model-constant harness work can change outcomes. It supports testing orchestration before paying for a larger model, while leaving generalization and production reliability open.",
+      "record_origin": "incremental-scan"
+    },
+    {
+      "event_id": "ev-20261201-03",
+      "title": "Google releases CellGemma for cellular-response prediction",
+      "title_zh": "Google 发布用于细胞反应预测的 CellGemma",
+      "category": "foundation-model",
+      "organization": [
+        "Google DeepMind"
+      ],
+      "published_at": "2026-12-01T17:00:00Z",
+      "source_type": "official_blog",
+      "primary_source": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/cellgemma",
+      "secondary_sources": [
+        "https://storage.googleapis.com/deepmind-media/gemma/cellgemma-report.pdf",
+        "https://huggingface.co/google/cellgemma-e4b"
+      ],
+      "summary_en": "Google DeepMind released CellGemma weights under Apache 2.0 for predicting cell responses to drugs and genetic changes. The model was trained on more than 564 million cell states and can run on one modern workstation GPU. Academic collaborators validated selected drug predictions in thyroid-cancer cell lines, which is a laboratory proof of concept rather than clinical evidence.",
+      "summary_zh": "Google DeepMind 以 Apache 2.0 发布 CellGemma 权重，用于预测细胞对药物和基因变化的反应。模型训练数据超过 5.64 亿个细胞状态，可在单张现代工作站 GPU 上运行。学术合作方在甲状腺癌细胞系验证了部分候选药物；这是实验室概念验证，不是临床证据。",
+      "why_it_matters_en": "For computational-biology teams, open weights and local inference lower the barrier to large virtual screens. Any adoption decision still needs dataset-shift checks and wet-lab validation; the result does not support treatment claims.",
+      "why_it_matters_zh": "对计算生物团队来说，开放权重与本地推理降低了大规模虚拟筛选门槛。采用前仍要检查数据分布变化并做湿实验验证；现有结果不能支持治疗效果主张。",
+      "technical_details": {
+        "architecture": "Gemma 4 E4B-based model",
+        "training_data": "more than 564 million cell states",
+        "license": "Apache 2.0",
+        "availability": "Hugging Face weights, Colab and Google AI Studio",
+        "publisher_result": "only model in the reported study to beat the population average across all 32 evaluations",
+        "lab_scope": "selected drugs tested in thyroid-cancer cell lines with human GPNMB CAR T cells",
+        "evidence_limit": "cell-line proof of concept; no clinical efficacy or broad independent reproduction",
+        "time_basis": "official RSS timestamp 2026-12-01T17:00:00Z"
+      },
+      "technical_details_zh": {
+        "架构": "基于 Gemma 4 E4B",
+        "训练数据": "超过 5.64 亿个细胞状态",
+        "许可": "Apache 2.0",
+        "可用性": "Hugging Face 权重、Colab 与 Google AI Studio",
+        "发布方结果": "在报告的 32 项评测中，唯一全部超过 population average 的模型",
+        "实验范围": "在甲状腺癌细胞系与人源 GPNMB CAR T 细胞上测试部分候选药物",
+        "证据限制": "仅细胞系概念验证，没有临床疗效或广泛独立复现",
+        "时间依据": "官方 RSS 时间 2026-12-01T17:00:00Z"
+      },
+      "tags": [
+        "biology",
+        "drug-discovery",
+        "open-weight",
+        "local-inference",
+        "Gemma"
+      ],
+      "technical_impact": 4,
+      "engineering_value": 4,
+      "adoption_signal": 2,
+      "maturity": 2,
+      "verification_cost": 4,
+      "risk": 4,
+      "recommendation": "TRIAL",
+      "event_fingerprint": "google-cellgemma-cellular-response-open-model",
+      "short_label_zh": "CellGemma",
+      "short_label_en": "CellGemma",
+      "next_action_zh": "一天内用公开 notebook 在一组已知 perturbation 上复测排序稳定性，并核对训练分布与目标细胞。",
+      "next_action_en": "Within one day, use the public notebook on known perturbations to test ranking stability and compare training coverage with target cells.",
+      "source_ids": [
+        "src-aefb1c9234289f7f",
+        "src-62505e48c8fee935",
+        "src-ce12d6ce94ea0b1f"
+      ],
+      "project_ids": [
+        "cellgemma"
+      ],
+      "scenario_ids": [
+        "models",
+        "local",
+        "research"
+      ],
+      "evidence_stage": "frontier",
+      "evidence": [
+        {
+          "id": "ev-20261201-03-release-evidence",
+          "claim_zh": "Google 已开放 CellGemma 权重与报告；细胞系实验只支持概念验证，不代表临床疗效。",
+          "claim_en": "Google has released CellGemma weights and its report; cell-line experiments support a proof of concept, not clinical efficacy.",
+          "source_ids": [
+            "src-aefb1c9234289f7f",
+            "src-62505e48c8fee935",
+            "src-ce12d6ce94ea0b1f"
+          ],
+          "event_ids": [
+            "ev-20261201-03"
+          ],
+          "relation": "support",
+          "verification": "release and artifact availability verified; biological claims bounded to reported lab scope"
+        }
+      ],
+      "changes": [
+        {
+          "id": "ev-20261201-03-release",
+          "kind": "new",
+          "occurred_at": "2026-12-01T17:00:00Z",
+          "discovered_at": "2026-12-01T17:27:49Z",
+          "summary_zh": "Google 开放 CellGemma 权重与研究报告",
+          "summary_en": "Google opens CellGemma weights and research report",
+          "evidence_ids": [
+            "ev-20261201-03-release-evidence"
+          ],
+          "historical": false,
+          "importance": "major"
+        }
+      ],
+      "first_seen_at": "2026-12-01T17:27:49Z",
+      "last_updated_at": "2026-12-01T17:27:49Z",
+      "summary": "Google DeepMind released CellGemma weights under Apache 2.0 for predicting cell responses to drugs and genetic changes. The model was trained on more than 564 million cell states and can run on one modern workstation GPU. Academic collaborators validated selected drug predictions in thyroid-cancer cell lines, which is a laboratory proof of concept rather than clinical evidence.",
+      "why_it_matters": "For computational-biology teams, open weights and local inference lower the barrier to large virtual screens. Any adoption decision still needs dataset-shift checks and wet-lab validation; the result does not support treatment claims.",
+      "record_origin": "incremental-scan"
+    },
+    {
+      "event_id": "ev-20261201-04",
+      "title": "T-Tech releases T-Decision-1 for configurable routing and classification",
+      "title_zh": "T-Tech 发布可配置路由与分类模型 T-Decision-1",
+      "category": "foundation-model",
+      "organization": [
+        "T-Tech"
+      ],
+      "published_at": "2026-12-01T06:00:08Z",
+      "first_seen_at": "2026-12-01T17:27:49Z",
+      "last_updated_at": "2026-12-01T17:27:49Z",
+      "last_reviewed_at": "2026-12-01T17:27:49Z",
+      "source_type": "official_blog",
+      "primary_source": "https://huggingface.co/blog/t-tech/t-decision-1",
+      "secondary_sources": [
+        "https://huggingface.co/collections/t-tech/t-decision-1",
+        "https://huggingface.co/spaces/t-tech/t-decision-1-leaderboard"
+      ],
+      "summary_en": "T-Tech released five Apache-2.0 T-Decision-1 checkpoints from 0.8B to 27B parameters for classification and routing. Applications supply their own labels and criteria, and the model scores those labels at the first answer token. The released adapter and benchmark artifacts are testable, while calibration and performance claims remain publisher-run.",
+      "summary_zh": "T-Tech 发布五档 Apache-2.0 的 T-Decision-1 分类与路由模型，规模从 8 亿到 270 亿参数。应用在请求中提供标签和判断标准，模型在首个答案 token 位置给标签打分。adapter 与 benchmark artifact 可直接测试；校准与性能数字仍来自发布方。",
+      "why_it_matters_en": "For routing, moderation and policy-classification teams, one model can serve changing label schemas without retraining for every taxonomy. A trial should focus on calibration and costly wrong-route errors, not leaderboard averages alone.",
+      "why_it_matters_zh": "对路由、内容治理和策略分类团队来说，同一模型可适配变化的标签体系，不必每次重训。试验应重点测校准与高代价错路由，而不是只看 leaderboard 平均分。",
+      "technical_details": {
+        "sizes": "0.8B, 2B, 4B, 9B and 27B",
+        "license": "Apache 2.0",
+        "method": "score application-supplied labels at the first answer token",
+        "serving": "public SGLang adapter",
+        "configured_context": "262K; publisher quality tests reached 32K",
+        "publisher_result": "27B scored 74.30 on the Russian track versus 64.30 for its Qwen3.8 base",
+        "hardware_basis": "throughput measured on one H100 BF16 with requests up to 16K",
+        "evidence_limit": "publisher-run comparisons mix external models with differing serving configurations",
+        "time_basis": "Hugging Face page timestamp 2026-12-01T06:00:08Z"
+      },
+      "technical_details_zh": {
+        "规模": "0.8B、2B、4B、9B 与 27B",
+        "许可": "Apache 2.0",
+        "方法": "在首个答案 token 位置给应用提供的标签打分",
+        "服务": "公开 SGLang adapter",
+        "配置上下文": "262K；发布方质量测试只到 32K",
+        "发布方结果": "27B 在俄语 track 得分 74.30，Qwen3.8 基座为 64.30",
+        "硬件口径": "单张 H100、BF16、请求最长 16K 的吞吐测试",
+        "证据限制": "发布方比较的外部模型使用不同服务配置",
+        "时间依据": "Hugging Face 页面时间 2026-12-01T06:00:08Z"
+      },
+      "tags": [
+        "classification",
+        "routing",
+        "decision-model",
+        "open-weight",
+        "calibration"
+      ],
+      "technical_impact": 3,
+      "engineering_value": 4,
+      "adoption_signal": 1,
+      "maturity": 2,
+      "verification_cost": 3,
+      "risk": 2,
+      "recommendation": "TRIAL",
+      "event_fingerprint": "t-tech-t-decision-1-open-decision-models",
+      "short_label_zh": "T-Decision-1",
+      "short_label_en": "T-Decision-1",
+      "next_action_zh": "一天内用公开 adapter 在一组内部标签上测校准、错路由率、延迟与显存。",
+      "next_action_en": "Within one day, use the public adapter on an internal label set to measure calibration, wrong-route rate, latency and memory.",
+      "source_ids": [
+        "src-32f27fad36cd0173",
+        "src-e916b7b1140a7bea",
+        "src-6926d9af3c7b05d9"
+      ],
+      "project_ids": [
+        "t-decision-1"
+      ],
+      "scenario_ids": [
+        "models",
+        "local"
+      ],
+      "evidence_stage": "frontier",
+      "evidence": [
+        {
+          "id": "ev-20261201-04-release-evidence",
+          "claim_zh": "T-Tech 已开放五档模型、adapter 与 benchmark artifact；性能仍是发布方结果。",
+          "claim_en": "T-Tech has released five model sizes, an adapter and benchmark artifacts; performance remains publisher-reported.",
+          "source_ids": [
+            "src-32f27fad36cd0173",
+            "src-e916b7b1140a7bea",
+            "src-6926d9af3c7b05d9"
+          ],
+          "event_ids": [
+            "ev-20261201-04"
+          ],
+          "relation": "support",
+          "verification": "artifacts and timestamp verified; results not independently reproduced"
+        }
+      ],
+      "changes": [
+        {
+          "id": "ev-20261201-04-release",
+          "kind": "new",
+          "occurred_at": "2026-12-01T06:00:08Z",
+          "discovered_at": "2026-12-01T17:27:49Z",
+          "summary_zh": "T-Tech 开放 T-Decision-1 模型家族",
+          "summary_en": "T-Tech opens the T-Decision-1 model family",
+          "evidence_ids": [
+            "ev-20261201-04-release-evidence"
+          ],
+          "historical": false,
+          "importance": "major"
+        }
+      ],
+      "summary": "T-Tech released five Apache-2.0 T-Decision-1 checkpoints from 0.8B to 27B parameters for classification and routing. Applications supply their own labels and criteria, and the model scores those labels at the first answer token. The released adapter and benchmark artifacts are testable, while calibration and performance claims remain publisher-run.",
+      "why_it_matters": "For routing, moderation and policy-classification teams, one model can serve changing label schemas without retraining for every taxonomy. A trial should focus on calibration and costly wrong-route errors, not leaderboard averages alone.",
+      "record_origin": "incremental-scan"
+    },
+    {
+      "event_id": "ev-20261201-05",
+      "title": "Hetzner launches an EU-hosted OpenAI-compatible inference API",
+      "title_zh": "Hetzner 推出欧盟托管的 OpenAI 兼容推理 API",
+      "category": "infrastructure",
+      "organization": [
+        "Hetzner"
+      ],
+      "published_at": "2026-12-01T08:40:34Z",
+      "first_seen_at": "2026-12-01T17:27:49Z",
+      "last_updated_at": "2026-12-01T17:27:49Z",
+      "last_reviewed_at": "2026-12-01T17:27:49Z",
+      "source_type": "official_announcement",
+      "primary_source": "https://www.hetzner.com/ai/inference-api",
+      "secondary_sources": [],
+      "summary": "Hetzner launched a production inference API in its European data centers with OpenAI-compatible chat, responses and embeddings endpoints plus an Anthropic-compatible messages endpoint. It offers GLM 5.3, GLM 5.3 Flash, Kolibri 1 and BGE M3 with usage caps, prompt-cache pricing and a stated zero-retention policy. The claims about privacy and operations are provider statements.",
+      "summary_en": "Hetzner launched a production inference API in its European data centers with OpenAI-compatible chat, responses and embeddings endpoints plus an Anthropic-compatible messages endpoint. It offers GLM 5.3, GLM 5.3 Flash, Kolibri 1 and BGE M3 with usage caps, prompt-cache pricing and a stated zero-retention policy. The claims about privacy and operations are provider statements.",
+      "summary_zh": "Hetzner 在欧洲自有数据中心推出生产级推理 API，支持 OpenAI 兼容的 chat、responses、embeddings，以及 Anthropic 兼容的 messages 接口。首批模型包括 GLM 5.3、GLM 5.3 Flash、Kolibri 1 和 BGE M3，并提供用量上限、缓存价格与零留存承诺。隐私和运营条件仍是服务商声明。",
+      "why_it_matters": "For teams needing EU data residency, this creates a low-friction alternative that can be tested by changing the base URL. Model quality, throughput and contractual controls still need workload-specific verification.",
+      "why_it_matters_en": "For teams needing EU data residency, this creates a low-friction alternative that can be tested by changing the base URL. Model quality, throughput and contractual controls still need workload-specific verification.",
+      "why_it_matters_zh": "对需要欧盟数据驻留的团队来说，只改 base URL 就能测试一个新替代方案。模型质量、吞吐和合同约束仍需按实际工作负载核验。",
+      "technical_details": {
+        "availability": "GA; API tokens available in Hetzner Console",
+        "interfaces": "/v1/chat/completions, /v1/responses, /v1/embeddings and /v1/messages",
+        "models": "GLM 5.3, GLM 5.3 Flash, Kolibri 1 and BGE M3",
+        "pricing_example": "GLM 5.3 Flash €0.10 input, €0.025 cached input and €0.40 output per million tokens, excluding VAT",
+        "limits": "100 requests per minute per model by default; per-token spending caps",
+        "privacy_claim": "EU hosting and zero prompt/response retention; provider statement",
+        "time_basis": "Official page published 2026-12-01T08:40:34Z"
+      },
+      "technical_details_zh": {
+        "可用阶段": "GA；可在 Hetzner Console 创建 API token",
+        "接口": "/v1/chat/completions、/v1/responses、/v1/embeddings 与 /v1/messages",
+        "模型": "GLM 5.3、GLM 5.3 Flash、Kolibri 1 与 BGE M3",
+        "价格示例": "GLM 5.3 Flash 每百万 token 输入 €0.10、缓存输入 €0.025、输出 €0.40，未含增值税",
+        "默认限制": "每模型每分钟 100 次请求；token 可设支出上限",
+        "隐私声明": "欧洲托管且不留存 prompt/response；为服务商声明",
+        "时间依据": "官方页面发布时间 2026-12-01T08:40:34Z"
+      },
+      "tags": [
+        "inference-api",
+        "open-weight",
+        "data-residency",
+        "openai-compatible"
+      ],
+      "technical_impact": 3,
+      "engineering_value": 4,
+      "adoption_signal": 2,
+      "maturity": 4,
+      "verification_cost": 2,
+      "risk": 2,
+      "recommendation": "TRIAL",
+      "event_fingerprint": "hetzner-inference-api-2026-12-01",
+      "short_label_zh": "Hetzner Inference API",
+      "short_label_en": "Hetzner Inference API",
+      "next_action_zh": "一天内把一组代表性 RAG 请求接入该 API，测质量、延迟、缓存节省与数据驻留控制。",
+      "next_action_en": "Within one day, route a representative RAG workload through the API and measure quality, latency, cache savings and residency controls.",
+      "source_ids": [
+        "src-e43c5fff712c1a32"
+      ],
+      "project_ids": [
+        "hetzner-inference-api"
+      ],
+      "scenario_ids": [
+        "infrastructure"
+      ],
+      "evidence_stage": "verified",
+      "evidence": [
+        {
+          "id": "ev-20261201-05-release-evidence",
+          "claim_zh": "Hetzner 在欧洲自有数据中心推出生产级推理 API，支持 OpenAI 兼容的 chat、responses、embeddings，以及 Anthropic 兼容的 messages 接口。首批模型包括 GLM 5.3、GLM 5.3 Flash、Kolibri 1 和 BGE M3，并提供用量上限、缓存价格与零留存承诺。隐私和运营条件仍是服务商声明。",
+          "claim_en": "Hetzner launched a production inference API in its European data centers with OpenAI-compatible chat, responses and embeddings endpoints plus an Anthropic-compatible messages endpoint. It offers GLM 5.3, GLM 5.3 Flash, Kolibri 1 and BGE M3 with usage caps, prompt-cache pricing and a stated zero-retention policy. The claims about privacy and operations are provider statements.",
+          "source_ids": [
+            "src-e43c5fff712c1a32"
+          ],
+          "event_ids": [
+            "ev-20261201-05"
+          ],
+          "relation": "support",
+          "verification": "official artifacts and availability verified; performance claims not independently reproduced"
+        }
+      ],
+      "changes": [
+        {
+          "id": "ev-20261201-05-release",
+          "kind": "new",
+          "occurred_at": "2026-12-01T08:40:34Z",
+          "discovered_at": "2026-12-01T17:27:49Z",
+          "summary_zh": "Hetzner 推出欧盟托管的 OpenAI 兼容推理 API",
+          "summary_en": "Hetzner launches an EU-hosted OpenAI-compatible inference API",
+          "evidence_ids": [
+            "ev-20261201-05-release-evidence"
+          ],
+          "historical": false,
+          "importance": "major"
+        }
+      ],
+      "record_origin": "recall-audit"
+    },
+    {
+      "event_id": "ev-20261201-06",
+      "title": "Belfort previews Llama 3.1 8B inference on fully encrypted data",
+      "title_zh": "Belfort 预览在全加密数据上运行 Llama 3.1 8B",
+      "category": "research",
+      "organization": [
+        "Belfort Labs"
+      ],
+      "published_at": "2026-12-01T09:34:28Z",
+      "first_seen_at": "2026-12-01T17:27:49Z",
+      "last_updated_at": "2026-12-01T17:27:49Z",
+      "last_reviewed_at": "2026-12-01T17:27:49Z",
+      "source_type": "research_blog",
+      "primary_source": "https://bel.belfortlabs.com/about",
+      "secondary_sources": [],
+      "summary": "Belfort Labs opened a research preview of Bel-0, which serves Llama 3.1 8B while prompts and outputs remain encrypted under fully homomorphic encryption. The public demo reports about two output tokens per second. It explicitly warns users not to submit real sensitive data, and no public implementation or independently reproduced evaluation is available.",
+      "summary_en": "Belfort Labs opened a research preview of Bel-0, which serves Llama 3.1 8B while prompts and outputs remain encrypted under fully homomorphic encryption. The public demo reports about two output tokens per second. It explicitly warns users not to submit real sensitive data, and no public implementation or independently reproduced evaluation is available.",
+      "summary_zh": "Belfort Labs 开放 Bel-0 研究预览，让 Llama 3.1 8B 在全同态加密下处理 prompt 与输出。公开演示称速度约为每秒 2 个输出 token。页面明确警告不要提交真实敏感数据，且目前没有公开实现或独立复现评测。",
+      "why_it_matters": "Encrypted inference could change the privacy boundary for cloud AI, but this preview is too early for production decisions. The key signals are reproducible cryptographic details, code and sustained throughput on realistic contexts.",
+      "why_it_matters_en": "Encrypted inference could change the privacy boundary for cloud AI, but this preview is too early for production decisions. The key signals are reproducible cryptographic details, code and sustained throughput on realistic contexts.",
+      "why_it_matters_zh": "加密推理可能改变云端 AI 的隐私边界，但这一预览还不足以支持生产决策。下一步应看可复现的密码学细节、公开代码和真实上下文下的持续吞吐。",
+      "technical_details": {
+        "model": "Llama 3.1 8B",
+        "method": "fully homomorphic encryption with client-side encryption and decryption",
+        "publisher_speed": "about two output tokens per second",
+        "availability": "public research preview",
+        "warning": "do not submit real sensitive data",
+        "evidence_limit": "no public code or independent reproduction",
+        "time_basis": "Official about page published 2026-12-01T09:34:28Z"
+      },
+      "technical_details_zh": {
+        "模型": "Llama 3.1 8B",
+        "方法": "全同态加密；客户端完成加密与解密",
+        "发布方速度": "约每秒 2 个输出 token",
+        "可用阶段": "公开研究预览",
+        "警告": "不要提交真实敏感数据",
+        "证据限制": "没有公开代码或独立复现",
+        "时间依据": "官方介绍页发布时间 2026-12-01T09:34:28Z"
+      },
+      "tags": [
+        "fully-homomorphic-encryption",
+        "privacy",
+        "inference",
+        "llama"
+      ],
+      "technical_impact": 4,
+      "engineering_value": 3,
+      "adoption_signal": 1,
+      "maturity": 1,
+      "verification_cost": 5,
+      "risk": 4,
+      "recommendation": "WATCH",
+      "event_fingerprint": "bel-0-2026-12-01",
+      "short_label_zh": "Bel-0",
+      "short_label_en": "Bel-0",
+      "next_action_zh": "等公开代码、安全参数与独立延迟测量出现后，再考虑用敏感工作负载测试。",
+      "next_action_en": "Wait for public code, security parameters and independent latency measurements before testing with any sensitive workload.",
+      "source_ids": [
+        "src-d89fa9e396a2d2d4"
+      ],
+      "project_ids": [
+        "bel-0"
+      ],
+      "scenario_ids": [
+        "research"
+      ],
+      "evidence_stage": "frontier",
+      "evidence": [
+        {
+          "id": "ev-20261201-06-release-evidence",
+          "claim_zh": "Belfort Labs 开放 Bel-0 研究预览，让 Llama 3.1 8B 在全同态加密下处理 prompt 与输出。公开演示称速度约为每秒 2 个输出 token。页面明确警告不要提交真实敏感数据，且目前没有公开实现或独立复现评测。",
+          "claim_en": "Belfort Labs opened a research preview of Bel-0, which serves Llama 3.1 8B while prompts and outputs remain encrypted under fully homomorphic encryption. The public demo reports about two output tokens per second. It explicitly warns users not to submit real sensitive data, and no public implementation or independently reproduced evaluation is available.",
+          "source_ids": [
+            "src-d89fa9e396a2d2d4"
+          ],
+          "event_ids": [
+            "ev-20261201-06"
+          ],
+          "relation": "support",
+          "verification": "no public code or independent reproduction"
+        }
+      ],
+      "changes": [
+        {
+          "id": "ev-20261201-06-release",
+          "kind": "new",
+          "occurred_at": "2026-12-01T09:34:28Z",
+          "discovered_at": "2026-12-01T17:27:49Z",
+          "summary_zh": "Belfort 预览在全加密数据上运行 Llama 3.1 8B",
+          "summary_en": "Belfort previews Llama 3.1 8B inference on fully encrypted data",
+          "evidence_ids": [
+            "ev-20261201-06-release-evidence"
+          ],
+          "historical": false,
+          "importance": "major"
+        }
+      ],
+      "record_origin": "recall-audit"
+    },
+    {
+      "event_id": "ev-20261201-07",
+      "title": "Amazon releases Ergo weights and a Bedrock endpoint for coding agents",
+      "title_zh": "Amazon 发布面向编程 agent 的 Ergo 权重与 Bedrock API",
+      "category": "foundation-model",
+      "organization": [
+        "Amazon"
+      ],
+      "published_at": "2026-12-01",
+      "first_seen_at": "2026-12-01T17:27:49Z",
+      "last_updated_at": "2026-12-01T17:27:49Z",
+      "last_reviewed_at": "2026-12-01T17:27:49Z",
+      "source_type": "hugging_face",
+      "primary_source": "https://huggingface.co/Amazon-FMR/Ergo",
+      "secondary_sources": [],
+      "summary": "Amazon released Ergo, a text-only mixture-of-experts model with 1.1 trillion total parameters, 55 billion active parameters and a one-million-token context window. Weights are available in MXFP4, MXFP8 and BF16, while Bedrock charges $1 per million input tokens and $3 per million output tokens. Benchmark results are mostly Amazon-run, and self-hosting requires 626 GB to 2.22 TB of weights.",
+      "summary_en": "Amazon released Ergo, a text-only mixture-of-experts model with 1.1 trillion total parameters, 55 billion active parameters and a one-million-token context window. Weights are available in MXFP4, MXFP8 and BF16, while Bedrock charges $1 per million input tokens and $3 per million output tokens. Benchmark results are mostly Amazon-run, and self-hosting requires 626 GB to 2.22 TB of weights.",
+      "summary_zh": "Amazon 发布文本模型 Ergo，采用 MoE 架构，总参数 1.1 万亿、每 token 激活 550 亿参数，上下文窗口为 100 万 token。权重提供 MXFP4、MXFP8 与 BF16，Bedrock 价格为输入每百万 token 1 美元、输出 3 美元。大部分 benchmark 由 Amazon 自测，自托管权重体积从 626 GB 到 2.22 TB。",
+      "why_it_matters": "For coding-agent teams, Ergo combines downloadable weights, managed serving and explicit pricing. The model is practical to compare on Bedrock, but self-hosting economics and long-horizon reliability need direct testing.",
+      "why_it_matters_en": "For coding-agent teams, Ergo combines downloadable weights, managed serving and explicit pricing. The model is practical to compare on Bedrock, but self-hosting economics and long-horizon reliability need direct testing.",
+      "why_it_matters_zh": "对编程 agent 团队来说，Ergo 同时提供可下载权重、托管服务和明确价格，适合直接做对照测试。但自托管成本与长任务可靠性仍需实测。",
+      "technical_details": {
+        "architecture": "1.1T MoE; 55B active parameters",
+        "context": "1M tokens; 128K maximum output",
+        "weights": "MXFP4 626 GB, MXFP8 1.17 TB, BF16 2.22 TB",
+        "license": "Amazon Ergo Open-Weights License",
+        "bedrock_price": "$1 input, $0.03 cached input and $3 output per million tokens",
+        "publisher_results": "74.2 DeepSWE, 31.5 FrontierSWE v2, 46.2 Terminal-Bench 4.0",
+        "limitations": "text only; fixed reasoning effort; most comparisons are publisher-run",
+        "time_basis": "Model card states release date 2026-12-01"
+      },
+      "technical_details_zh": {
+        "架构": "1.1T MoE；每 token 激活 55B 参数",
+        "上下文": "1M token；最大输出 128K",
+        "权重体积": "MXFP4 626 GB、MXFP8 1.17 TB、BF16 2.22 TB",
+        "许可": "Amazon Ergo Open-Weights License",
+        "Bedrock 价格": "每百万 token 输入 $1、缓存输入 $0.03、输出 $3",
+        "发布方结果": "DeepSWE 74.2、FrontierSWE v2 31.5、Terminal-Bench 4.0 46.2",
+        "限制": "仅文本、固定推理强度；多数比较由发布方运行",
+        "时间依据": "模型卡注明发布日期 2026-12-01"
+      },
+      "tags": [
+        "coding-agent",
+        "open-weight",
+        "mixture-of-experts",
+        "long-context"
+      ],
+      "technical_impact": 4,
+      "engineering_value": 4,
+      "adoption_signal": 2,
+      "maturity": 3,
+      "verification_cost": 4,
+      "risk": 3,
+      "recommendation": "TRIAL",
+      "event_fingerprint": "amazon-ergo-2026-12-01",
+      "short_label_zh": "Amazon Ergo",
+      "short_label_en": "Amazon Ergo",
+      "next_action_zh": "一天内在 Bedrock 上用真实修复任务对比现有编程模型，测补丁成功率、验证率、延迟和总 token 成本。",
+      "next_action_en": "Within one day, compare Ergo on Bedrock against your current coding model for patch success, verification rate, latency and total token cost.",
+      "source_ids": [
+        "src-c3885bfd56234a6b"
+      ],
+      "project_ids": [
+        "amazon-ergo"
+      ],
+      "scenario_ids": [
+        "foundation-model"
+      ],
+      "evidence_stage": "verified",
+      "evidence": [
+        {
+          "id": "ev-20261201-07-release-evidence",
+          "claim_zh": "Amazon 发布文本模型 Ergo，采用 MoE 架构，总参数 1.1 万亿、每 token 激活 550 亿参数，上下文窗口为 100 万 token。权重提供 MXFP4、MXFP8 与 BF16，Bedrock 价格为输入每百万 token 1 美元、输出 3 美元。大部分 benchmark 由 Amazon 自测，自托管权重体积从 626 GB 到 2.22 TB。",
+          "claim_en": "Amazon released Ergo, a text-only mixture-of-experts model with 1.1 trillion total parameters, 55 billion active parameters and a one-million-token context window. Weights are available in MXFP4, MXFP8 and BF16, while Bedrock charges $1 per million input tokens and $3 per million output tokens. Benchmark results are mostly Amazon-run, and self-hosting requires 626 GB to 2.22 TB of weights.",
+          "source_ids": [
+            "src-c3885bfd56234a6b"
+          ],
+          "event_ids": [
+            "ev-20261201-07"
+          ],
+          "relation": "support",
+          "verification": "official artifacts and availability verified; performance claims not independently reproduced"
+        }
+      ],
+      "changes": [
+        {
+          "id": "ev-20261201-07-release",
+          "kind": "new",
+          "occurred_at": "2026-12-01",
+          "discovered_at": "2026-12-01T17:27:49Z",
+          "summary_zh": "Amazon 发布面向编程 agent 的 Ergo 权重与 Bedrock API",
+          "summary_en": "Amazon releases Ergo weights and a Bedrock endpoint for coding agents",
+          "evidence_ids": [
+            "ev-20261201-07-release-evidence"
+          ],
+          "historical": false,
+          "importance": "major"
+        }
+      ],
+      "record_origin": "recall-audit"
+    },
+    {
+      "event_id": "ev-20261201-08",
+      "title": "Baidu releases Unlimited-SVG weights and code for editable vector graphics",
+      "title_zh": "百度发布生成可编辑矢量图的 Unlimited-SVG 权重与代码",
+      "category": "open-source",
+      "organization": [
+        "Baidu"
+      ],
+      "published_at": "2026-12-01",
+      "first_seen_at": "2026-12-01T17:27:49Z",
+      "last_updated_at": "2026-12-01T17:27:49Z",
+      "last_reviewed_at": "2026-12-01T17:27:49Z",
+      "source_type": "hugging_face",
+      "primary_source": "https://huggingface.co/baidu/Unlimited-SVG",
+      "secondary_sources": [],
+      "summary": "Baidu released MIT-licensed weights and code for Unlimited-SVG, a multimodal model that redraws raster images as structured, editable SVG. It compresses a 2048-by-2048 image to 1,024 vision tokens and activates about 0.5 billion parameters per generated token. The public artifacts support local testing, but quality and speed claims remain publisher-reported.",
+      "summary_en": "Baidu released MIT-licensed weights and code for Unlimited-SVG, a multimodal model that redraws raster images as structured, editable SVG. It compresses a 2048-by-2048 image to 1,024 vision tokens and activates about 0.5 billion parameters per generated token. The public artifacts support local testing, but quality and speed claims remain publisher-reported.",
+      "summary_zh": "百度以 MIT 许可发布 Unlimited-SVG 权重与代码，可把位图重绘成结构化、可编辑的 SVG。它把 2048×2048 图像压缩为 1024 个视觉 token，每个生成 token 激活约 5 亿参数。公开 artifact 已支持本地测试，但质量与速度仍是发布方结论。",
+      "why_it_matters": "For design automation and diagram tooling, this offers a directly testable local path to editable output rather than flattened images. Trials should measure geometry, text fidelity and incomplete SVG failure rates.",
+      "why_it_matters_en": "For design automation and diagram tooling, this offers a directly testable local path to editable output rather than flattened images. Trials should measure geometry, text fidelity and incomplete SVG failure rates.",
+      "why_it_matters_zh": "对设计自动化与图表工具来说，它提供了本地生成可编辑结果的可测试路径，而不是只输出扁平图片。试验应重点测几何、文字保真度和 SVG 不完整率。",
+      "technical_details": {
+        "license": "MIT",
+        "input": "2048x2048 image compressed to 1,024 vision tokens",
+        "active_parameters": "about 0.5B per token",
+        "output": "structured SVG; examples allow up to 30,000 generated tokens",
+        "artifacts": "Hugging Face weights, GitHub code, Transformers and vLLM instructions, public Space",
+        "evidence_limit": "quality and real-time claims are publisher-reported",
+        "time_basis": "Model card release log states 2026-12-01"
+      },
+      "technical_details_zh": {
+        "许可": "MIT",
+        "输入": "2048×2048 图像压缩为 1024 个视觉 token",
+        "激活参数": "每 token 约 0.5B",
+        "输出": "结构化 SVG；示例最多生成 30000 token",
+        "公开材料": "Hugging Face 权重、GitHub 代码、Transformers 与 vLLM 指南、公开 Space",
+        "证据限制": "质量与实时速度为发布方结论",
+        "时间依据": "模型卡发布记录注明 2026-12-01"
+      },
+      "tags": [
+        "svg",
+        "vision-language",
+        "open-weight",
+        "graphics"
+      ],
+      "technical_impact": 3,
+      "engineering_value": 4,
+      "adoption_signal": 2,
+      "maturity": 2,
+      "verification_cost": 3,
+      "risk": 3,
+      "recommendation": "TRIAL",
+      "event_fingerprint": "unlimited-svg-2026-12-01",
+      "short_label_zh": "Unlimited-SVG",
+      "short_label_en": "Unlimited-SVG",
+      "next_action_zh": "一天内用公开 checkpoint 测图表、截图和 logo 的几何、文字保真度、延迟与有效 SVG 比例。",
+      "next_action_en": "Within one day, test the public checkpoint on diagrams, screenshots and logos for geometry, text fidelity, latency and valid-SVG rate.",
+      "source_ids": [
+        "src-59a89b432895de11"
+      ],
+      "project_ids": [
+        "unlimited-svg"
+      ],
+      "scenario_ids": [
+        "open-source"
+      ],
+      "evidence_stage": "verified",
+      "evidence": [
+        {
+          "id": "ev-20261201-08-release-evidence",
+          "claim_zh": "百度以 MIT 许可发布 Unlimited-SVG 权重与代码，可把位图重绘成结构化、可编辑的 SVG。它把 2048×2048 图像压缩为 1024 个视觉 token，每个生成 token 激活约 5 亿参数。公开 artifact 已支持本地测试，但质量与速度仍是发布方结论。",
+          "claim_en": "Baidu released MIT-licensed weights and code for Unlimited-SVG, a multimodal model that redraws raster images as structured, editable SVG. It compresses a 2048-by-2048 image to 1,024 vision tokens and activates about 0.5 billion parameters per generated token. The public artifacts support local testing, but quality and speed claims remain publisher-reported.",
+          "source_ids": [
+            "src-59a89b432895de11"
+          ],
+          "event_ids": [
+            "ev-20261201-08"
+          ],
+          "relation": "support",
+          "verification": "quality and real-time claims are publisher-reported"
+        }
+      ],
+      "changes": [
+        {
+          "id": "ev-20261201-08-release",
+          "kind": "new",
+          "occurred_at": "2026-12-01",
+          "discovered_at": "2026-12-01T17:27:49Z",
+          "summary_zh": "百度发布生成可编辑矢量图的 Unlimited-SVG 权重与代码",
+          "summary_en": "Baidu releases Unlimited-SVG weights and code for editable vector graphics",
+          "evidence_ids": [
+            "ev-20261201-08-release-evidence"
+          ],
+          "historical": false,
+          "importance": "major"
+        }
+      ],
+      "record_origin": "recall-audit"
+    }
+  ]
+}

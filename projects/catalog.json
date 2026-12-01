@@ -72,7 +72,8 @@
         "src-f3d370a5121afbf2",
         "src-fdc4cffb6fa79465",
         "src-a9972b90c90a6092",
-        "src-d1a8a8c302ae6a4a"
+        "src-d1a8a8c302ae6a4a",
+        "src-97174fffe966ea45"
       ],
       "current_judgment_event_id": "ev-20260814-04",
       "official_source_ids": [
@@ -136,17 +137,17 @@
         "src-a9972b90c90a6092",
         "src-d1a8a8c302ae6a4a"
       ],
-      "last_reviewed_at": "2026-11-25T16:58:49Z",
+      "last_reviewed_at": "2026-12-01T17:27:49Z",
       "judgment": {
         "recommendation": "ADOPT",
-        "judgment_zh": "2.1.332 增加 MCP skills 的加载前 shell 检查，并修复多类长时程卡顿；仍需验证托管策略能否安全拒绝。",
-        "judgment_en": "Version 2.1.332 adds pre-load shell checks for MCP skills and repairs several long-session stalls; managed policy paths still need fail-closed testing.",
-        "next_action_zh": "升级后回归 skill 命令拒绝、MCP 重连、压缩与模型 allowlist。",
-        "next_action_en": "After upgrading, regress skill-command denial, MCP reconnects, compaction and model allowlists.",
+        "judgment_zh": "2.1.333 增加仓库级审查规则、单 agent 停止与多项可靠性修复；长期运行仍需回归策略、幂等和恢复边界。",
+        "judgment_en": "Version 2.1.333 adds repository review policy, selective agent stop and broad reliability fixes; long-running use still needs policy, idempotency and recovery regression tests.",
+        "next_action_zh": "升级后回归 REVIEW.md、MCP 幂等、停止与恢复。",
+        "next_action_en": "After upgrading, regress REVIEW.md, MCP idempotency, stop and recovery.",
         "basis_event_ids": [
           "ev-20260814-04"
         ],
-        "reviewed_at": "2026-11-25T16:58:49Z"
+        "reviewed_at": "2026-12-01T17:27:49Z"
       }
     },
     {
@@ -958,7 +959,7 @@
         "src-ed1be8ea5f53c737",
         "src-27b87d65d3f99406"
       ],
-      "last_reviewed_at": "2026-11-06T17:04:35Z",
+      "last_reviewed_at": "2026-12-01T17:27:49Z",
       "judgment": {
         "recommendation": "TRIAL",
         "judgment_zh": "Gemini Omni 1.2 Flash 已进入 API 与 Google Cloud GA，并降低价格，适合视频团队做生产形态试验。项目家族仍包含其他 Gemini 模型，结论以本次视频生成变化为补充。",
@@ -968,7 +969,7 @@
         "basis_event_ids": [
           "ev-20260827-02"
         ],
-        "reviewed_at": "2026-11-06T17:04:35Z"
+        "reviewed_at": "2026-12-01T17:27:49Z"
       }
     },
     {
@@ -4003,9 +4004,11 @@
         "src-029f4f6cd7936fd2",
         "src-665652d89d229c0a",
         "src-3d2697b636d74b83",
-        "src-d52a69ccd8043205"
+        "src-d52a69ccd8043205",
+        "src-ed60d4891512b205",
+        "src-186afd6f86a05125"
       ],
-      "current_judgment_event_id": "ev-20261126-01",
+      "current_judgment_event_id": "ev-20261015-03",
       "official_source_ids": [
         "src-c04bb70f1b05d38a",
         "src-0843c1ab58bb9212",
@@ -4016,19 +4019,19 @@
         "src-3d2697b636d74b83",
         "src-d52a69ccd8043205"
       ],
-      "last_reviewed_at": "2026-11-26T17:03:09Z",
+      "last_reviewed_at": "2026-12-01T17:27:49Z",
       "judgment": {
         "recommendation": "TRIAL",
-        "judgment_zh": "Parse 的数据、微调方案与 DFlash2 已公开，足以在目标文档上复测；速度与效果仍以发布方结果为主。",
-        "judgment_en": "Parse data, fine-tuning recipe and DFlash2 are public and testable on target documents; speed and quality evidence remains mostly publisher-run.",
-        "next_action_zh": "一天内用 50 页目标文档复测解析准确率、页吞吐和显存，并与当前流水线对比。",
-        "next_action_en": "Within one day, test 50 target pages for extraction accuracy, page throughput and memory against the current pipeline.",
+        "judgment_zh": "开放权重与浏览器后训练方案可直接复现；20 个 held-out 任务仍是单一合成应用和发布方测试。",
+        "judgment_en": "Open weights and a browser post-training recipe are reproducible; the 20 held-out tasks remain one synthetic app and a publisher-run test.",
+        "next_action_zh": "复现 held-out 任务并检查 verifier 漏洞、退化与 GPU 成本。",
+        "next_action_en": "Reproduce held-out tasks and inspect verifier gaps, regressions and GPU cost.",
         "basis_event_ids": [
           "ev-20261015-03",
           "ev-20261028-01",
           "ev-20261126-01"
         ],
-        "reviewed_at": "2026-11-26T17:03:09Z"
+        "reviewed_at": "2026-12-01T17:27:49Z"
       }
     },
     {
@@ -4605,23 +4608,25 @@
         "ev-20261020-01"
       ],
       "source_ids": [
-        "src-cb0bf0e1617ea810"
+        "src-cb0bf0e1617ea810",
+        "src-f4a660aad11ca908",
+        "src-89b30399215e6f6b"
       ],
       "current_judgment_event_id": "ev-20261020-01",
       "official_source_ids": [
         "src-cb0bf0e1617ea810"
       ],
-      "last_reviewed_at": "2026-10-26T16:03:24Z",
+      "last_reviewed_at": "2026-12-01T17:27:49Z",
       "judgment": {
         "recommendation": "TRIAL",
-        "judgment_zh": "API、区域和价格已明确，适合真实语音样本试验；性能仍是厂商结果。",
-        "judgment_en": "The API, regions and prices are explicit enough for a real-audio trial; performance remains vendor-reported.",
-        "next_action_zh": "用真实噪声、口音与行业词汇测 WER、延迟和成本。",
-        "next_action_en": "Test WER, latency and cost on real noise, accents and domain terms.",
+        "judgment_zh": "API、区域、价格和评测方法已明确，适合真实音频试验；性能仍是厂商结果。",
+        "judgment_en": "API access, regions, pricing and methodology are explicit enough for a real-audio trial; performance remains vendor-reported.",
+        "next_action_zh": "用真实音频测 WER、cpWER、误截断、延迟和成本。",
+        "next_action_en": "Test WER, cpWER, false cut-offs, latency and cost on real audio.",
         "basis_event_ids": [
           "ev-20261020-01"
         ],
-        "reviewed_at": "2026-10-26T16:03:24Z"
+        "reviewed_at": "2026-12-01T17:27:49Z"
       }
     },
     {
@@ -7251,23 +7256,25 @@
         "src-9434ac3945d97bda",
         "src-d47347f1fb8e842f",
         "src-94ffb4cd91f9187f",
-        "src-e7bb4394fb63c90e"
+        "src-e7bb4394fb63c90e",
+        "src-0578a492dd719d53",
+        "src-b2a9f69be3ab9fb0"
       ],
       "current_judgment_event_id": "ev-20261105-01",
       "official_source_ids": [
         "src-9434ac3945d97bda"
       ],
-      "last_reviewed_at": "2026-11-17T16:59:58Z",
+      "last_reviewed_at": "2026-12-01T17:27:49Z",
       "judgment": {
         "recommendation": "WATCH",
-        "judgment_zh": "这让 Daybreak 从受限模型发布走向多国安全机构的实际使用。准入仍受控，多数效果结论仍来自 OpenAI 或参与机构，因此建议维持 WATCH。",
-        "judgment_en": "This moves Daybreak from a restricted model launch toward operational use by multinational security organizations. Access remains controlled and most effectiveness claims still come from OpenAI or participating institutions, so the recommendation stays WATCH.",
-        "next_action_zh": "等更多团队获得准入并出现独立误报、漏报、越界与处置时效数据后，再评估生产接入。",
-        "next_action_en": "Wait for broader access and independent false-positive, miss, scope and response-time data before production adoption.",
+        "judgment_zh": "AWS 准入扩大，Continuum 漏洞工作流已 GA；模型访问仍受限，独立误报与安全证据不足。",
+        "judgment_en": "AWS access has broadened and the Continuum vulnerability workflow is GA; model access remains gated and independent error and safety evidence is limited.",
+        "next_action_zh": "等独立误报、漏报、越权与修复回归数据。",
+        "next_action_en": "Wait for independent false-positive, miss, overreach and patch-regression data.",
         "basis_event_ids": [
           "ev-20261105-01"
         ],
-        "reviewed_at": "2026-11-17T16:59:58Z"
+        "reviewed_at": "2026-12-01T17:27:49Z"
       },
       "changes": []
     },
@@ -11446,9 +11453,383 @@
         ],
         "reviewed_at": "2026-11-30T17:06:52Z"
       }
+    },
+    {
+      "id": "dr-tulu-2",
+      "name_zh": "DR Tulu 2",
+      "name_en": "DR Tulu 2",
+      "type": "model-family",
+      "aliases": [
+        "DR Tulu 2",
+        "DR-Anything"
+      ],
+      "pattern": "DR Tulu 2|DR-Anything",
+      "event_ids": [
+        "ev-20261201-01"
+      ],
+      "source_ids": [
+        "src-4429878c784dc5cc",
+        "src-ff7c6a9db274d606",
+        "src-ddfddd40222a680a",
+        "src-1a6818704daa8209"
+      ],
+      "current_judgment_event_id": "ev-20261201-01",
+      "official_source_ids": [
+        "src-4429878c784dc5cc",
+        "src-ff7c6a9db274d606",
+        "src-ddfddd40222a680a",
+        "src-1a6818704daa8209"
+      ],
+      "last_reviewed_at": "2026-12-01T17:27:49Z",
+      "judgment": {
+        "recommendation": "TRIAL",
+        "judgment_zh": "开放权重、代码、数据与训练环境足以做垂直研究 agent 试验；性能和 sim-to-real 结论仍是发布方结果。",
+        "judgment_en": "Open weights, code, data and environments support a domain-research-agent trial; performance and sim-to-real claims remain publisher-reported.",
+        "next_action_zh": "一天内在 20 个自有问题上比较召回率、引用正确率与检索成本。",
+        "next_action_en": "Within one day, compare recall, citation correctness and search cost on 20 domain questions.",
+        "basis_event_ids": [
+          "ev-20261201-01"
+        ],
+        "reviewed_at": "2026-12-01T17:27:49Z"
+      }
+    },
+    {
+      "id": "cuga",
+      "name_zh": "CUGA",
+      "name_en": "CUGA",
+      "type": "framework",
+      "aliases": [
+        "CUGA",
+        "VAKRA"
+      ],
+      "pattern": "CUGA|VAKRA",
+      "event_ids": [
+        "ev-20261201-02"
+      ],
+      "source_ids": [
+        "src-167cc122864d48b1",
+        "src-2d15abd8a5757aef",
+        "src-cf692d9b8592a7c9"
+      ],
+      "current_judgment_event_id": "ev-20261201-02",
+      "official_source_ids": [
+        "src-167cc122864d48b1",
+        "src-2d15abd8a5757aef",
+        "src-cf692d9b8592a7c9"
+      ],
+      "last_reviewed_at": "2026-12-01T17:27:49Z",
+      "judgment": {
+        "recommendation": "TRIAL",
+        "judgment_zh": "同模型对比显示 harness 配置可能显著改变结果，且代码已公开；跨任务泛化与生产可靠性仍待复现。",
+        "judgment_en": "A same-model comparison suggests harness configuration can materially change outcomes, with public code; cross-task generalization and production reliability still need replication.",
+        "next_action_zh": "一天内复跑 VAKRA 切片，比较成功率、token 与工具错误。",
+        "next_action_en": "Within one day, rerun a VAKRA slice and compare success, tokens and tool errors.",
+        "basis_event_ids": [
+          "ev-20261201-02"
+        ],
+        "reviewed_at": "2026-12-01T17:27:49Z"
+      }
+    },
+    {
+      "id": "cellgemma",
+      "name_zh": "CellGemma",
+      "name_en": "CellGemma",
+      "type": "model-family",
+      "aliases": [
+        "CellGemma"
+      ],
+      "pattern": "CellGemma",
+      "event_ids": [
+        "ev-20261201-03"
+      ],
+      "source_ids": [
+        "src-aefb1c9234289f7f",
+        "src-62505e48c8fee935",
+        "src-ce12d6ce94ea0b1f"
+      ],
+      "current_judgment_event_id": "ev-20261201-03",
+      "official_source_ids": [
+        "src-aefb1c9234289f7f",
+        "src-62505e48c8fee935",
+        "src-ce12d6ce94ea0b1f"
+      ],
+      "last_reviewed_at": "2026-12-01T17:27:49Z",
+      "judgment": {
+        "recommendation": "TRIAL",
+        "judgment_zh": "Apache 2.0 权重可在单工作站 GPU 上做虚拟筛选；证据限于发布方 benchmark 和特定细胞系概念验证。",
+        "judgment_en": "Apache 2.0 weights support virtual screening on one workstation GPU; evidence remains publisher benchmarks and a specific cell-line proof of concept.",
+        "next_action_zh": "先用已知 perturbation 复测排序稳定性，再决定是否投入湿实验。",
+        "next_action_en": "First test ranking stability on known perturbations before investing in wet-lab work.",
+        "basis_event_ids": [
+          "ev-20261201-03"
+        ],
+        "reviewed_at": "2026-12-01T17:27:49Z"
+      }
+    },
+    {
+      "id": "mexas",
+      "name_zh": "MExAS",
+      "name_en": "MExAS",
+      "type": "research",
+      "aliases": [
+        "MExAS"
+      ],
+      "pattern": "MExAS",
+      "event_ids": [
+        "ev-20261130-06"
+      ],
+      "source_ids": [
+        "src-a169aa9323d53539",
+        "src-fe249dde1544cc37"
+      ],
+      "current_judgment_event_id": "ev-20261130-06",
+      "official_source_ids": [
+        "src-a169aa9323d53539",
+        "src-fe249dde1544cc37"
+      ],
+      "last_reviewed_at": "2026-12-01T17:27:49Z",
+      "judgment": {
+        "recommendation": "TRIAL",
+        "judgment_zh": "公开数据可检查 agent 是否找全答案并诚实披露不完整；论文仍是预印本。",
+        "judgment_en": "Public data can test exhaustive retrieval and honest incompleteness disclosure; the study remains a preprint.",
+        "next_action_zh": "一天内跑一个目标 agent，记录 F1、覆盖率和不完整提示率。",
+        "next_action_en": "Within one day, run one target agent and record F1, coverage and disclosure rate.",
+        "basis_event_ids": [
+          "ev-20261130-06"
+        ],
+        "reviewed_at": "2026-12-01T17:27:49Z"
+      }
+    },
+    {
+      "id": "subliminal-leakage",
+      "name_zh": "Subliminal Leakage",
+      "name_en": "Subliminal Leakage",
+      "type": "research",
+      "aliases": [
+        "Subliminal Leakage"
+      ],
+      "pattern": "Subliminal Leakage",
+      "event_ids": [
+        "ev-20261130-07"
+      ],
+      "source_ids": [
+        "src-9109f3f78acbb107"
+      ],
+      "current_judgment_event_id": "ev-20261130-07",
+      "official_source_ids": [
+        "src-9109f3f78acbb107"
+      ],
+      "last_reviewed_at": "2026-12-01T17:27:49Z",
+      "judgment": {
+        "recommendation": "WATCH",
+        "judgment_zh": "受控实验提示无关输出也可能泄露上下文秘密，但没有代码、独立复现或真实部署风险量化。",
+        "judgment_en": "Controlled experiments suggest unrelated outputs can leak contextual secrets, but code, independent replication and deployed-risk estimates are absent.",
+        "next_action_zh": "等代码与真实敏感上下文复现后再纳入安全门禁。",
+        "next_action_en": "Wait for code and real sensitive-context replication before adding a security gate.",
+        "basis_event_ids": [
+          "ev-20261130-07"
+        ],
+        "reviewed_at": "2026-12-01T17:27:49Z"
+      }
+    },
+    {
+      "id": "t-decision-1",
+      "name_zh": "T-Decision-1",
+      "name_en": "T-Decision-1",
+      "type": "model-family",
+      "aliases": [
+        "T-Decision-1"
+      ],
+      "pattern": "T-Decision-1",
+      "event_ids": [
+        "ev-20261201-04"
+      ],
+      "source_ids": [
+        "src-32f27fad36cd0173",
+        "src-e916b7b1140a7bea",
+        "src-6926d9af3c7b05d9"
+      ],
+      "current_judgment_event_id": "ev-20261201-04",
+      "official_source_ids": [
+        "src-32f27fad36cd0173",
+        "src-e916b7b1140a7bea",
+        "src-6926d9af3c7b05d9"
+      ],
+      "last_reviewed_at": "2026-12-01T17:27:49Z",
+      "judgment": {
+        "recommendation": "TRIAL",
+        "judgment_zh": "五档 Apache-2.0 权重与 SGLang adapter 已公开，适合分类和路由 POC；校准与性能仍是发布方结果。",
+        "judgment_en": "Five Apache-2.0 sizes and an SGLang adapter support classification and routing POCs; calibration and performance remain publisher-reported.",
+        "next_action_zh": "一天内用内部标签测校准、错路由率、延迟与显存。",
+        "next_action_en": "Within one day, test calibration, wrong-route rate, latency and memory on internal labels.",
+        "basis_event_ids": [
+          "ev-20261201-04"
+        ],
+        "reviewed_at": "2026-12-01T17:27:49Z"
+      }
+    },
+    {
+      "id": "hetzner-inference-api",
+      "name_zh": "Hetzner Inference API",
+      "name_en": "Hetzner Inference API",
+      "type": "service",
+      "aliases": [
+        "Hetzner Inference API"
+      ],
+      "pattern": "Hetzner Inference API",
+      "event_ids": [
+        "ev-20261201-05"
+      ],
+      "source_ids": [
+        "src-e43c5fff712c1a32"
+      ],
+      "current_judgment_event_id": "ev-20261201-05",
+      "official_source_ids": [
+        "src-e43c5fff712c1a32"
+      ],
+      "last_reviewed_at": "2026-12-01T17:27:49Z",
+      "judgment": {
+        "recommendation": "TRIAL",
+        "judgment_zh": "对需要欧盟数据驻留的团队来说，只改 base URL 就能测试一个新替代方案。模型质量、吞吐和合同约束仍需按实际工作负载核验。",
+        "judgment_en": "For teams needing EU data residency, this creates a low-friction alternative that can be tested by changing the base URL. Model quality, throughput and contractual controls still need workload-specific verification.",
+        "next_action_zh": "一天内把一组代表性 RAG 请求接入该 API，测质量、延迟、缓存节省与数据驻留控制。",
+        "next_action_en": "Within one day, route a representative RAG workload through the API and measure quality, latency, cache savings and residency controls.",
+        "basis_event_ids": [
+          "ev-20261201-05"
+        ],
+        "reviewed_at": "2026-12-01T17:27:49Z"
+      }
+    },
+    {
+      "id": "anthropic-lattice-cryptanalysis",
+      "name_zh": "Anthropic lattice result",
+      "name_en": "Anthropic lattice result",
+      "type": "model",
+      "aliases": [
+        "Anthropic lattice result"
+      ],
+      "pattern": "Anthropic lattice result",
+      "event_ids": [
+        "ev-20261130-08"
+      ],
+      "source_ids": [
+        "src-35b3e4ba8375d32b"
+      ],
+      "current_judgment_event_id": "ev-20261130-08",
+      "official_source_ids": [
+        "src-35b3e4ba8375d32b"
+      ],
+      "last_reviewed_at": "2026-12-01T17:27:49Z",
+      "judgment": {
+        "recommendation": "WATCH",
+        "judgment_zh": "对后量子迁移团队来说，现有证据不支持暂停部署，但更强调密码敏捷性和较高安全级别。应等完整论文与独立成本分析后再重评。",
+        "judgment_en": "For post-quantum migration teams, the current evidence argues against pausing deployment, while reinforcing crypto agility and high security levels. Reassessment should wait for the full paper and independent cost analysis.",
+        "next_action_zh": "继续推进 PQC 迁移，优先选择可承受的最高安全级别；待完整报告和独立成本估算公开后重评。",
+        "next_action_en": "Keep the PQC rollout on track, prefer the highest feasible security level and reassess when the full report and independent cost estimates are public.",
+        "basis_event_ids": [
+          "ev-20261130-08"
+        ],
+        "reviewed_at": "2026-12-01T17:27:49Z"
+      }
+    },
+    {
+      "id": "bel-0",
+      "name_zh": "Bel-0",
+      "name_en": "Bel-0",
+      "type": "model",
+      "aliases": [
+        "Bel-0"
+      ],
+      "pattern": "Bel-0",
+      "event_ids": [
+        "ev-20261201-06"
+      ],
+      "source_ids": [
+        "src-d89fa9e396a2d2d4"
+      ],
+      "current_judgment_event_id": "ev-20261201-06",
+      "official_source_ids": [
+        "src-d89fa9e396a2d2d4"
+      ],
+      "last_reviewed_at": "2026-12-01T17:27:49Z",
+      "judgment": {
+        "recommendation": "WATCH",
+        "judgment_zh": "加密推理可能改变云端 AI 的隐私边界，但这一预览还不足以支持生产决策。下一步应看可复现的密码学细节、公开代码和真实上下文下的持续吞吐。",
+        "judgment_en": "Encrypted inference could change the privacy boundary for cloud AI, but this preview is too early for production decisions. The key signals are reproducible cryptographic details, code and sustained throughput on realistic contexts.",
+        "next_action_zh": "等公开代码、安全参数与独立延迟测量出现后，再考虑用敏感工作负载测试。",
+        "next_action_en": "Wait for public code, security parameters and independent latency measurements before testing with any sensitive workload.",
+        "basis_event_ids": [
+          "ev-20261201-06"
+        ],
+        "reviewed_at": "2026-12-01T17:27:49Z"
+      }
+    },
+    {
+      "id": "amazon-ergo",
+      "name_zh": "Amazon Ergo",
+      "name_en": "Amazon Ergo",
+      "type": "model",
+      "aliases": [
+        "Amazon Ergo"
+      ],
+      "pattern": "Amazon Ergo",
+      "event_ids": [
+        "ev-20261201-07"
+      ],
+      "source_ids": [
+        "src-c3885bfd56234a6b"
+      ],
+      "current_judgment_event_id": "ev-20261201-07",
+      "official_source_ids": [
+        "src-c3885bfd56234a6b"
+      ],
+      "last_reviewed_at": "2026-12-01T17:27:49Z",
+      "judgment": {
+        "recommendation": "TRIAL",
+        "judgment_zh": "对编程 agent 团队来说，Ergo 同时提供可下载权重、托管服务和明确价格，适合直接做对照测试。但自托管成本与长任务可靠性仍需实测。",
+        "judgment_en": "For coding-agent teams, Ergo combines downloadable weights, managed serving and explicit pricing. The model is practical to compare on Bedrock, but self-hosting economics and long-horizon reliability need direct testing.",
+        "next_action_zh": "一天内在 Bedrock 上用真实修复任务对比现有编程模型，测补丁成功率、验证率、延迟和总 token 成本。",
+        "next_action_en": "Within one day, compare Ergo on Bedrock against your current coding model for patch success, verification rate, latency and total token cost.",
+        "basis_event_ids": [
+          "ev-20261201-07"
+        ],
+        "reviewed_at": "2026-12-01T17:27:49Z"
+      }
+    },
+    {
+      "id": "unlimited-svg",
+      "name_zh": "Unlimited-SVG",
+      "name_en": "Unlimited-SVG",
+      "type": "model",
+      "aliases": [
+        "Unlimited-SVG"
+      ],
+      "pattern": "Unlimited-SVG",
+      "event_ids": [
+        "ev-20261201-08"
+      ],
+      "source_ids": [
+        "src-59a89b432895de11"
+      ],
+      "current_judgment_event_id": "ev-20261201-08",
+      "official_source_ids": [
+        "src-59a89b432895de11"
+      ],
+      "last_reviewed_at": "2026-12-01T17:27:49Z",
+      "judgment": {
+        "recommendation": "TRIAL",
+        "judgment_zh": "对设计自动化与图表工具来说，它提供了本地生成可编辑结果的可测试路径，而不是只输出扁平图片。试验应重点测几何、文字保真度和 SVG 不完整率。",
+        "judgment_en": "For design automation and diagram tooling, this offers a directly testable local path to editable output rather than flattened images. Trials should measure geometry, text fidelity and incomplete SVG failure rates.",
+        "next_action_zh": "一天内用公开 checkpoint 测图表、截图和 logo 的几何、文字保真度、延迟与有效 SVG 比例。",
+        "next_action_en": "Within one day, test the public checkpoint on diagrams, screenshots and logos for geometry, text fidelity, latency and valid-SVG rate.",
+        "basis_event_ids": [
+          "ev-20261201-08"
+        ],
+        "reviewed_at": "2026-12-01T17:27:49Z"
+      }
     }
   ],
-  "last_updated": "2026-12-01",
-  "total_projects": 319,
-  "last_updated_at": "2026-11-30T17:06:52Z"
+  "last_updated": "2026-12-01T17:27:49Z",
+  "total_projects": 330,
+  "last_updated_at": "2026-12-01T17:27:49Z"
 }

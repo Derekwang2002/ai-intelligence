@@ -241,7 +241,9 @@
       "primary_source": "https://developer.nvidia.com/blog/nvidia-nemotron-3-5-super-vl-powers-specialized-agents-with-multimodal-reasoning/",
       "secondary_sources": [
         "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16",
-        "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB"
+        "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB",
+        "https://developer.nvidia.com/blog/post-train-nvidia-nemotron-3-5-super-vl-for-specialized-computer-use-agents",
+        "https://github.com/NVIDIA-NeMo/Nemotron/tree/main/use-case-examples/Nemotron-3.5-Super-VL"
       ],
       "summary_en": "NVIDIA released downloadable Nemotron 3.5 Super VL and Bolt weights for multimodal agent workflows. Super VL has 120B total and 12B active parameters with up to 1M context; Bolt has 74B total and 9B active parameters, including a 24GB quantized artifact. The models use OpenMDW 1.1 rather than Apache or MIT, and headline performance remains vendor-reported.",
       "summary_zh": "NVIDIA 发布可下载的 Nemotron 3.5 Super VL 与 Bolt 权重，面向多模态 agent 工作流。Super VL 总参数 120B、激活 12B，上下文最长 1M；Bolt 总参数 74B、激活 9B，并提供 24GB 量化 artifact。许可为 OpenMDW 1.1，不是 Apache 或 MIT；主要性能数字仍来自厂商。",
@@ -252,14 +254,18 @@
         "modalities": "text, image and video",
         "context": "Super VL up to 1M; Bolt up to 256K",
         "license": "OpenMDW 1.1",
-        "evidence_limit": "performance claims are NVIDIA or partner reported"
+        "evidence_limit": "single synthetic support application and publisher-run evaluation",
+        "post_training_recipe_2026_11_30": "public NeMo Gym and NeMo RL browser-workflow recipe with train/validation/test split and verifiable rewards",
+        "publisher_result": "support workflow success rose from 50% to 85% across 20 held-out tasks; zero reported regressions"
       },
       "technical_details_zh": {
         "模型": "Super VL 120B/激活12B；Bolt 74B/激活9B",
         "模态": "文本、图像与视频",
         "上下文": "Super VL 最长1M；Bolt 最长256K",
         "许可": "OpenMDW 1.1",
-        "证据限制": "性能数据由 NVIDIA 或合作方报告"
+        "证据限制": "单一合成客服应用与发布方测试",
+        "2026-11-30 后训练方案": "公开 NeMo Gym 与 NeMo RL 浏览器工作流方案，含训练、验证、测试拆分与可验证奖励",
+        "发布方结果": "20 个 held-out 任务成功率从 50% 升至 85%，报告中没有退化任务"
       },
       "tags": [
         "nemotron",
@@ -277,12 +283,14 @@
       "event_fingerprint": "nvidia-nemotron-3-5-super-vl-bolt-open-weights",
       "short_label_zh": "Nemotron 3.5",
       "short_label_en": "Nemotron 3.5",
-      "next_action_zh": "一天内用托管端点跑一个多模态工具任务，记录成功率、延迟、成本，并核对 OpenMDW 义务。",
-      "next_action_en": "Within one day, run one multimodal tool task on a hosted endpoint, recording success, latency and cost while reviewing OpenMDW obligations.",
+      "next_action_zh": "一天内复现 20 个 held-out 任务，并检查 verifier 漏洞、坐标映射、退化任务和 GPU 成本。",
+      "next_action_en": "Within one day, reproduce the 20 held-out tasks and inspect verifier gaps, coordinate mapping, regressions and GPU cost.",
       "source_ids": [
         "src-c04bb70f1b05d38a",
         "src-0843c1ab58bb9212",
-        "src-e8ca48065500447a"
+        "src-e8ca48065500447a",
+        "src-ed60d4891512b205",
+        "src-186afd6f86a05125"
       ],
       "project_ids": [
         "nemotron-3-5"
@@ -292,7 +300,7 @@
         "agents"
       ],
       "first_seen_at": "2026-10-16T15:56:07Z",
-      "last_updated_at": "2026-10-16T15:56:07Z",
+      "last_updated_at": "2026-12-01T17:27:49Z",
       "summary": "NVIDIA released downloadable Nemotron 3.5 Super VL and Bolt weights for multimodal agent workflows. Super VL has 120B total and 12B active parameters with up to 1M context; Bolt has 74B total and 9B active parameters, including a 24GB quantized artifact. The models use OpenMDW 1.1 rather than Apache or MIT, and headline performance remains vendor-reported.",
       "why_it_matters": "For multimodal-agent teams, the weights create a testable alternative with both large-server and 24GB paths. Hardware claims, license obligations and vendor-run benchmarks still need workload-specific validation.",
       "source_type": "official_blog",
@@ -312,6 +320,20 @@
           ],
           "relation": "support",
           "verification": "verified-primary-source"
+        },
+        {
+          "id": "ev-20261015-03-post-training-recipe-evidence",
+          "claim_zh": "NVIDIA 公开 Nemotron 3.5 Super VL 的浏览器后训练方案与 held-out 结果；证据仍限于单一发布方场景。",
+          "claim_en": "NVIDIA publishes a browser post-training recipe and held-out results for Nemotron 3.5 Super VL; evidence remains limited to one publisher-run setting.",
+          "source_ids": [
+            "src-ed60d4891512b205",
+            "src-186afd6f86a05125"
+          ],
+          "event_ids": [
+            "ev-20261015-03"
+          ],
+          "relation": "support",
+          "verification": "recipe and data verified; result not independently reproduced"
         }
       ],
       "changes": [
@@ -327,8 +349,22 @@
           ],
           "historical": false,
           "importance": "major"
+        },
+        {
+          "id": "ev-20261015-03-post-training-recipe",
+          "kind": "update",
+          "occurred_at": "2026-11-30T17:00:00Z",
+          "discovered_at": "2026-12-01T17:27:49Z",
+          "summary_zh": "NVIDIA 开放 Nemotron 浏览器 agent 后训练方案",
+          "summary_en": "NVIDIA opens a Nemotron browser-agent post-training recipe",
+          "evidence_ids": [
+            "ev-20261015-03-post-training-recipe-evidence"
+          ],
+          "historical": false,
+          "importance": "major"
         }
-      ]
+      ],
+      "last_reviewed_at": "2026-12-01T17:27:49Z"
     },
     {
       "event_id": "ev-20261015-04",

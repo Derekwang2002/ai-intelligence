@@ -505,7 +505,7 @@
       "recommendation": "WATCH",
       "event_fingerprint": "microsoft-adversarial-unlearning-evaluation-tofu",
       "short_label_zh": "对抗式 unlearning 评测",
-    "short_label_en": "Unlearning study",
+      "short_label_en": "Unlearning study",
       "next_action_zh": "等待公开代码、更多模型和真实删除场景的独立复现后，再把对抗式 unlearning 评测纳入强制门禁。",
       "next_action_en": "Reassess after public code and independent replication across more models and real deletion scenarios before making adversarial unlearning evaluation a mandatory gate.",
       "source_ids": [
@@ -548,6 +548,306 @@
           "importance": "major"
         }
       ]
+    },
+    {
+      "event_id": "ev-20261130-06",
+      "title": "MExAS shows search agents miss many answers without admitting incompleteness",
+      "title_zh": "MExAS 显示搜索 agent 会漏答且少有不完整提示",
+      "category": "research",
+      "organization": [
+        "academic"
+      ],
+      "published_at": "2026-11-30T18:48:23Z",
+      "source_type": "arxiv",
+      "primary_source": "https://arxiv.org/abs/2611.41869",
+      "secondary_sources": [
+        "https://huggingface.co/datasets/CogComp/MExAS"
+      ],
+      "summary_en": "MExAS introduces exhaustive-search tasks over ten corpora in fact-checking, programming, law and medicine. The authors report that the best tested agent, Opus 5.5, reached 64.4% F1. Codex agents often failed to disclose incompleteness even after examining less than half of a corpus. The dataset is public; the study is a preprint and its results are not independently reproduced.",
+      "summary_zh": "MExAS 在事实核查、编程、法律和医学的十个语料库上评测“找全所有相关答案”。作者报告最佳受测 agent Opus 5.5 的 F1 为 64.4%。Codex agent 即使只查看不到一半语料，也很少说明结果可能不完整。数据集已公开；论文仍是预印本，尚无独立复现。",
+      "why_it_matters_en": "For legal, medical and compliance retrieval, a plausible partial answer can be more dangerous than an explicit failure. Teams can now test coverage and uncertainty disclosure instead of evaluating only top-answer quality.",
+      "why_it_matters_zh": "对法律、医疗与合规检索来说，看似合理但不完整的答案可能比明确失败更危险。团队现在可以同时测覆盖率与不确定性披露，而不只看第一条答案质量。",
+      "technical_details": {
+        "scope": "ten corpora across fact-checking, programming, law and medicine",
+        "metric": "F1 for exhaustive retrieval",
+        "reported_best": "Opus 5.5 at 64.4% F1",
+        "behavioral_limit": "Codex agents rarely disclosed incompleteness after reviewing less than 50% of a corpus",
+        "availability": "public Hugging Face dataset",
+        "evidence_limit": "preprint; authors evaluated frontier agents; no independent reproduction",
+        "time_basis": "arXiv v1 timestamp 2026-11-30T18:48:23Z"
+      },
+      "technical_details_zh": {
+        "范围": "事实核查、编程、法律和医学的十个语料库",
+        "指标": "穷尽检索 F1",
+        "报告最佳结果": "Opus 5.5 为 64.4% F1",
+        "行为限制": "Codex agent 查看不到 50% 语料时仍很少披露不完整",
+        "可用性": "公开 Hugging Face 数据集",
+        "证据限制": "预印本；由作者测试前沿 agent，尚无独立复现",
+        "时间依据": "arXiv v1 时间 2026-11-30T18:48:23Z"
+      },
+      "tags": [
+        "benchmark",
+        "agent",
+        "retrieval",
+        "exhaustive-search",
+        "evaluation"
+      ],
+      "technical_impact": 4,
+      "engineering_value": 4,
+      "adoption_signal": 1,
+      "maturity": 2,
+      "verification_cost": 3,
+      "risk": 2,
+      "recommendation": "TRIAL",
+      "event_fingerprint": "mexas-exhaustive-agentic-search-benchmark",
+      "short_label_zh": "MExAS",
+      "short_label_en": "MExAS",
+      "next_action_zh": "一天内用公开数据跑一个目标 agent，记录 F1、语料覆盖率和“不完整”提示率。",
+      "next_action_en": "Within one day, run one target agent on the public data and record F1, corpus coverage and incomplete-answer disclosure rate.",
+      "source_ids": [
+        "src-a169aa9323d53539",
+        "src-fe249dde1544cc37"
+      ],
+      "project_ids": [
+        "mexas"
+      ],
+      "scenario_ids": [
+        "agents",
+        "research"
+      ],
+      "evidence_stage": "frontier",
+      "evidence": [
+        {
+          "id": "ev-20261130-06-paper-evidence",
+          "claim_zh": "MExAS 公开数据并报告穷尽检索与不完整披露缺口；结果尚待独立复现。",
+          "claim_en": "MExAS releases data and reports exhaustive-retrieval and disclosure gaps; results await independent reproduction.",
+          "source_ids": [
+            "src-a169aa9323d53539",
+            "src-fe249dde1544cc37"
+          ],
+          "event_ids": [
+            "ev-20261130-06"
+          ],
+          "relation": "support",
+          "verification": "paper and dataset verified; study results not independently reproduced"
+        }
+      ],
+      "changes": [
+        {
+          "id": "ev-20261130-06-paper",
+          "kind": "new",
+          "occurred_at": "2026-11-30T18:48:23Z",
+          "discovered_at": "2026-12-01T17:27:49Z",
+          "summary_zh": "MExAS 公开穷尽式 agent 搜索评测",
+          "summary_en": "MExAS releases an exhaustive agentic-search evaluation",
+          "evidence_ids": [
+            "ev-20261130-06-paper-evidence"
+          ],
+          "historical": false,
+          "importance": "major"
+        }
+      ],
+      "first_seen_at": "2026-12-01T17:27:49Z",
+      "last_updated_at": "2026-12-01T17:27:49Z",
+      "summary": "MExAS introduces exhaustive-search tasks over ten corpora in fact-checking, programming, law and medicine. The authors report that the best tested agent, Opus 5.5, reached 64.4% F1. Codex agents often failed to disclose incompleteness even after examining less than half of a corpus. The dataset is public; the study is a preprint and its results are not independently reproduced.",
+      "why_it_matters": "For legal, medical and compliance retrieval, a plausible partial answer can be more dangerous than an explicit failure. Teams can now test coverage and uncertainty disclosure instead of evaluating only top-answer quality.",
+      "record_origin": "incremental-scan"
+    },
+    {
+      "event_id": "ev-20261130-07",
+      "title": "Study finds LLM outputs can statistically reveal hidden prompt secrets",
+      "title_zh": "研究发现无关输出可统计泄露提示词中的秘密",
+      "category": "agent-security",
+      "organization": [
+        "academic"
+      ],
+      "published_at": "2026-11-30T18:16:34Z",
+      "source_type": "arxiv",
+      "primary_source": "https://arxiv.org/abs/2611.41785",
+      "secondary_sources": [],
+      "summary_en": "A preprint identifies a statistical channel the authors call subliminal leakage: hidden prompt secrets can shift token probabilities even when outputs do not repeat them. Across controlled PIN experiments on three open models, attackers ranked candidate secrets from unrelated outputs. The paper does not provide public code and has no independent reproduction.",
+      "summary_zh": "一篇预印本提出“隐性泄露”（subliminal leakage）：即使输出没有复述秘密，提示词中的隐藏信息也会改变 token 概率分布。作者在三个开放模型的受控 PIN 实验中，从无关输出里给候选秘密排序。论文未公开代码，也没有独立复现。",
+      "why_it_matters_en": "For systems that place credentials or private data in model context, lexical redaction alone may not close every inference channel. The attack assumes open-weight likelihood access and repeated outputs, so production risk remains unquantified.",
+      "why_it_matters_zh": "对把凭据或隐私数据放进模型上下文的系统来说，只检查是否直接复述可能不够。攻击依赖开放权重的似然计算和多次输出，真实生产风险仍未量化。",
+      "technical_details": {
+        "models": "Qwen3-8B, Phi-3.5-Mini and OLMo-2-7B",
+        "controlled_secret": "four-digit PIN in the system prompt",
+        "reported_result": "24 of 50 held-out PINs recovered exactly after about 20 filtered outputs across 10,000 candidates",
+        "attack_requirements": "candidate set, same-model likelihood access and repeated stochastic outputs",
+        "artifacts": "paper only; no public code linked",
+        "evidence_limit": "controlled synthetic secrets and no independent reproduction",
+        "time_basis": "arXiv v1 timestamp 2026-11-30T18:16:34Z"
+      },
+      "technical_details_zh": {
+        "模型": "Qwen3-8B、Phi-3.5-Mini 与 OLMo-2-7B",
+        "受控秘密": "system prompt 中的四位 PIN",
+        "报告结果": "约 20 个过滤后输出可在 10,000 个候选中精确恢复 50 个测试 PIN 里的 24 个",
+        "攻击前提": "候选集合、同模型似然访问与多次随机输出",
+        "公开产物": "仅论文，未链接公开代码",
+        "证据限制": "合成秘密受控实验，尚无独立复现",
+        "时间依据": "arXiv v1 时间 2026-11-30T18:16:34Z"
+      },
+      "tags": [
+        "privacy",
+        "side-channel",
+        "prompt-security",
+        "open-weight",
+        "research"
+      ],
+      "technical_impact": 4,
+      "engineering_value": 3,
+      "adoption_signal": 1,
+      "maturity": 1,
+      "verification_cost": 4,
+      "risk": 4,
+      "recommendation": "WATCH",
+      "event_fingerprint": "llm-subliminal-leakage-unrelated-outputs",
+      "short_label_zh": "Subliminal Leakage",
+      "short_label_en": "Subliminal Leakage",
+      "next_action_zh": "等待代码、跨模型独立复现和真实敏感上下文测试后，再将统计泄露纳入强制门禁。",
+      "next_action_en": "Wait for code, cross-model independent replication and real sensitive-context tests before making statistical leakage a mandatory gate.",
+      "source_ids": [
+        "src-9109f3f78acbb107"
+      ],
+      "project_ids": [
+        "subliminal-leakage"
+      ],
+      "scenario_ids": [
+        "research",
+        "agents"
+      ],
+      "evidence_stage": "frontier",
+      "evidence": [
+        {
+          "id": "ev-20261130-07-paper-evidence",
+          "claim_zh": "论文在合成 PIN 实验中观察到无关输出的统计泄露；没有代码或独立复现。",
+          "claim_en": "The paper observes statistical leakage from unrelated outputs in synthetic PIN experiments; code and independent replication are absent.",
+          "source_ids": [
+            "src-9109f3f78acbb107"
+          ],
+          "event_ids": [
+            "ev-20261130-07"
+          ],
+          "relation": "support",
+          "verification": "paper verified; controlled result not independently reproduced"
+        }
+      ],
+      "changes": [
+        {
+          "id": "ev-20261130-07-paper",
+          "kind": "new",
+          "occurred_at": "2026-11-30T18:16:34Z",
+          "discovered_at": "2026-12-01T17:27:49Z",
+          "summary_zh": "研究报告无关输出中的隐性泄露通道",
+          "summary_en": "Study reports a subliminal leakage channel in unrelated outputs",
+          "evidence_ids": [
+            "ev-20261130-07-paper-evidence"
+          ],
+          "historical": false,
+          "importance": "major"
+        }
+      ],
+      "first_seen_at": "2026-12-01T17:27:49Z",
+      "last_updated_at": "2026-12-01T17:27:49Z",
+      "summary": "A preprint identifies a statistical channel the authors call subliminal leakage: hidden prompt secrets can shift token probabilities even when outputs do not repeat them. Across controlled PIN experiments on three open models, attackers ranked candidate secrets from unrelated outputs. The paper does not provide public code and has no independent reproduction.",
+      "why_it_matters": "For systems that place credentials or private data in model context, lexical redaction alone may not close every inference channel. The attack assumes open-weight likelihood access and repeated outputs, so production risk remains unquantified.",
+      "record_origin": "incremental-scan"
+    },
+    {
+      "event_id": "ev-20261130-08",
+      "title": "Cryptographers say Anthropic’s lattice attack does not break current NIST standards",
+      "title_zh": "密码学专家称 Anthropic 的格攻击尚未攻破现行 NIST 标准",
+      "category": "research",
+      "organization": [
+        "Anthropic",
+        "academic"
+      ],
+      "published_at": "2026-11-30T23:07:15Z",
+      "first_seen_at": "2026-12-01T17:27:49Z",
+      "last_updated_at": "2026-12-01T17:27:49Z",
+      "last_reviewed_at": "2026-12-01T17:27:49Z",
+      "source_type": "research_lab",
+      "primary_source": "https://cirg.org/statements/1",
+      "secondary_sources": [],
+      "summary": "The Cryptography and Information Security Research Group published an initial assessment of Anthropic’s privately shared lattice-cryptography results. It says the claimed quantum algorithm improves asymptotic attacks on some structured module-lattice problems, but remains vastly more expensive than existing attacks against current ML-KEM and ML-DSA parameters. The underlying report is not yet public, so the assessment cannot substitute for open peer review.",
+      "summary_en": "The Cryptography and Information Security Research Group published an initial assessment of Anthropic’s privately shared lattice-cryptography results. It says the claimed quantum algorithm improves asymptotic attacks on some structured module-lattice problems, but remains vastly more expensive than existing attacks against current ML-KEM and ML-DSA parameters. The underlying report is not yet public, so the assessment cannot substitute for open peer review.",
+      "summary_zh": "Cryptography and Information Security Research Group 发布对 Anthropic 私下分享的格密码结果的初步评估。其结论是：相关量子算法在部分结构化 module lattice 问题上改进了渐近复杂度，但对现行 ML-KEM 与 ML-DSA 参数仍比已有攻击昂贵得多。原始报告尚未公开，因此这份评估不能替代公开同行评审。",
+      "why_it_matters": "For post-quantum migration teams, the current evidence argues against pausing deployment, while reinforcing crypto agility and high security levels. Reassessment should wait for the full paper and independent cost analysis.",
+      "why_it_matters_en": "For post-quantum migration teams, the current evidence argues against pausing deployment, while reinforcing crypto agility and high security levels. Reassessment should wait for the full paper and independent cost analysis.",
+      "why_it_matters_zh": "对后量子迁移团队来说，现有证据不支持暂停部署，但更强调密码敏捷性和较高安全级别。应等完整论文与独立成本分析后再重评。",
+      "technical_details": {
+        "claim": "quantum quasi-polynomial-time attack on some structured module-lattice problems",
+        "current_standards": "assessors say current ML-KEM and ML-DSA parameters remain far beyond practical attack",
+        "evidence_stage": "initial expert assessment of a privately shared report",
+        "limitation": "Anthropic report and full methodology are not public",
+        "time_basis": "CIRG statement dated 2026-11-30; page timestamp 2026-11-30T23:07:15Z"
+      },
+      "technical_details_zh": {
+        "核心主张": "针对部分结构化 module lattice 问题的量子准多项式时间攻击",
+        "现行标准": "评估者称现行 ML-KEM 与 ML-DSA 参数仍远超实际攻击能力",
+        "证据阶段": "专家对私下分享报告的初步评估",
+        "限制": "Anthropic 原始报告与完整方法尚未公开",
+        "时间依据": "CIRG 声明日期 2026-11-30；页面时间 2026-11-30T23:07:15Z"
+      },
+      "tags": [
+        "cryptography",
+        "post-quantum",
+        "lattice",
+        "security"
+      ],
+      "technical_impact": 4,
+      "engineering_value": 3,
+      "adoption_signal": 2,
+      "maturity": 1,
+      "verification_cost": 5,
+      "risk": 4,
+      "recommendation": "WATCH",
+      "event_fingerprint": "anthropic-lattice-cryptanalysis-2026-11-30",
+      "short_label_zh": "Anthropic lattice result",
+      "short_label_en": "Anthropic lattice result",
+      "next_action_zh": "继续推进 PQC 迁移，优先选择可承受的最高安全级别；待完整报告和独立成本估算公开后重评。",
+      "next_action_en": "Keep the PQC rollout on track, prefer the highest feasible security level and reassess when the full report and independent cost estimates are public.",
+      "source_ids": [
+        "src-35b3e4ba8375d32b"
+      ],
+      "project_ids": [
+        "anthropic-lattice-cryptanalysis"
+      ],
+      "scenario_ids": [
+        "research"
+      ],
+      "evidence_stage": "frontier",
+      "evidence": [
+        {
+          "id": "ev-20261130-08-release-evidence",
+          "claim_zh": "Cryptography and Information Security Research Group 发布对 Anthropic 私下分享的格密码结果的初步评估。其结论是：相关量子算法在部分结构化 module lattice 问题上改进了渐近复杂度，但对现行 ML-KEM 与 ML-DSA 参数仍比已有攻击昂贵得多。原始报告尚未公开，因此这份评估不能替代公开同行评审。",
+          "claim_en": "The Cryptography and Information Security Research Group published an initial assessment of Anthropic’s privately shared lattice-cryptography results. It says the claimed quantum algorithm improves asymptotic attacks on some structured module-lattice problems, but remains vastly more expensive than existing attacks against current ML-KEM and ML-DSA parameters. The underlying report is not yet public, so the assessment cannot substitute for open peer review.",
+          "source_ids": [
+            "src-35b3e4ba8375d32b"
+          ],
+          "event_ids": [
+            "ev-20261130-08"
+          ],
+          "relation": "support",
+          "verification": "Anthropic report and full methodology are not public"
+        }
+      ],
+      "changes": [
+        {
+          "id": "ev-20261130-08-release",
+          "kind": "new",
+          "occurred_at": "2026-11-30T23:07:15Z",
+          "discovered_at": "2026-12-01T17:27:49Z",
+          "summary_zh": "密码学专家称 Anthropic 的格攻击尚未攻破现行 NIST 标准",
+          "summary_en": "Cryptographers say Anthropic’s lattice attack does not break current NIST standards",
+          "evidence_ids": [
+            "ev-20261130-08-release-evidence"
+          ],
+          "historical": false,
+          "importance": "major"
+        }
+      ],
+      "record_origin": "recall-audit"
     }
   ]
 }
