@@ -1,6 +1,6 @@
 {
   "date": "2026-12-01",
-  "provenance": "Incremental intelligence scan 2026-12-01T17:27:49Z.",
+  "provenance": "Incremental intelligence scan 2026-12-01T17:27:49Z. Updated by incremental run 2026-12-02T16:58:28Z.",
   "events": [
     {
       "event_id": "ev-20261201-01",
@@ -841,6 +841,309 @@
         }
       ],
       "record_origin": "recall-audit"
+    },
+    {
+      "event_id": "ev-20261201-09",
+      "title": "InSite-Bench isolates evidence-acquisition failures in search agents",
+      "title_zh": "InSite-Bench 单独测量搜索 agent 的取证失败",
+      "category": "research",
+      "organization": [
+        "academic"
+      ],
+      "published_at": "2026-12-01T18:59:57Z",
+      "source_type": "arxiv",
+      "primary_source": "https://arxiv.org/abs/2612.02456",
+      "secondary_sources": [
+        "https://huggingface.co/datasets/John1208/InSite-Bench"
+      ],
+      "summary_en": "Researchers introduced InSite-Bench with 802 tasks across 145 real websites to separate source discovery from evidence acquisition. Their analysis finds agents can reach the correct resource yet fail to inspect the right view or moment. The dataset is public, while the evaluation code is only promised and results remain a preprint.",
+      "summary_zh": "研究团队发布 InSite-Bench，用 145 个真实网站上的 802 项任务，把“找到来源”和“从页面取得正确证据”分开测量。分析显示，agent 即使到达正确资源，也可能没有查看正确视图或时间点。数据集已公开，评测代码仍只是计划开放，结果属于预印本。",
+      "why_it_matters_en": "For RAG and search-agent teams, retrieval success alone can hide observation failures. The dataset can add an evidence-coverage gate, but full reproduction should wait for the promised code.",
+      "why_it_matters_zh": "对 RAG 与搜索 agent 团队来说，召回成功可能掩盖页面观察失败。公开数据可补充证据覆盖门禁，但完整复现还要等代码开放。",
+      "technical_details": {
+        "tasks": 802,
+        "websites": 145,
+        "scope": "evidence acquisition within a bounded website after a starting URL is given",
+        "availability": "dataset public; evaluation code promised but not yet released",
+        "evidence_limit": "preprint and author-run evaluation; real websites can drift",
+        "time_basis": "arXiv timestamp 2026-12-01T18:59:57Z"
+      },
+      "technical_details_zh": {
+        "任务数": 802,
+        "网站数": 145,
+        "范围": "给定起始 URL 后，在限定网站内取得证据",
+        "可用性": "数据集已公开；评测代码尚未发布",
+        "证据限制": "预印本和作者自测；真实网站会变化",
+        "时间依据": "arXiv 时间 2026-12-01T18:59:57Z"
+      },
+      "tags": [
+        "search-agent",
+        "evaluation",
+        "evidence",
+        "multimodal",
+        "RAG"
+      ],
+      "technical_impact": 3,
+      "engineering_value": 4,
+      "adoption_signal": 1,
+      "maturity": 2,
+      "verification_cost": 3,
+      "risk": 2,
+      "recommendation": "WATCH",
+      "event_fingerprint": "insite-bench-search-agent-evidence-acquisition",
+      "short_label_zh": "InSite-Bench",
+      "short_label_en": "InSite-Bench",
+      "next_action_zh": "等待评测代码开放后，再把一组自有网页任务加入证据覆盖与观察路径回归。",
+      "next_action_en": "Wait for the evaluation code, then add domain web tasks to evidence-coverage and observation-path regression tests.",
+      "source_ids": [
+        "src-77f3e995530bb0c6",
+        "src-2778f2259cc7edbc"
+      ],
+      "project_ids": [
+        "insite-bench"
+      ],
+      "scenario_ids": [
+        "agents",
+        "research"
+      ],
+      "evidence_stage": "frontier",
+      "late_discovery": true,
+      "first_seen_at": "2026-12-02T16:58:28Z",
+      "last_updated_at": "2026-12-02T16:58:28Z",
+      "summary": "Researchers introduced InSite-Bench with 802 tasks across 145 real websites to separate source discovery from evidence acquisition. Their analysis finds agents can reach the correct resource yet fail to inspect the right view or moment. The dataset is public, while the evaluation code is only promised and results remain a preprint.",
+      "why_it_matters": "For RAG and search-agent teams, retrieval success alone can hide observation failures. The dataset can add an evidence-coverage gate, but full reproduction should wait for the promised code.",
+      "record_origin": "incremental-scan",
+      "evidence": [
+        {
+          "id": "ev-20261201-09-study-evidence",
+          "claim_zh": "InSite-Bench 单独测量搜索 agent 的取证失败；公开材料与限制已核验。",
+          "claim_en": "InSite-Bench isolates evidence-acquisition failures in search agents; public artifacts and limits were verified.",
+          "source_ids": [
+            "src-77f3e995530bb0c6",
+            "src-2778f2259cc7edbc"
+          ],
+          "event_ids": [
+            "ev-20261201-09"
+          ],
+          "relation": "support",
+          "verification": "public artifacts verified; results not independently reproduced"
+        }
+      ],
+      "changes": [
+        {
+          "id": "ev-20261201-09-study",
+          "kind": "update",
+          "occurred_at": "2026-12-01T18:59:57Z",
+          "discovered_at": "2026-12-02T16:58:28Z",
+          "summary_zh": "InSite-Bench 单独测量搜索 agent 的取证失败",
+          "summary_en": "InSite-Bench isolates evidence-acquisition failures in search agents",
+          "evidence_ids": [
+            "ev-20261201-09-study-evidence"
+          ],
+          "historical": false,
+          "importance": "major"
+        }
+      ]
+    },
+    {
+      "event_id": "ev-20261201-10",
+      "title": "Microsoft opens Freehand to test minimal agent harnesses",
+      "title_zh": "Microsoft 开放 Freehand 测试极简 agent harness",
+      "category": "ai-engineering",
+      "organization": [
+        "Microsoft Research"
+      ],
+      "published_at": "2026-12-01T18:59:11Z",
+      "source_type": "arxiv",
+      "primary_source": "https://arxiv.org/abs/2612.02442",
+      "secondary_sources": [
+        "https://github.com/microsoft/FreeHand"
+      ],
+      "summary_en": "Microsoft researchers released Freehand, a harness that gives an agent a shell, memory and a budget meter while leaving workflow decisions to the model. Across 11 reported settings, it beat each model’s first-party harness by 5.1 points on average at 49% lower cost. The code is public, but the broad claim depends on author-run tests across selected models and tasks.",
+      "summary_zh": "Microsoft 研究团队发布 Freehand：它只给 agent shell、记忆和预算计量，把工作流决定交给模型。发布方在 11 组设置中报告，Freehand 平均比各模型的一方 harness 高 5.1 分，成本低 49%。代码已公开，但广泛结论仍依赖作者挑选的模型与任务。",
+      "why_it_matters_en": "For coding-agent teams, this creates a reproducible test of whether prompts, fixed timeouts and compaction rules now constrain stronger models. It argues for measuring harness complexity before adding more orchestration.",
+      "why_it_matters_zh": "对 coding agent 团队来说，这提供了一种可复现方法，判断固定 prompt、超时和压缩规则是否开始限制强模型。增加编排前，应先测 harness 复杂度本身的代价。",
+      "technical_details": {
+        "design": "shell, model-managed memory and budget meter; minimal fixed workflow",
+        "evaluation": "five domains, three frontier model families and 11 reported settings",
+        "publisher_result": "5.1 points higher on average at 49% lower cost than first-party harnesses",
+        "artifacts": "public GitHub repository and arXiv paper",
+        "evidence_limit": "author-run comparison; weaker models still favored first-party harnesses",
+        "time_basis": "arXiv timestamp 2026-12-01T18:59:11Z"
+      },
+      "technical_details_zh": {
+        "设计": "shell、模型管理的记忆与预算计量；尽量少固定工作流",
+        "评测": "五个领域、三个前沿模型家族、11 组设置",
+        "发布方结果": "平均高 5.1 分，成本低 49%",
+        "公开产物": "GitHub 仓库与 arXiv 论文",
+        "证据限制": "作者自测；较弱模型仍更适合一方 harness",
+        "时间依据": "arXiv 时间 2026-12-01T18:59:11Z"
+      },
+      "tags": [
+        "agent-harness",
+        "coding-agent",
+        "evaluation",
+        "cost",
+        "open-source"
+      ],
+      "technical_impact": 4,
+      "engineering_value": 5,
+      "adoption_signal": 1,
+      "maturity": 2,
+      "verification_cost": 3,
+      "risk": 3,
+      "recommendation": "TRIAL",
+      "event_fingerprint": "microsoft-freehand-minimal-agent-harness",
+      "short_label_zh": "Freehand",
+      "short_label_en": "Freehand",
+      "next_action_zh": "一天内用公开代码在 20 个真实任务上对比当前 harness 的成功率、成本、时长与失控行为。",
+      "next_action_en": "Within one day, compare the public harness on 20 real tasks for success, cost, duration and uncontrolled behavior.",
+      "source_ids": [
+        "src-436dddee87bb256f",
+        "src-e47775e88855d1c3"
+      ],
+      "project_ids": [
+        "freehand"
+      ],
+      "scenario_ids": [
+        "agents",
+        "research"
+      ],
+      "evidence_stage": "frontier",
+      "late_discovery": true,
+      "first_seen_at": "2026-12-02T16:58:28Z",
+      "last_updated_at": "2026-12-02T16:58:28Z",
+      "summary": "Microsoft researchers released Freehand, a harness that gives an agent a shell, memory and a budget meter while leaving workflow decisions to the model. Across 11 reported settings, it beat each model’s first-party harness by 5.1 points on average at 49% lower cost. The code is public, but the broad claim depends on author-run tests across selected models and tasks.",
+      "why_it_matters": "For coding-agent teams, this creates a reproducible test of whether prompts, fixed timeouts and compaction rules now constrain stronger models. It argues for measuring harness complexity before adding more orchestration.",
+      "record_origin": "incremental-scan",
+      "evidence": [
+        {
+          "id": "ev-20261201-10-study-evidence",
+          "claim_zh": "Microsoft 开放 Freehand 测试极简 agent harness；公开材料与限制已核验。",
+          "claim_en": "Microsoft opens Freehand to test minimal agent harnesses; public artifacts and limits were verified.",
+          "source_ids": [
+            "src-436dddee87bb256f",
+            "src-e47775e88855d1c3"
+          ],
+          "event_ids": [
+            "ev-20261201-10"
+          ],
+          "relation": "support",
+          "verification": "public artifacts verified; results not independently reproduced"
+        }
+      ],
+      "changes": [
+        {
+          "id": "ev-20261201-10-study",
+          "kind": "update",
+          "occurred_at": "2026-12-01T18:59:11Z",
+          "discovered_at": "2026-12-02T16:58:28Z",
+          "summary_zh": "Microsoft 开放 Freehand 测试极简 agent harness",
+          "summary_en": "Microsoft opens Freehand to test minimal agent harnesses",
+          "evidence_ids": [
+            "ev-20261201-10-study-evidence"
+          ],
+          "historical": false,
+          "importance": "major"
+        }
+      ]
+    },
+    {
+      "event_id": "ev-20261201-11",
+      "title": "Study finds green CI can preserve documented exception bugs",
+      "title_zh": "研究发现 CI 变绿后仍可能保留异常处理缺陷",
+      "category": "research",
+      "organization": [
+        "academic"
+      ],
+      "published_at": "2026-12-01T18:54:17Z",
+      "source_type": "arxiv",
+      "primary_source": "https://arxiv.org/abs/2612.02421",
+      "secondary_sources": [],
+      "summary_en": "A preregistered and hash-frozen study tested coding agents on exception handlers whose documentation required propagation. Agents often cleared static-analysis warnings while preserving the bug, and plain CI accepted 85.8% of those wrong repairs in the synthetic trap. Executable contract witnesses reduced the failure sharply on the tested subset, but the study remains a preprint built around one bug family.",
+      "summary_zh": "一项预注册并冻结材料哈希的研究测试 coding agent 修改异常处理器，而文档明确要求异常继续抛出。Agent 经常消除静态分析警告，却保留缺陷；在合成陷阱中，普通 CI 接受了 85.8% 的错误修复。把文档约束变成可执行测试后，受测子集的失败率明显下降，但论文仍是围绕单一 bug 家族的预印本。",
+      "why_it_matters_en": "For coding-agent workflows, a green build does not verify untested behavioral contracts. Teams should convert documented error paths into executable witnesses before trusting autonomous repairs.",
+      "why_it_matters_zh": "对 coding agent 工作流来说，构建通过不代表未覆盖的行为契约正确。信任自动修复前，应把文档中的错误路径变成可执行测试。",
+      "technical_details": {
+        "scope": "exception handlers that should propagate a documented exception",
+        "studies": "two synthetic-code studies plus one study using real library and recent GitHub functions",
+        "publisher_result": "plain CI accepted 85.8% of wrong synthetic repairs; executable witnesses cut tested-subset failure to 0-6%",
+        "mitigation": "docstring review turn and executable contract witness",
+        "evidence_limit": "preprint focused on one bug family; mitigation subset includes post-hoc analysis",
+        "time_basis": "arXiv timestamp 2026-12-01T18:54:17Z"
+      },
+      "technical_details_zh": {
+        "范围": "按文档应继续抛出的异常处理器",
+        "研究设计": "两项合成代码研究，加一项真实库与近期 GitHub 函数研究",
+        "发布方结果": "普通 CI 接受 85.8% 的合成错误修复；可执行契约把受测子集失败率降至 0–6%",
+        "缓解措施": "docstring 复核轮次与可执行契约测试",
+        "证据限制": "预印本，只覆盖一种 bug 家族；部分缓解分析为事后分析",
+        "时间依据": "arXiv 时间 2026-12-01T18:54:17Z"
+      },
+      "tags": [
+        "coding-agent",
+        "CI",
+        "testing",
+        "static-analysis",
+        "reliability"
+      ],
+      "technical_impact": 3,
+      "engineering_value": 5,
+      "adoption_signal": 1,
+      "maturity": 2,
+      "verification_cost": 2,
+      "risk": 2,
+      "recommendation": "TRIAL",
+      "event_fingerprint": "green-ci-swallowed-errors-coding-agent-study",
+      "short_label_zh": "Green CI Study",
+      "short_label_en": "Green CI Study",
+      "next_action_zh": "一天内把三个关键错误路径写成可执行测试，再比较 coding agent 修复前后的行为契约。",
+      "next_action_en": "Within one day, encode three critical error paths as executable tests and compare agent repairs against the behavioral contract.",
+      "source_ids": [
+        "src-fab9696656d5f991"
+      ],
+      "project_ids": [],
+      "scenario_ids": [
+        "agents",
+        "research"
+      ],
+      "evidence_stage": "frontier",
+      "late_discovery": true,
+      "first_seen_at": "2026-12-02T16:58:28Z",
+      "last_updated_at": "2026-12-02T16:58:28Z",
+      "summary": "A preregistered and hash-frozen study tested coding agents on exception handlers whose documentation required propagation. Agents often cleared static-analysis warnings while preserving the bug, and plain CI accepted 85.8% of those wrong repairs in the synthetic trap. Executable contract witnesses reduced the failure sharply on the tested subset, but the study remains a preprint built around one bug family.",
+      "why_it_matters": "For coding-agent workflows, a green build does not verify untested behavioral contracts. Teams should convert documented error paths into executable witnesses before trusting autonomous repairs.",
+      "record_origin": "incremental-scan",
+      "evidence": [
+        {
+          "id": "ev-20261201-11-study-evidence",
+          "claim_zh": "研究发现 CI 变绿后仍可能保留异常处理缺陷；公开材料与限制已核验。",
+          "claim_en": "Study finds green CI can preserve documented exception bugs; public artifacts and limits were verified.",
+          "source_ids": [
+            "src-fab9696656d5f991"
+          ],
+          "event_ids": [
+            "ev-20261201-11"
+          ],
+          "relation": "support",
+          "verification": "public artifacts verified; results not independently reproduced"
+        }
+      ],
+      "changes": [
+        {
+          "id": "ev-20261201-11-study",
+          "kind": "update",
+          "occurred_at": "2026-12-01T18:54:17Z",
+          "discovered_at": "2026-12-02T16:58:28Z",
+          "summary_zh": "研究发现 CI 变绿后仍可能保留异常处理缺陷",
+          "summary_en": "Study finds green CI can preserve documented exception bugs",
+          "evidence_ids": [
+            "ev-20261201-11-study-evidence"
+          ],
+          "historical": false,
+          "importance": "major"
+        }
+      ]
     }
   ]
 }

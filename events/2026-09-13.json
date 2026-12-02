@@ -1,11 +1,11 @@
 {
   "date": "2026-09-13",
-  "provenance": "Incremental scan [2026-09-13T01:02:19Z, 2026-09-13T16:00:31Z], with retrieval overlap from 2026-09-12T22:02:19Z. PyPI and GitHub release timestamps both fall inside the strict window; the release is an installable release candidate, not stable GA. Updated by incremental run 2026-11-20T17:07:11Z; window [2026-11-19T17:02:18Z, 2026-11-20T17:07:11Z], overlap from 2026-11-19T14:02:18Z.",
+  "provenance": "Incremental scan [2026-09-13T01:02:19Z, 2026-09-13T16:00:31Z], with retrieval overlap from 2026-09-12T22:02:19Z. PyPI and GitHub release timestamps both fall inside the strict window; the release is an installable release candidate, not stable GA. Updated by incremental run 2026-11-20T17:07:11Z; window [2026-11-19T17:02:18Z, 2026-11-20T17:07:11Z], overlap from 2026-11-19T14:02:18Z. Updated by incremental run 2026-12-02T16:58:28Z.",
   "events": [
     {
       "event_id": "ev-20260913-01",
-      "title": "LiteLLM 1.108.21 LTS fixes failed-request spend accounting",
-      "title_zh": "LiteLLM 1.108.21 修复失败请求费用漏记",
+      "title": "LiteLLM 1.108.22 LTS fixes cache and retrieval request failures",
+      "title_zh": "LiteLLM 1.108.22 LTS 修复缓存与检索请求失败",
       "category": "ai-engineering",
       "organization": [
         "BerriAI",
@@ -13,7 +13,7 @@
       ],
       "published_at": "2026-09-13T03:58:55Z",
       "first_seen_at": "2026-09-13T16:00:31Z",
-      "last_updated_at": "2026-11-29T16:59:04Z",
+      "last_updated_at": "2026-12-02T16:58:28Z",
       "source_type": "package_registry",
       "primary_source": "https://github.com/BerriAI/litellm/releases/tag/v1.108.21",
       "secondary_sources": [
@@ -46,12 +46,12 @@
         "https://github.com/BerriAI/litellm/releases/tag/v1.108.19",
         "https://github.com/BerriAI/litellm/releases/tag/v1.108.20"
       ],
-      "summary": "LiteLLM 1.108.21 LTS fixes failed requests being stored as zero-cost rows in spend logs and daily usage. The defect could make upstream failures disappear from cost reports even when a request consumed resources. The evidence is a signed maintainer release; the accounting path has not been independently replayed.",
-      "why_it_matters": "For gateway teams, failed calls still need auditable cost attribution; zeroing them hides real spend and can distort budgets, chargeback and incident review.",
-      "summary_zh": "LiteLLM 1.108.21 LTS 修复失败请求被记成零费用的问题，影响 spend log 与 daily usage。这个缺陷会让已消耗资源的上游失败从成本报表中消失。证据来自带签名的官方 release；计费路径尚无独立复跑。",
-      "summary_en": "LiteLLM 1.108.21 LTS fixes failed requests being stored as zero-cost rows in spend logs and daily usage. The defect could make upstream failures disappear from cost reports even when a request consumed resources. The evidence is a signed maintainer release; the accounting path has not been independently replayed.",
-      "why_it_matters_zh": "对网关团队来说，失败调用也要保留可审计的成本归属；把它们清零会掩盖真实费用，并扭曲预算、内部计费与事故复盘。",
-      "why_it_matters_en": "For gateway teams, failed calls still need auditable cost attribution; zeroing them hides real spend and can distort budgets, chargeback and incident review.",
+      "summary": "LiteLLM 1.108.22 LTS adds OpenAI Decisions cache controls and fixes Gemini 4 cache-control failures, Bedrock knowledge-base filenames, Bedrock Converse extra_body requests and a realtime health-check failure. The patch has no stated upgrade action. It improves gateway correctness, while provider-specific accounting and cache behavior still need regression tests.",
+      "why_it_matters": "For multi-provider gateways, these fixes address silent source attribution and request-compatibility failures in RAG and cached calls. Adopt the LTS patch after provider-specific regression and spend checks.",
+      "summary_zh": "LiteLLM 1.108.22 LTS 加入 OpenAI Decisions 缓存控制，并修复 Gemini 4 cache_control 失败、Bedrock knowledge base 文件名错配、Bedrock Converse extra_body 请求和 realtime 健康检查问题。该补丁没有声明升级动作。它改善 gateway 正确性，但各提供商的计费与缓存行为仍要回归。",
+      "summary_en": "LiteLLM 1.108.22 LTS adds OpenAI Decisions cache controls and fixes Gemini 4 cache-control failures, Bedrock knowledge-base filenames, Bedrock Converse extra_body requests and a realtime health-check failure. The patch has no stated upgrade action. It improves gateway correctness, while provider-specific accounting and cache behavior still need regression tests.",
+      "why_it_matters_zh": "对多提供商 gateway 来说，这些修复覆盖 RAG 来源归属和缓存请求兼容性问题。完成逐提供商回归与费用核对后可采用 LTS 补丁。",
+      "why_it_matters_en": "For multi-provider gateways, these fixes address silent source attribution and request-compatibility failures in RAG and cached calls. Adopt the LTS patch after provider-specific regression and spend checks.",
       "technical_details": {
         "release": "v1.102.0 stable; first stable PyPI artifact uploaded 2026-09-20T04:41:12.814548Z; Git tag commit 95293834e833b2d2979f87d1bd2a5be45db6728a",
         "agent_skills": "serves registered skills through an Agent Skills well-known index and configures Claude Code or Codex with a gateway key",
@@ -70,7 +70,7 @@
         "latest_version": "1.106.4",
         "supply_chain_change": "Container image signing key changed; old cosign verification policies will fail until updated. The eMudhra root CA was removed.",
         "image_digest": "e3fe3e08c44b16407fe0b37c43b4f8b603b3a0f4ee74c29e647bc022d762c2c0",
-        "time_basis": "GitHub release published 2026-10-25T09:39:15Z.",
+        "time_basis": "GitHub release 2026-12-02T00:12:35Z",
         "update_2026_10_25": "1.106.4 fixes proxy startup failures when the remote model-cost map is unavailable and removes several container-scan false positives; fixes are backported to 1.104.7 and 1.105.5.",
         "latest_stable": "1.109.1",
         "release_2026_11_04": "Signed images; credential leak fixes; MCP OAuth/session/toolsets; streaming guardrails; budget and admission repairs",
@@ -113,7 +113,12 @@
         "update_2026_11_28": "Rejects non-string Anthropic tool-call IDs; retains provider usage on cancelled OpenAI/Azure Responses streams; fixes GET /audit after team or key updates.",
         "time_basis_2026_11_28": "Official GitHub release published 2026-11-27T21:37:18Z inside the strict scan window.",
         "update_2026_11_30": "Fixes failed requests being recorded as zero-cost rows in spend logs and daily usage.",
-        "time_basis_2026_11_30": "Official GitHub release published 2026-11-28T22:10:07Z inside the strict scan window."
+        "time_basis_2026_11_30": "Official GitHub release published 2026-11-28T22:10:07Z inside the strict scan window.",
+        "lts_version": "1.108.22",
+        "OpenAI": "Decisions prompt cache key, options and breakpoints",
+        "Bedrock": "correct knowledge-base filenames and Converse extra_body support",
+        "Gemini": "cache_control and realtime health fixes",
+        "upgrade": "no action required in release notes"
       },
       "technical_details_zh": {
         "版本": "v1.102.0 稳定版；首个稳定 PyPI 产物上传于 2026-09-20T04:41:12.814548Z；Git tag 指向 commit 95293834e833b2d2979f87d1bd2a5be45db6728a",
@@ -133,7 +138,7 @@
         "最新版本": "1.106.4",
         "供应链变化": "容器镜像签名密钥已更换；旧 cosign 校验策略会失败，eMudhra root CA 也已移除。",
         "镜像摘要": "e3fe3e08c44b16407fe0b37c43b4f8b603b3a0f4ee74c29e647bc022d762c2c0",
-        "时间依据": "GitHub release 发布于 2026-10-25T09:39:15Z。",
+        "时间依据": "GitHub release 2026-12-02T00:12:35Z",
         "2026-10-25 更新": "1.106.4 修复远程模型成本表不可达时 proxy 启动 ImportError，并消除多项容器扫描误报；修复也回移到 1.104.7 与 1.105.5。",
         "最新稳定版": "1.109.1",
         "2026-11-04 更新": "签名镜像；凭据泄露修复；MCP OAuth/session/toolset；流式护栏；预算与准入修复",
@@ -176,7 +181,12 @@
         "2026-11-28 更新": "拒绝非字符串 Anthropic tool-call ID；取消 OpenAI／Azure Responses 流时保留 provider usage；修复团队或 key 更新后的 GET /audit。",
         "2026-11-28 时间依据": "GitHub 官方 release 发布于 2026-11-27T21:37:18Z，位于严格扫描窗口内。",
         "2026-11-30 更新": "修复失败请求在 spend log 与 daily usage 中被记成零费用的问题。",
-        "2026-11-30 时间依据": "GitHub 官方 release 发布于 2026-11-28T22:10:07Z，位于严格扫描窗口内。"
+        "2026-11-30 时间依据": "GitHub 官方 release 发布于 2026-11-28T22:10:07Z，位于严格扫描窗口内。",
+        "LTS 版本": "1.108.22",
+        "OpenAI": "Decisions prompt cache key、options 与 breakpoints",
+        "Bedrock": "修复 knowledge base 文件名与 Converse extra_body",
+        "Gemini": "修复 cache_control 与 realtime health",
+        "升级": "release notes 声明无需操作"
       },
       "tags": [
         "litellm",
@@ -227,7 +237,8 @@
         "src-c26bdc217845572f",
         "src-1a9fa9ea3375fe61",
         "src-b49f2f9239a32873",
-        "src-3d7e3ee70bde629c"
+        "src-3d7e3ee70bde629c",
+        "src-aabff15882004caf"
       ],
       "project_ids": [
         "mcp",
@@ -580,6 +591,19 @@
           ],
           "relation": "support",
           "verification": "verified-primary-source; runtime accounting not independently replayed"
+        },
+        {
+          "id": "ev-20260913-01-litellm-1-108-22-evidence",
+          "claim_zh": "LiteLLM 1.108.22 LTS 修复缓存、RAG 来源与实时健康问题。",
+          "claim_en": "LiteLLM 1.108.22 LTS fixes caching, RAG source and realtime-health failures.",
+          "source_ids": [
+            "src-aabff15882004caf"
+          ],
+          "event_ids": [
+            "ev-20260913-01"
+          ],
+          "relation": "support",
+          "verification": "verified-primary-source"
         }
       ],
       "changes": [
@@ -918,11 +942,24 @@
           ],
           "historical": false,
           "importance": "major"
+        },
+        {
+          "id": "ev-20260913-01-litellm-1-108-22",
+          "kind": "update",
+          "occurred_at": "2026-12-02T00:12:35Z",
+          "discovered_at": "2026-12-02T16:58:28Z",
+          "summary_zh": "LiteLLM 1.108.22 LTS 修复缓存、RAG 来源与实时健康问题。",
+          "summary_en": "LiteLLM 1.108.22 LTS fixes caching, RAG source and realtime-health failures.",
+          "evidence_ids": [
+            "ev-20260913-01-litellm-1-108-22-evidence"
+          ],
+          "historical": false,
+          "importance": "major"
         }
       ],
       "update_2026_09_28": "LiteLLM 1.103.0 adds Claude Code gateway, RFC 8693 token exchange, MCP client/session controls and routing/budget fixes; stays TRIAL",
-      "next_action_zh": "一天内构造有计费用量的上游 4xx、5xx 与超时请求，核对 spend log、daily usage、预算和内部计费不再归零。",
-      "next_action_en": "Within one day, send metered upstream 4xx, 5xx and timeout failures; verify spend logs, daily usage, budgets and chargeback no longer zero them.",
+      "next_action_zh": "升级后回归 Gemini 缓存、Bedrock 来源文件名、extra_body、健康检查与费用核对。",
+      "next_action_en": "After upgrading, regress Gemini caching, Bedrock source filenames, extra_body, health checks and spend accounting.",
       "short_label_zh": "LiteLLM 1.108.21",
       "short_label_en": "LiteLLM 1.108.21",
       "last_reviewed_at": "2026-11-29T16:59:04Z"

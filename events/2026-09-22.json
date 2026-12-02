@@ -1,6 +1,6 @@
 {
   "date": "2026-09-22",
-  "provenance": "Incremental scan started 2026-09-22T16:02:37Z; strict window [2026-09-21T16:01:24Z, 2026-09-22T16:02:37Z]. GitHub stable release metadata and release notes were verified against the event index. Appended by the 2026-09-24T16:01:46Z run: GPT-6 Sol/Luna and Claude Opus 5.5 became officially available after the prior checkpoint; Qwen Code 0.24.4 was recovered from the three-hour overlap; UK AISI's EvalEval publication is date-only and was recovered as a documented coverage-gap correction.",
+  "provenance": "Incremental scan started 2026-09-22T16:02:37Z; strict window [2026-09-21T16:01:24Z, 2026-09-22T16:02:37Z]. GitHub stable release metadata and release notes were verified against the event index. Appended by the 2026-09-24T16:01:46Z run: GPT-6 Sol/Luna and Claude Opus 5.5 became officially available after the prior checkpoint; Qwen Code 0.24.4 was recovered from the three-hour overlap; UK AISI's EvalEval publication is date-only and was recovered as a documented coverage-gap correction. Updated by incremental run 2026-12-02T16:58:28Z.",
   "events": [
     {
       "event_id": "ev-20260922-01",
@@ -500,8 +500,8 @@
     },
     {
       "event_id": "ev-20260922-04",
-      "title": "Qwen Code 0.29.1 adds shared workspaces and microVM PR verification",
-      "title_zh": "Qwen Code 0.29.1 增加共享 workspace 与 microVM 验证",
+      "title": "Qwen Code 0.29.2 exposes session skills and parallelizes tool hooks",
+      "title_zh": "Qwen Code 0.29.2 公开会话技能并并行执行工具 hook",
       "category": "developer-tools",
       "organization": [
         "Alibaba",
@@ -509,7 +509,7 @@
       ],
       "published_at": "2026-09-22T15:15:06Z",
       "first_seen_at": "2026-09-24T16:01:46Z",
-      "last_updated_at": "2026-11-30T17:06:52Z",
+      "last_updated_at": "2026-12-02T16:58:28Z",
       "source_type": "release_notes",
       "primary_source": "https://github.com/QwenLM/qwen-code/releases/tag/v0.29.1",
       "secondary_sources": [
@@ -544,12 +544,12 @@
         "https://github.com/QwenLM/qwen-code/releases/tag/v0.28.7",
         "https://github.com/QwenLM/qwen-code/releases/tag/v0.29.1"
       ],
-      "summary": "Qwen Code 0.29.1 adds opt-in hosted work polling with claims, shared resident external workspaces and automatic write-permission PR runs. Its PR workflows now include multi-round audit and local checks plus microVM verification with a golden root filesystem on Apple VZ/vfkit. These are project release notes and tests, not independent production evidence.",
-      "why_it_matters": "For long-running coding-agent teams, shared work claiming and reusable workspaces move orchestration closer to a persistent worker pool, while microVM checks offer a stronger isolation path for untrusted PRs.",
-      "summary_zh": "Qwen Code 0.29.1 增加可选的托管任务轮询与认领、共享常驻外部 workspace，以及自动执行有写权限的 PR 任务。PR 流程加入多轮审计、本地检查和基于 Apple VZ／vfkit 的 golden rootfs microVM 验证。证据来自项目 release notes 与测试，并非独立生产数据。",
-      "summary_en": "Qwen Code 0.29.1 adds opt-in hosted work polling with claims, shared resident external workspaces and automatic write-permission PR runs. Its PR workflows now include multi-round audit and local checks plus microVM verification with a golden root filesystem on Apple VZ/vfkit. These are project release notes and tests, not independent production evidence.",
-      "why_it_matters_zh": "对长时程 coding agent 团队来说，任务认领和可复用 workspace 让编排更接近持久 worker pool；microVM 则为不可信 PR 提供更强的隔离验证路径。",
-      "why_it_matters_en": "For long-running coding-agent teams, shared work claiming and reusable workspaces move orchestration closer to a persistent worker pool, while microVM checks offer a stronger isolation path for untrusted PRs.",
+      "summary": "Qwen Code 0.29.2 adds an authenticated read-only API for session skills and runs independent PreToolUse hooks concurrently. The publisher reports the six-read fixture falling from 1,897.54 ms to 385.31 ms. It also adds per-model thinking and context defaults plus Arabic support; the latency figure is a project fixture, not an independent workload result.",
+      "why_it_matters": "For managed-agent teams, session-skill introspection and lower hook latency improve control-plane usability. Parallel hooks may expose ordering assumptions, so test side effects and audit ordering before broad rollout.",
+      "summary_zh": "Qwen Code 0.29.2 加入经过认证的只读 session skills API，并并行执行互不依赖的 PreToolUse hook。发布方报告六次读取 fixture 从 1,897.54 ms 降到 385.31 ms。版本还加入逐模型 thinking 与上下文默认值和阿拉伯语支持；延迟数字来自项目 fixture，不是独立工作负载。",
+      "summary_en": "Qwen Code 0.29.2 adds an authenticated read-only API for session skills and runs independent PreToolUse hooks concurrently. The publisher reports the six-read fixture falling from 1,897.54 ms to 385.31 ms. It also adds per-model thinking and context defaults plus Arabic support; the latency figure is a project fixture, not an independent workload result.",
+      "why_it_matters_zh": "对 managed agent 团队来说，session skill 查询和更低 hook 延迟改善控制面可用性。并行 hook 可能暴露顺序假设，扩大部署前要测试副作用与审计顺序。",
+      "why_it_matters_en": "For managed-agent teams, session-skill introspection and lower hook latency improve control-plane usability. Parallel hooks may expose ordering assumptions, so test side effects and audit ordering before broad rollout.",
       "technical_details": {
         "latest_version": "1.0.0-preview.1",
         "availability": "public GitHub release",
@@ -558,7 +558,7 @@
         "repair_control": "bounded autofix retries with human handoff; PR-watch supports --in-place repair",
         "verification": "isolated verification workspace",
         "reliability": "recovery, locking and CUA 0.27 integration fixes",
-        "time_basis": "0.26.8 published 2026-11-05T16:23:57Z; 0.26.9 published 2026-11-06T16:07:57Z.",
+        "time_basis": "GitHub release 2026-12-02T00:53:22Z",
         "latest_stable": "0.27.4",
         "release_2026_11_02": "Web Shell activity and performance telemetry; evidence-gated managed recovery; MCP/OAuth/approval hardening",
         "time_basis_2026_11_02": "GitHub release published 2026-11-02T18:22:40Z",
@@ -582,7 +582,7 @@
         "update_2026_11_17": "v0.28.0 uses one shared agent loop across headless, TUI and subagents, adds external-workspace execution, managed worktree sessions and cross-session messaging, and hardens transcript and protected-workspace handling.",
         "update_2026_11_21": "v0.28.3 adds managed channels, evidence-settled chat lifecycle, identity-bound ledgers, idle suspension, restart recovery and bounded SSE admission.",
         "time_basis_2026_11_21": "GitHub stable release published 2026-11-21T01:45:48Z.",
-        "stable_version": "0.29.1",
+        "stable_version": "0.29.2",
         "update_2026_11_23": "Local Web Shell artifact library; owner-private runtime state directory; protected persisted tool-output recovery; Autofix terminal-control and bidi sanitization; managed-agent lifecycle fixes",
         "time_basis_2026_11_23": "GitHub release published 2026-11-22T12:04:21Z inside the strict scan window.",
         "update_2026_11_26": "Managed sessions park on approvals, questions and background work, recover after cold harness restarts, default to the event bus, background queued shell work and retry idempotent Web Shell reads.",
@@ -592,7 +592,10 @@
         "update_2026_11_29": "Broker failover recovery after result/checkpoint verification; workspace memory across worktrees; fail-closed host probes and per-round VM staging for PR verification.",
         "time_basis_2026_11_29": "Official GitHub stable release published 2026-11-28T10:00:05Z; desktop release followed at 2026-11-28T11:24:42Z.",
         "update_2026_12_01": "Opt-in hosted work polling with claims; shared resident external workspaces; automatic write-permission PR runs; multi-round /autofix-pr audits; /verify-pr microVM checks with a golden rootfs on Apple VZ/vfkit.",
-        "time_basis_2026_12_01": "Official GitHub stable release published 2026-11-29T17:43:37Z inside the strict scan window."
+        "time_basis_2026_12_01": "Official GitHub stable release published 2026-11-29T17:43:37Z inside the strict scan window.",
+        "API": "authenticated read-only session-skills endpoint",
+        "hooks": "independent PreToolUse hooks run concurrently",
+        "publisher_fixture": "six reads median 1,897.54 ms to 385.31 ms"
       },
       "technical_details_zh": {
         "最新版本": "1.0.0-preview.1",
@@ -602,7 +605,7 @@
         "修复控制": "autofix 重试有上限并转人工；PR-watch 支持 --in-place 修复",
         "验证": "隔离验证 workspace",
         "可靠性": "恢复、锁与 CUA 0.27 集成修复",
-        "时间依据": "GitHub release 发布于 2026-11-26T05:51:04Z",
+        "时间依据": "GitHub release 2026-12-02T00:53:22Z",
         "最新稳定版": "0.27.4",
         "2026-11-02 更新": "Web Shell 活动与性能遥测、证据门控的托管恢复，以及 MCP/OAuth/审批加固",
         "2026-11-04 更新": "目录信任；/verify-pr Docker 流程；宿主凭据代理；默认关闭且受 token 保护的远程服务",
@@ -625,7 +628,7 @@
         "2026-11-17 更新": "v0.28.0 让 headless、TUI 与 subagent 共用同一套 agent loop，加入外部 workspace 执行、托管 worktree 会话与跨会话消息，并加固 transcript 和受保护 workspace。",
         "2026-11-21 更新": "v0.28.3 加入托管渠道、基于证据的 chat 生命周期、绑定身份的账本、闲置挂起、重启恢复与受限 SSE 准入。",
         "2026-11-21 时间依据": "GitHub 稳定版时间为 2026-11-21T01:45:48Z。",
-        "稳定版本": "0.29.1",
+        "稳定版本": "0.29.2",
         "2026-11-23 更新": "本地 Web Shell artifact library；仅属主可访问的 runtime 状态目录；持久化工具输出恢复保护；Autofix 终端控制字符与双向文本覆盖符清洗；托管 agent 生命周期修复",
         "2026-11-23 时间依据": "GitHub release 发布于 2026-11-22T12:04:21Z，位于严格扫描窗口内。",
         "2026-11-26 更新": "托管会话可在审批、提问与后台任务时暂停，harness 冷启动后恢复；event bus 默认开启；排队 shell 转后台；幂等 Web Shell 读取可重试",
@@ -634,7 +637,10 @@
         "2026-11-29 更新": "核对结果与 checkpoint 后恢复 Broker 故障转移；workspace memory 跨 worktree 保留；PR 验证加入失败关闭主机探测与逐轮 VM 暂存。",
         "2026-11-29 时间依据": "GitHub 官方稳定版发布于 2026-11-28T10:00:05Z；Desktop 版发布于 2026-11-28T11:24:42Z。",
         "2026-12-01 更新": "可选托管任务轮询与认领；共享常驻外部 workspace；自动执行有写权限的 PR 任务；多轮 /autofix-pr 审计；基于 Apple VZ／vfkit golden rootfs 的 /verify-pr microVM 验证。",
-        "2026-12-01 时间依据": "GitHub 官方稳定版发布于 2026-11-29T17:43:37Z，位于严格扫描窗口内。"
+        "2026-12-01 时间依据": "GitHub 官方稳定版发布于 2026-11-29T17:43:37Z，位于严格扫描窗口内。",
+        "API": "经过认证的只读 session skills endpoint",
+        "Hook": "独立 PreToolUse hook 并行运行",
+        "发布方 fixture": "六次读取中位数从 1,897.54 ms 降到 385.31 ms"
       },
       "tags": [
         "qwen-code",
@@ -688,7 +694,8 @@
         "src-cc7c15279b456959",
         "src-3a1fb42fcbe33fb6",
         "src-dbe1dcd65021a0cd",
-        "src-743dcd3273cba29e"
+        "src-743dcd3273cba29e",
+        "src-5ccdb554683c8f8c"
       ],
       "project_ids": [
         "qwen-code"
@@ -1090,6 +1097,19 @@
           ],
           "relation": "support",
           "verification": "verified-primary-source; behavior not independently reproduced"
+        },
+        {
+          "id": "ev-20260922-04-qwen-code-0-29-2-evidence",
+          "claim_zh": "Qwen Code 0.29.2 公开会话技能并并行运行 hook。",
+          "claim_en": "Qwen Code 0.29.2 exposes session skills and parallelizes hooks.",
+          "source_ids": [
+            "src-5ccdb554683c8f8c"
+          ],
+          "event_ids": [
+            "ev-20260922-04"
+          ],
+          "relation": "support",
+          "verification": "verified-primary-source"
         }
       ],
       "changes": [
@@ -1479,6 +1499,19 @@
           ],
           "historical": false,
           "importance": "major"
+        },
+        {
+          "id": "ev-20260922-04-qwen-code-0-29-2",
+          "kind": "update",
+          "occurred_at": "2026-12-02T00:53:22Z",
+          "discovered_at": "2026-12-02T16:58:28Z",
+          "summary_zh": "Qwen Code 0.29.2 公开会话技能并并行运行 hook。",
+          "summary_en": "Qwen Code 0.29.2 exposes session skills and parallelizes hooks.",
+          "evidence_ids": [
+            "ev-20260922-04-qwen-code-0-29-2-evidence"
+          ],
+          "historical": false,
+          "importance": "major"
         }
       ],
       "editorial_pick": {
@@ -1490,8 +1523,8 @@
       },
       "short_label_zh": "Qwen Code 0.29.1",
       "short_label_en": "Qwen Code 0.29.1",
-      "next_action_zh": "一天内让两个 worker 认领同一队列，并用 microVM 跑不可信 PR，核对重复领取、workspace 串扰与隔离失败。",
-      "next_action_en": "Within one day, have two workers claim from one queue and run an untrusted PR in a microVM; test duplicate claims, workspace cross-talk and isolation failure.",
+      "next_action_zh": "升级后用有副作用的工具测试并行 hook 顺序、审计记录、失败阻断和延迟。",
+      "next_action_en": "After upgrading, test parallel-hook ordering, audit records, failure blocking and latency with side-effecting tools.",
       "last_reviewed_at": "2026-11-30T17:06:52Z"
     },
     {

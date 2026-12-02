@@ -1,6 +1,6 @@
 {
   "date": "2026-08-25",
-  "provenance": "Captured by 2026-08-28T00:31:03Z run (scan window [2026-08-24T00:00:29Z, 2026-08-28T00:31:03Z]). GLM-5.3-Flash verified via Hugging Face API (repo createdAt 2026-08-25T06:45:05Z, MIT license, model card) plus z.ai official blog; Gemini CLI a2a-server verified via GitHub release tag v0.57.0 (published 2026-08-25T18:37:14Z, packages/a2a-server in tag tree) and npm registry (@google/gemini-cli-a2a-server@0.57.0). Appended by 2026-08-30T00:00:20Z run: ev-20260825-03 (OpenAI Jalapeño first results, Hot Chips 2026-08-25) recovered as a coverage gap from the same window. Appended by the 2026-09-02T00:01:14Z run: adoption/version-line/watch-item updates recorded as update_2026_09_02 keys. Updated by incremental run 2026-11-20T17:07:11Z; window [2026-11-19T17:02:18Z, 2026-11-20T17:07:11Z], overlap from 2026-11-19T14:02:18Z. Updated by recall audit in run 2026-11-20T17:07:11Z.",
+  "provenance": "Captured by 2026-08-28T00:31:03Z run (scan window [2026-08-24T00:00:29Z, 2026-08-28T00:31:03Z]). GLM-5.3-Flash verified via Hugging Face API (repo createdAt 2026-08-25T06:45:05Z, MIT license, model card) plus z.ai official blog; Gemini CLI a2a-server verified via GitHub release tag v0.57.0 (published 2026-08-25T18:37:14Z, packages/a2a-server in tag tree) and npm registry (@google/gemini-cli-a2a-server@0.57.0). Appended by 2026-08-30T00:00:20Z run: ev-20260825-03 (OpenAI Jalapeño first results, Hot Chips 2026-08-25) recovered as a coverage gap from the same window. Appended by the 2026-09-02T00:01:14Z run: adoption/version-line/watch-item updates recorded as update_2026_09_02 keys. Updated by incremental run 2026-11-20T17:07:11Z; window [2026-11-19T17:02:18Z, 2026-11-20T17:07:11Z], overlap from 2026-11-19T14:02:18Z. Updated by recall audit in run 2026-11-20T17:07:11Z. Updated by incremental run 2026-12-02T16:58:28Z.",
   "events": [
     {
       "event_id": "ev-20260825-01",
@@ -127,15 +127,15 @@
     },
     {
       "event_id": "ev-20260825-02",
-      "title": "Gemini CLI 0.70 tightens MCP and shell permission checks",
-      "title_zh": "Gemini CLI 0.70 收紧 MCP 与 shell 权限检查",
+      "title": "Gemini CLI 0.72 hardens A2A authentication and session handling",
+      "title_zh": "Gemini CLI 0.72 加固 A2A 认证与会话处理",
       "category": "developer-tools",
       "organization": [
         "Google"
       ],
       "published_at": "2026-08-25T18:37:14Z",
       "first_seen_at": "2026-08-28T00:31:03Z",
-      "last_updated_at": "2026-11-20T17:07:11Z",
+      "last_updated_at": "2026-12-02T16:58:28Z",
       "source_type": "github",
       "primary_source": "https://github.com/google-gemini/gemini-cli/releases/tag/v0.57.0",
       "secondary_sources": [
@@ -149,12 +149,12 @@
         "https://github.com/google-gemini/gemini-cli/releases/tag/v0.66.0",
         "https://github.com/google-gemini/gemini-cli/releases/tag/v0.68.0"
       ],
-      "summary": "Gemini CLI 0.70 skips system MCP servers whose command files have insecure permissions and keeps unresolved shell expansions in ASK_USER. It also makes argument-pattern checks linear-time and fixes worktree, authentication-restart, Unicode preview and long-request behavior.",
-      "why_it_matters": "The release reduces silent privilege expansion at MCP and shell boundaries but changes security-sensitive behavior. Teams should trial it against their managed servers and command policies before broad rollout.",
-      "summary_zh": "Gemini CLI 0.70 会跳过命令文件权限不安全的系统 MCP server，并让无法解析的 shell expansion 保持 ASK_USER。版本还把参数模式检查改为线性时间，并修复 worktree、认证重启、Unicode 预览和长请求行为。",
-      "why_it_matters_zh": "这个版本减少 MCP 与 shell 边界上的静默提权，但也改变安全敏感行为。团队应先用自有 managed server 和命令策略小范围验证。",
-      "summary_en": "Gemini CLI 0.70 skips system MCP servers whose command files have insecure permissions and keeps unresolved shell expansions in ASK_USER. It also makes argument-pattern checks linear-time and fixes worktree, authentication-restart, Unicode preview and long-request behavior.",
-      "why_it_matters_en": "The release reduces silent privilege expansion at MCP and shell boundaries but changes security-sensitive behavior. Teams should trial it against their managed servers and command policies before broad rollout.",
+      "summary": "Gemini CLI 0.72 enforces bearer-token authentication and input validation in its A2A server, resumes the most recently active session and repairs nested gitignore negations. The stable release also includes Windows path fixes. It is a security and reliability update, not evidence that agent task quality improved.",
+      "why_it_matters": "For teams exposing Gemini CLI through A2A, authentication and validation now have a stable enforcement baseline. Upgrade after checking token rejection, malformed requests and resume selection.",
+      "summary_zh": "Gemini CLI 0.72 在 A2A server 强制 bearer token 认证和输入校验，恢复最近活跃会话，并修复嵌套 gitignore 否定规则。稳定版还包含 Windows 路径修复。这是安全与可靠性更新，不代表 agent 任务质量提升。",
+      "why_it_matters_zh": "对通过 A2A 暴露 Gemini CLI 的团队来说，认证与校验现在有了稳定版基线。升级后应检查 token 拒绝、畸形请求和恢复会话选择。",
+      "summary_en": "Gemini CLI 0.72 enforces bearer-token authentication and input validation in its A2A server, resumes the most recently active session and repairs nested gitignore negations. The stable release also includes Windows path fixes. It is a security and reliability update, not evidence that agent task quality improved.",
+      "why_it_matters_en": "For teams exposing Gemini CLI through A2A, authentication and validation now have a stable enforcement baseline. Upgrade after checking token rejection, malformed requests and resume selection.",
       "technical_details": {
         "release": "v0.57.0 stable published 2026-08-25T18:37:14Z; packages/a2a-server present in the v0.57.0 tag tree (verified via git tree API)",
         "npm": "@google/gemini-cli-a2a-server@0.57.0 published; package scoped under @google",
@@ -176,11 +176,14 @@
         "update_2026_11_04": "Container sandboxes bridge the IDE companion over exec stdio; atomic writes respect read-only files and hard links; non-interactive cancellation stops tool execution; permission requests include MCP metadata; model discovery command added.",
         "time_basis_2026_11_04": "GitHub release published 2026-11-04T20:27:11Z.",
         "update_2026_11_11": "Extension validation, rootless Podman, symlink canonicalization, secure file handling and model fallback preservation",
-        "stable_version": "0.70.0",
+        "stable_version": "0.72.0",
         "mcp": "Skips system MCP servers with insecure command-file permissions",
         "shell": "Unresolved shell expansions remain ASK_USER; matching uses the top-level command",
         "policy_engine": "argsPattern matching uses re2js for linear-time evaluation",
-        "reliability": "Fixes worktree and auth restart state, Unicode previews and long request timeouts"
+        "reliability": "nested gitignore negations and Windows paths fixed",
+        "A2A": "bearer-token authentication and request validation",
+        "sessions": "resume most recently active session",
+        "time_basis": "GitHub release 2026-12-02T05:40:47Z"
       },
       "technical_details_zh": {
         "发布": "v0.57.0 stable 于 2026-08-25T18:37:14Z 发布；v0.57.0 tag 树中包含 packages/a2a-server（经 git tree API 核实）",
@@ -202,11 +205,14 @@
         "2026-11-04 更新": "容器沙箱通过 exec stdio 连接 IDE companion；原子写入尊重只读文件与 hard link；无交互取消会停止工具；权限请求携带 MCP 元数据；新增模型发现命令。",
         "时间依据_2026_11_04": "GitHub release 于 2026-11-04T20:27:11Z 发布。",
         "2026-11-11 更新": "扩展校验、rootless Podman、symlink 规范化、安全文件处理与模型回退保留",
-        "稳定版本": "0.70.0",
+        "稳定版本": "0.72.0",
         "MCP": "系统 MCP server 的命令文件权限不安全时跳过加载",
         "shell": "无法解析的 shell expansion 保持 ASK_USER；按顶层命令匹配",
         "策略引擎": "argsPattern 使用 re2js，保证线性时间匹配",
-        "可靠性": "修复 worktree 与认证重启状态、Unicode 预览和长请求超时"
+        "可靠性": "修复嵌套 gitignore 否定规则与 Windows 路径",
+        "A2A": "bearer token 认证与请求校验",
+        "会话": "恢复最近活跃会话",
+        "时间依据": "GitHub release 2026-12-02T05:40:47Z"
       },
       "tags": [
         "gemini-cli",
@@ -240,7 +246,8 @@
         "src-451b839194f1d8cc",
         "src-8d603faf83b5cd35",
         "src-4d5c082f37b5c574",
-        "src-b4928e127abfbfc2"
+        "src-b4928e127abfbfc2",
+        "src-ba19447e30550a3f"
       ],
       "project_ids": [
         "gemini-cli"
@@ -367,6 +374,19 @@
           ],
           "relation": "support",
           "verification": "verified-primary-source"
+        },
+        {
+          "id": "ev-20260825-02-gemini-cli-0-72-evidence",
+          "claim_zh": "Gemini CLI 0.72 加固 A2A 认证与恢复。",
+          "claim_en": "Gemini CLI 0.72 hardens A2A authentication and resume behavior.",
+          "source_ids": [
+            "src-ba19447e30550a3f"
+          ],
+          "event_ids": [
+            "ev-20260825-02"
+          ],
+          "relation": "support",
+          "verification": "verified-primary-source"
         }
       ],
       "changes": [
@@ -485,12 +505,25 @@
           ],
           "historical": false,
           "importance": "major"
+        },
+        {
+          "id": "ev-20260825-02-gemini-cli-0-72",
+          "kind": "update",
+          "occurred_at": "2026-12-02T05:40:47Z",
+          "discovered_at": "2026-12-02T16:58:28Z",
+          "summary_zh": "Gemini CLI 0.72 加固 A2A 认证与恢复。",
+          "summary_en": "Gemini CLI 0.72 hardens A2A authentication and resume behavior.",
+          "evidence_ids": [
+            "ev-20260825-02-gemini-cli-0-72-evidence"
+          ],
+          "historical": false,
+          "importance": "major"
         }
       ],
       "short_label_zh": "Gemini CLI 0.68",
       "short_label_en": "Gemini CLI 0.68",
-      "next_action_zh": "一天内回归系统 MCP 文件权限、shell expansion、argsPattern 与认证重启，再决定推广。",
-      "next_action_en": "Within one day, regress system MCP file permissions, shell expansion, argsPattern and auth restart before broader rollout.",
+      "next_action_zh": "升级后测试无 token、错误 token、畸形请求、会话恢复和嵌套 gitignore。",
+      "next_action_en": "After upgrading, test missing and bad tokens, malformed requests, session resume and nested gitignore behavior.",
       "last_reviewed_at": "2026-10-21T15:58:23Z"
     },
     {

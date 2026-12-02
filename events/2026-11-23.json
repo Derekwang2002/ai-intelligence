@@ -1,6 +1,6 @@
 {
   "date": "2026-11-23",
-  "provenance": "Primary sources verified during incremental run 2026-11-23T17:06:42Z. Additional primary sources verified during incremental run 2026-11-24T17:07:26Z.",
+  "provenance": "Primary sources verified during incremental run 2026-11-23T17:06:42Z. Additional primary sources verified during incremental run 2026-11-24T17:07:26Z. Updated by incremental run 2026-12-02T16:58:28Z.",
   "events": [
     {
       "event_id": "ev-20261123-01",
@@ -12,28 +12,30 @@
       ],
       "published_at": "2026-11-23",
       "first_seen_at": "2026-11-23T17:06:42Z",
-      "last_updated_at": "2026-11-23T17:06:42Z",
+      "last_updated_at": "2026-12-02T16:58:28Z",
       "source_type": "official_blog",
       "primary_source": "https://z.ai/blog/glm-5.4",
       "secondary_sources": [
         "https://zcode.z.ai/cn/docs/qa",
         "https://zcode.z.ai/en/docs/agents"
       ],
-      "summary": "Z.ai launched GLM-5.4, its first flagship Loop Transformer. The model runs 28 shared middle layers twice on a roughly 750B-parameter base and exposes a 1M context window in coding products. It is available through every GLM Coding Plan tier, ZCode and Z.ai Chat, while the standard API is still coming soon and open weights await safety hardening.",
-      "summary_en": "Z.ai launched GLM-5.4, its first flagship Loop Transformer. The model runs 28 shared middle layers twice on a roughly 750B-parameter base and exposes a 1M context window in coding products. It is available through every GLM Coding Plan tier, ZCode and Z.ai Chat, while the standard API is still coming soon and open weights await safety hardening.",
-      "summary_zh": "Z.ai 推出首个旗舰 Loop Transformer GLM-5.4。模型在约 750B 参数底座上把 28 个共享中间层运行两遍，并在编码产品中提供 1M 上下文。所有 GLM Coding Plan 档位、ZCode 与 Z.ai Chat 已可使用，但标准 API 尚未开放，权重也要等安全加固完成。",
-      "why_it_matters": "Looped depth may improve reasoning without duplicating every parameter, but engineering teams cannot independently test serving cost or claims until an API or weights arrive.",
-      "why_it_matters_en": "Looped depth may improve reasoning without duplicating every parameter, but engineering teams cannot independently test serving cost or claims until an API or weights arrive.",
-      "why_it_matters_zh": "对模型与编码 agent 团队来说，循环深度可能在不复制全部参数的情况下增加推理计算；但 API 或权重开放前，无法独立验证服务成本和能力主张。",
+      "summary": "Z.ai launched GLM-5.4, a roughly 750B Loop Transformer that repeats 28 shared middle layers and exposes a 1M context window. It is available in GLM Coding Plan, ZCode, Z.ai Chat and now Mistral Cloud. Open weights remain unreleased, and the Mistral announcement does not provide independent performance evidence.",
+      "summary_en": "Z.ai launched GLM-5.4, a roughly 750B Loop Transformer that repeats 28 shared middle layers and exposes a 1M context window. It is available in GLM Coding Plan, ZCode, Z.ai Chat and now Mistral Cloud. Open weights remain unreleased, and the Mistral announcement does not provide independent performance evidence.",
+      "summary_zh": "Z.ai 推出约 750B 参数的 Loop Transformer GLM-5.4，重复运行 28 个共享中间层，并提供 1M 上下文。模型已进入 GLM Coding Plan、ZCode、Z.ai Chat 与 Mistral Cloud。开放权重仍未发布，Mistral 公告也没有独立性能证据。",
+      "why_it_matters": "For coding-agent teams, a second managed provider creates a practical API route and some supplier choice. Without weights, published pricing details or independent results, the model remains a bounded trial rather than an infrastructure commitment.",
+      "why_it_matters_en": "For coding-agent teams, a second managed provider creates a practical API route and some supplier choice. Without weights, published pricing details or independent results, the model remains a bounded trial rather than an infrastructure commitment.",
+      "why_it_matters_zh": "对 coding agent 团队来说，第二家托管提供商带来可用 API 路径和一定供应商选择。权重、完整价格与独立结果仍缺失，因此只适合受控试验。",
       "technical_details": {
         "architecture": "Loop Transformer; 28 shared layers executed twice",
         "base_scale": "about 750B parameters",
         "context_window": 1000000,
-        "availability": "GLM Coding Plan Lite, Pro, Max and Team; ZCode; Z.ai Chat",
+        "availability": "GLM Coding Plan, ZCode, Z.ai Chat and Mistral Cloud",
         "api": "Coming Soon",
         "open_weights": "Planned after safety hardening",
         "vendor_limit": "Benchmarks and throughput are vendor-reported; vendor notes marathon-thinking loops",
-        "time_basis": "Official launch provides 2026-11-23 without a publication hour."
+        "time_basis": "Mistral feed timestamp 2026-12-02T05:19:19Z",
+        "provider_update": "Mistral Cloud day-zero availability",
+        "evidence_limit": "no open weights or independent benchmark in the Mistral announcement"
       },
       "technical_details_zh": {
         "架构": "Loop Transformer；28 个共享层运行两遍",
@@ -43,7 +45,10 @@
         "API": "Coming Soon",
         "开放权重": "完成安全加固后计划开放",
         "证据边界": "benchmark 与吞吐来自厂商；厂商承认可能陷入过长思考循环",
-        "时间依据": "官方只提供 2026-11-23，没有发布时间。"
+        "时间依据": "Mistral feed 时间 2026-12-02T05:19:19Z",
+        "可用性": "GLM Coding Plan、ZCode、Z.ai Chat 与 Mistral Cloud",
+        "提供商更新": "Mistral Cloud day-zero 上线",
+        "证据限制": "Mistral 公告没有开放权重或独立 benchmark"
       },
       "tags": [
         "coding",
@@ -57,16 +62,17 @@
       "maturity": 3,
       "verification_cost": 3,
       "risk": 3,
-      "recommendation": "WATCH",
+      "recommendation": "TRIAL",
       "event_fingerprint": "zai-glm-5-4-loop-transformer-launch",
       "short_label_zh": "GLM-5.4",
       "short_label_en": "GLM-5.4",
-      "next_action_zh": "等标准 API 或开放权重上线后，再用固定代码任务比较循环架构的质量、延迟、token 消耗和长上下文稳定性。",
-      "next_action_en": "Reassess after API or weight access, comparing quality, latency, token use and long-context stability on fixed coding tasks.",
+      "next_action_zh": "一天内在 Mistral Cloud 用同一组编码任务比较成功率、延迟、总 token 与故障恢复。",
+      "next_action_en": "Within one day, compare the same coding tasks on Mistral Cloud for success, latency, total tokens and failure recovery.",
       "source_ids": [
         "src-f1db7ce98881d890",
         "src-ee8cce99a1fc64d0",
-        "src-b30f7e5c23ca1c2d"
+        "src-b30f7e5c23ca1c2d",
+        "src-ed390ab3aafc0bd9"
       ],
       "project_ids": [
         "glm-5-4"
@@ -90,6 +96,19 @@
           ],
           "relation": "support",
           "verification": "verified official launch and availability documentation"
+        },
+        {
+          "id": "ev-20261123-01-mistral-cloud-evidence",
+          "claim_zh": "GLM-5.4 已在 Mistral Cloud 提供托管访问。",
+          "claim_en": "GLM-5.4 is now available through Mistral Cloud.",
+          "source_ids": [
+            "src-ed390ab3aafc0bd9"
+          ],
+          "event_ids": [
+            "ev-20261123-01"
+          ],
+          "relation": "support",
+          "verification": "verified-primary-source"
         }
       ],
       "changes": [
@@ -102,6 +121,19 @@
           "summary_en": "GLM-5.4 launches in subscription and chat products while API and weights remain unavailable.",
           "evidence_ids": [
             "ev-20261123-01-evidence-launch"
+          ],
+          "historical": false,
+          "importance": "major"
+        },
+        {
+          "id": "ev-20261123-01-mistral-cloud",
+          "kind": "update",
+          "occurred_at": "2026-12-02T05:19:19Z",
+          "discovered_at": "2026-12-02T16:58:28Z",
+          "summary_zh": "GLM-5.4 已在 Mistral Cloud 提供托管访问。",
+          "summary_en": "GLM-5.4 is now available through Mistral Cloud.",
+          "evidence_ids": [
+            "ev-20261123-01-mistral-cloud-evidence"
           ],
           "historical": false,
           "importance": "major"
