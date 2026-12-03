@@ -4,8 +4,8 @@
   "events": [
     {
       "event_id": "ev-20260913-01",
-      "title": "LiteLLM 1.108.22 LTS fixes cache and retrieval request failures",
-      "title_zh": "LiteLLM 1.108.22 LTS 修复缓存与检索请求失败",
+      "title": "LiteLLM 1.108.23 LTS changes reasoning defaults and repairs streaming retries",
+      "title_zh": "LiteLLM 1.108.23 LTS 调整推理默认值并修复流式重试",
       "category": "ai-engineering",
       "organization": [
         "BerriAI",
@@ -13,7 +13,7 @@
       ],
       "published_at": "2026-09-13T03:58:55Z",
       "first_seen_at": "2026-09-13T16:00:31Z",
-      "last_updated_at": "2026-12-02T16:58:28Z",
+      "last_updated_at": "2026-12-03T17:00:28Z",
       "source_type": "package_registry",
       "primary_source": "https://github.com/BerriAI/litellm/releases/tag/v1.108.21",
       "secondary_sources": [
@@ -44,14 +44,15 @@
         "https://github.com/BerriAI/litellm/releases/tag/v1.108.17",
         "https://github.com/BerriAI/litellm/releases/tag/v1.108.18",
         "https://github.com/BerriAI/litellm/releases/tag/v1.108.19",
-        "https://github.com/BerriAI/litellm/releases/tag/v1.108.20"
+        "https://github.com/BerriAI/litellm/releases/tag/v1.108.20",
+        "https://github.com/BerriAI/litellm/releases/tag/v1.108.23"
       ],
-      "summary": "LiteLLM 1.108.22 LTS adds OpenAI Decisions cache controls and fixes Gemini 4 cache-control failures, Bedrock knowledge-base filenames, Bedrock Converse extra_body requests and a realtime health-check failure. The patch has no stated upgrade action. It improves gateway correctness, while provider-specific accounting and cache behavior still need regression tests.",
-      "why_it_matters": "For multi-provider gateways, these fixes address silent source attribution and request-compatibility failures in RAG and cached calls. Adopt the LTS patch after provider-specific regression and spend checks.",
-      "summary_zh": "LiteLLM 1.108.22 LTS 加入 OpenAI Decisions 缓存控制，并修复 Gemini 4 cache_control 失败、Bedrock knowledge base 文件名错配、Bedrock Converse extra_body 请求和 realtime 健康检查问题。该补丁没有声明升级动作。它改善 gateway 正确性，但各提供商的计费与缓存行为仍要回归。",
-      "summary_en": "LiteLLM 1.108.22 LTS adds OpenAI Decisions cache controls and fixes Gemini 4 cache-control failures, Bedrock knowledge-base filenames, Bedrock Converse extra_body requests and a realtime health-check failure. The patch has no stated upgrade action. It improves gateway correctness, while provider-specific accounting and cache behavior still need regression tests.",
-      "why_it_matters_zh": "对多提供商 gateway 来说，这些修复覆盖 RAG 来源归属和缓存请求兼容性问题。完成逐提供商回归与费用核对后可采用 LTS 补丁。",
-      "why_it_matters_en": "For multi-provider gateways, these fixes address silent source attribution and request-compatibility failures in RAG and cached calls. Adopt the LTS patch after provider-specific regression and spend checks.",
+      "summary": "LiteLLM 1.108.23 LTS changes the default reasoning_effort for non-Claude deployments and fixes slow first-byte latency during /v1/messages retries plus MCP OAuth stalls after concurrent refresh. Its notes are internally inconsistent about whether default adaptive thinking is medium or high, so actual outgoing requests must be tested before rollout.",
+      "why_it_matters": "Gateway defaults can change cost, latency and answer behavior. MCP OAuth and streaming-retry fixes matter for reliability, but inconsistent notes raise upgrade risk.",
+      "summary_zh": "LiteLLM 1.108.23 LTS 改变非 Claude 部署的默认 reasoning_effort，并修复 /v1/messages 重试导致首字节变慢、MCP OAuth 并发刷新后卡死等问题。说明中对默认 adaptive thinking 是 medium 还是 high 表述不一致，升级前必须实测实际请求。",
+      "summary_en": "LiteLLM 1.108.23 LTS changes the default reasoning_effort for non-Claude deployments and fixes slow first-byte latency during /v1/messages retries plus MCP OAuth stalls after concurrent refresh. Its notes are internally inconsistent about whether default adaptive thinking is medium or high, so actual outgoing requests must be tested before rollout.",
+      "why_it_matters_zh": "网关默认值会改变成本、延迟和答案行为；MCP OAuth 与流式重试修复也直接影响生产可靠性，但文档矛盾提高了升级风险。",
+      "why_it_matters_en": "Gateway defaults can change cost, latency and answer behavior. MCP OAuth and streaming-retry fixes matter for reliability, but inconsistent notes raise upgrade risk.",
       "technical_details": {
         "release": "v1.102.0 stable; first stable PyPI artifact uploaded 2026-09-20T04:41:12.814548Z; Git tag commit 95293834e833b2d2979f87d1bd2a5be45db6728a",
         "agent_skills": "serves registered skills through an Agent Skills well-known index and configures Claude Code or Codex with a gateway key",
@@ -118,7 +119,8 @@
         "OpenAI": "Decisions prompt cache key, options and breakpoints",
         "Bedrock": "correct knowledge-base filenames and Converse extra_body support",
         "Gemini": "cache_control and realtime health fixes",
-        "upgrade": "no action required in release notes"
+        "upgrade": "no action required in release notes",
+        "update_2026_12_03": "1.108.23 LTS changes non-Claude reasoning defaults; fixes /v1/messages retry TTFT and concurrent MCP OAuth refresh stalls. Release wording conflicts on medium vs high adaptive thinking."
       },
       "technical_details_zh": {
         "版本": "v1.102.0 稳定版；首个稳定 PyPI 产物上传于 2026-09-20T04:41:12.814548Z；Git tag 指向 commit 95293834e833b2d2979f87d1bd2a5be45db6728a",
@@ -186,7 +188,8 @@
         "OpenAI": "Decisions prompt cache key、options 与 breakpoints",
         "Bedrock": "修复 knowledge base 文件名与 Converse extra_body",
         "Gemini": "修复 cache_control 与 realtime health",
-        "升级": "release notes 声明无需操作"
+        "升级": "release notes 声明无需操作",
+        "2026_12_03_更新": "1.108.23 LTS 调整非 Claude 推理默认值；修复 /v1/messages 重试首字节延迟和 MCP OAuth 并发刷新卡死。说明对 adaptive thinking 的 medium/high 存在矛盾。"
       },
       "tags": [
         "litellm",
@@ -238,7 +241,8 @@
         "src-1a9fa9ea3375fe61",
         "src-b49f2f9239a32873",
         "src-3d7e3ee70bde629c",
-        "src-aabff15882004caf"
+        "src-aabff15882004caf",
+        "src-6784630e1620841e"
       ],
       "project_ids": [
         "mcp",
@@ -604,6 +608,19 @@
           ],
           "relation": "support",
           "verification": "verified-primary-source"
+        },
+        {
+          "id": "ev-20260913-01-litellm-1-108-23-evidence",
+          "claim_zh": "官方 LTS 说明确认修复，但默认推理等级的文字前后不一致。",
+          "claim_en": "The official LTS notes verify the fixes but conflict on the default reasoning level.",
+          "source_ids": [
+            "src-6784630e1620841e"
+          ],
+          "event_ids": [
+            "ev-20260913-01"
+          ],
+          "relation": "support",
+          "verification": "verified-primary-source; runtime behavior not independently reproduced"
         }
       ],
       "changes": [
@@ -955,13 +972,26 @@
           ],
           "historical": false,
           "importance": "major"
+        },
+        {
+          "id": "ev-20260913-01-litellm-1-108-23",
+          "kind": "update",
+          "occurred_at": "2026-12-02T19:37:05Z",
+          "discovered_at": "2026-12-03T17:00:28Z",
+          "summary_zh": "LiteLLM 1.108.23 LTS 改变推理默认值并修复流式与 OAuth 故障",
+          "summary_en": "LiteLLM 1.108.23 LTS changes reasoning defaults and fixes streaming and OAuth failures",
+          "evidence_ids": [
+            "ev-20260913-01-litellm-1-108-23-evidence"
+          ],
+          "historical": false,
+          "importance": "major"
         }
       ],
       "update_2026_09_28": "LiteLLM 1.103.0 adds Claude Code gateway, RFC 8693 token exchange, MCP client/session controls and routing/budget fixes; stays TRIAL",
-      "next_action_zh": "升级后回归 Gemini 缓存、Bedrock 来源文件名、extra_body、健康检查与费用核对。",
-      "next_action_en": "After upgrading, regress Gemini caching, Bedrock source filenames, extra_body, health checks and spend accounting.",
-      "short_label_zh": "LiteLLM 1.108.21",
-      "short_label_en": "LiteLLM 1.108.21",
+      "next_action_zh": "一天内用 canary 抓取 Claude 与非 Claude 请求，核对推理等级、首字节延迟、重试次数和 OAuth 恢复。",
+      "next_action_en": "Within one day, capture Claude and non-Claude canary requests and verify reasoning_effort, first-byte latency, retry counts and recovery after concurrent OAuth refresh.",
+      "short_label_zh": "LiteLLM 1.108.23",
+      "short_label_en": "LiteLLM 1.108.23",
       "last_reviewed_at": "2026-11-29T16:59:04Z"
     }
   ]

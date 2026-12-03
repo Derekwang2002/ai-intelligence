@@ -705,6 +705,101 @@
       "short_label_en": "Auctopus",
       "next_action_zh": "等待完整实验材料或独立复现；在此之前只借鉴其“拒绝结果再改流程”的编排方式。",
       "next_action_en": "Wait for complete experiment materials or independent replication; until then, borrow only its reject-and-revise workflow pattern."
+    },
+    {
+      "event_id": "ev-20261029-08",
+      "title": "DoorDash decouples search grounding to cut provider costs",
+      "title_zh": "DoorDash 拆分搜索 grounding 以降低供应商成本",
+      "category": "ai-engineering",
+      "organization": [
+        "DoorDash"
+      ],
+      "published_at": "2026-10-29",
+      "published_at_note": "Official engineering post provides date-only publication precision; discovered by recall audit outside overlap.",
+      "first_seen_at": "2026-12-03T17:00:28Z",
+      "last_updated_at": "2026-12-03T17:00:28Z",
+      "source_type": "official_blog",
+      "primary_source": "https://careersatdoordash.com/blog/how-doordash-reduced-llm-search-costs-by-98-without-losing-accuracy/",
+      "secondary_sources": [],
+      "summary": "DoorDash describes Decoupled Search Grounding, an MCP-compatible gateway that separates reasoning models from pluggable search providers, exact and semantic caches, fallback routing and telemetry. On two query-intent sets totaling 10,323 queries, the team reports matching native-search accuracy while cutting search-provider cost by more than 98%. Model inference cost is excluded, FreshQA favored native search, and all results come from DoorDash.",
+      "why_it_matters": "For RAG and agent teams, the durable lesson is architectural: make retrieval, caching, routing and cost observable independently of the reasoning model. The headline percentage is workload-specific and should not be copied without measuring freshness and total inference cost.",
+      "summary_zh": "DoorDash 介绍 Decoupled Search Grounding：一个兼容 MCP 的网关，把推理模型与可插拔搜索供应商、精确/语义缓存、故障转移和遥测拆开。在两组共 10,323 条 query intent 数据上，团队报告准确率与原生搜索相当，搜索供应商成本降低超过 98%。该数字不含模型推理成本，FreshQA 上原生搜索更好，结果均来自 DoorDash。",
+      "summary_en": "DoorDash describes Decoupled Search Grounding, an MCP-compatible gateway that separates reasoning models from pluggable search providers, exact and semantic caches, fallback routing and telemetry. On two query-intent sets totaling 10,323 queries, the team reports matching native-search accuracy while cutting search-provider cost by more than 98%. Model inference cost is excluded, FreshQA favored native search, and all results come from DoorDash.",
+      "why_it_matters_zh": "对 RAG 与 agent 团队来说，可迁移的结论是把检索、缓存、路由和成本从推理模型中拆开并独立观测。98% 是特定工作负载结果，不能忽略新鲜度和模型总成本后直接照搬。",
+      "why_it_matters_en": "For RAG and agent teams, the durable lesson is architectural: make retrieval, caching, routing and cost observable independently of the reasoning model. The headline percentage is workload-specific and should not be copied without measuring freshness and total inference cost.",
+      "technical_details": {
+        "architecture": "MCP-compatible gateway with exact cache, semantic cache, provider fallback and per-query telemetry",
+        "production_sets": "7,988 retail queries and 2,335 synthetic long-tail queries",
+        "reported_costs": "$0.110/$0.146 per 1K with DSG+Serper vs $7.90/$10.37 native search; excludes model inference",
+        "warm_cache": "99.4% hit rate, 68% lower average latency; repeated-pass test",
+        "limitation": "native search outperformed DSG on FreshQA"
+      },
+      "technical_details_zh": {
+        "架构": "兼容 MCP 的网关，含精确缓存、语义缓存、供应商故障转移与逐 query 遥测",
+        "生产数据集": "7,988 条零售 query 与 2,335 条合成长尾 query",
+        "成本口径": "DSG+Serper 每千次 $0.110/$0.146，对比原生搜索 $7.90/$10.37；不含模型推理",
+        "热缓存": "命中率 99.4%，平均延迟降低 68%；重复轮次测试",
+        "限制": "FreshQA 上原生搜索优于 DSG"
+      },
+      "tags": [
+        "rag",
+        "search",
+        "mcp",
+        "caching",
+        "cost-optimization"
+      ],
+      "technical_impact": 4,
+      "engineering_value": 5,
+      "adoption_signal": 3,
+      "maturity": 4,
+      "verification_cost": 3,
+      "risk": 2,
+      "recommendation": "TRIAL",
+      "event_fingerprint": "doordash-decoupled-search-grounding",
+      "short_label_zh": "DoorDash DSG",
+      "short_label_en": "DoorDash DSG",
+      "next_action_zh": "一天内用 500 条自有 query 对照原生搜索与共享网关，统计总成本、Recall、延迟、新鲜度和格式违约率。",
+      "next_action_en": "Within one day, compare native search and a shared gateway on 500 in-domain queries for total cost, recall, latency, freshness and output-contract violations.",
+      "source_ids": [
+        "src-875964707b24b127"
+      ],
+      "project_ids": [
+        "doordash-dsg"
+      ],
+      "scenario_ids": [],
+      "evidence_stage": "verified",
+      "record_origin": "incremental-run",
+      "late_discovery": true,
+      "evidence": [
+        {
+          "id": "ev-20261029-08-evidence",
+          "claim_zh": "官方工程文章给出架构、数据规模、成本口径和 FreshQA 反例；没有外部复现。",
+          "claim_en": "The official engineering post provides architecture, sample sizes, cost scope and a FreshQA counterexample; no external reproduction is available.",
+          "source_ids": [
+            "src-875964707b24b127"
+          ],
+          "event_ids": [
+            "ev-20261029-08"
+          ],
+          "relation": "support",
+          "verification": "verified first-party production report; not independently reproduced"
+        }
+      ],
+      "changes": [
+        {
+          "id": "ev-20261029-08-production-study",
+          "kind": "new",
+          "occurred_at": "2026-10-29",
+          "discovered_at": "2026-12-03T17:00:28Z",
+          "summary_zh": "DoorDash 公开可观测的解耦搜索 grounding 架构与生产评测",
+          "summary_en": "DoorDash publishes an observable decoupled-search grounding architecture and production evaluation",
+          "evidence_ids": [
+            "ev-20261029-08-evidence"
+          ],
+          "historical": false,
+          "importance": "major"
+        }
+      ]
     }
   ]
 }

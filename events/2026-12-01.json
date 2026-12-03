@@ -1144,6 +1144,105 @@
           "importance": "major"
         }
       ]
+    },
+    {
+      "event_id": "ev-20261201-12",
+      "title": "UCSC releases OpenEmbed models, data and post-training code",
+      "title_zh": "UCSC 开放 OpenEmbed 模型、数据与后训练代码",
+      "category": "ai-engineering",
+      "organization": [
+        "academic"
+      ],
+      "published_at": "2026-12-01T18:58:11Z",
+      "first_seen_at": "2026-12-03T17:00:28Z",
+      "last_updated_at": "2026-12-03T17:00:28Z",
+      "source_type": "arxiv",
+      "primary_source": "https://arxiv.org/abs/2612.02432",
+      "secondary_sources": [
+        "https://github.com/UCSC-VLAA/OpenEmbed",
+        "https://huggingface.co/UCSC-VLAA/OpenEmbed-2B"
+      ],
+      "summary": "A UCSC team released OpenEmbed multimodal embedding models from 0.8B to 9B, along with 51 million post-training query-target pairs and code. The models target image and visual-document retrieval; the authors report scores of 81.1 and 82.4 on MMEB-V2 for the 9B model. Code is Apache 2.0, while weights use CC BY-NC 4.0 and restrict commercial use.",
+      "why_it_matters": "For RAG teams, open data, code and multiple model sizes make in-domain retrieval experiments practical; the noncommercial weight license and author-run evaluation limit direct replacement of commercial embedding services.",
+      "summary_zh": "UCSC 团队发布 OpenEmbed 0.8B 到 9B 的多模态嵌入模型，并开放 5,100 万组后训练数据与代码。模型面向图像和视觉文档检索，发布方报告 9B 在 MMEB-V2 达到 81.1 与 82.4。代码为 Apache 2.0，权重采用 CC BY-NC 4.0，商业使用受到限制。",
+      "summary_en": "A UCSC team released OpenEmbed multimodal embedding models from 0.8B to 9B, along with 51 million post-training query-target pairs and code. The models target image and visual-document retrieval; the authors report scores of 81.1 and 82.4 on MMEB-V2 for the 9B model. Code is Apache 2.0, while weights use CC BY-NC 4.0 and restrict commercial use.",
+      "why_it_matters_zh": "对 RAG 团队来说，数据、代码和多档模型同时开放便于做同域检索实验；非商业权重许可与作者自测限制了直接替换商业 embedding 服务。",
+      "why_it_matters_en": "For RAG teams, open data, code and multiple model sizes make in-domain retrieval experiments practical; the noncommercial weight license and author-run evaluation limit direct replacement of commercial embedding services.",
+      "technical_details": {
+        "sizes": "0.8B, 2B, 4B and 9B",
+        "post_training_data": "51 million query-target pairs from 122 datasets",
+        "code_license": "Apache 2.0",
+        "weights_license": "CC BY-NC 4.0",
+        "reported_mmeb_v2": "81.1 image / 82.4 visual documents for 9B"
+      },
+      "technical_details_zh": {
+        "规模": "0.8B、2B、4B、9B",
+        "后训练数据": "122 个数据集、5,100 万组 query-target",
+        "代码许可": "Apache 2.0",
+        "权重许可": "CC BY-NC 4.0",
+        "MMEB_V2": "9B 图像 81.1 / 视觉文档 82.4；作者自测"
+      },
+      "tags": [
+        "embedding",
+        "multimodal",
+        "rag",
+        "open-weights"
+      ],
+      "technical_impact": 4,
+      "engineering_value": 5,
+      "adoption_signal": 2,
+      "maturity": 3,
+      "verification_cost": 3,
+      "risk": 3,
+      "recommendation": "TRIAL",
+      "event_fingerprint": "ucsc-openembed-multimodal-embedding",
+      "short_label_zh": "OpenEmbed",
+      "short_label_en": "OpenEmbed",
+      "next_action_zh": "一天内用 500 条自有图文检索对比较 OpenEmbed-2B 与现有 embedding 的 Recall@10、延迟、显存和误召回，并先确认非商业许可。",
+      "next_action_en": "Within one day, compare OpenEmbed-2B with the incumbent on 500 in-domain image-text pairs for Recall@10, latency, memory and false retrievals, after confirming the noncommercial license.",
+      "source_ids": [
+        "src-5a47dfbac998e786",
+        "src-7a5c9d20a579cd37",
+        "src-ca936d017dc023df"
+      ],
+      "project_ids": [
+        "openembed"
+      ],
+      "scenario_ids": [],
+      "evidence_stage": "frontier",
+      "record_origin": "incremental-run",
+      "evidence": [
+        {
+          "id": "ev-20261201-12-evidence",
+          "claim_zh": "论文、代码、数据和权重均公开；榜单结果为作者评测。",
+          "claim_en": "The paper, code, data and weights are public; leaderboard results are author-run.",
+          "source_ids": [
+            "src-5a47dfbac998e786"
+          ],
+          "event_ids": [
+            "ev-20261201-12"
+          ],
+          "relation": "support",
+          "verification": "verified primary release; performance not independently reproduced"
+        }
+      ],
+      "changes": [
+        {
+          "id": "ev-20261201-12-release",
+          "kind": "new",
+          "occurred_at": "2026-12-01T18:58:11Z",
+          "discovered_at": "2026-12-03T17:00:28Z",
+          "summary_zh": "OpenEmbed 开放模型、数据和后训练流程",
+          "summary_en": "OpenEmbed opens models, data and its post-training pipeline",
+          "evidence_ids": [
+            "ev-20261201-12-evidence"
+          ],
+          "historical": false,
+          "importance": "major"
+        }
+      ],
+      "late_discovery": true,
+      "published_at_note": "arXiv announced 2026-12-01T18:58:11Z; discovered beyond the configured overlap by active recall and recorded as late discovery."
     }
   ]
 }

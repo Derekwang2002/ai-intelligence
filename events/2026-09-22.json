@@ -500,8 +500,8 @@
     },
     {
       "event_id": "ev-20260922-04",
-      "title": "Qwen Code 0.29.2 exposes session skills and parallelizes tool hooks",
-      "title_zh": "Qwen Code 0.29.2 公开会话技能并并行执行工具 hook",
+      "title": "Qwen Code 0.29.3 adds managed extension staging and approval recovery",
+      "title_zh": "Qwen Code 0.29.3 加入托管扩展暂存与审批恢复",
       "category": "developer-tools",
       "organization": [
         "Alibaba",
@@ -509,7 +509,7 @@
       ],
       "published_at": "2026-09-22T15:15:06Z",
       "first_seen_at": "2026-09-24T16:01:46Z",
-      "last_updated_at": "2026-12-02T16:58:28Z",
+      "last_updated_at": "2026-12-03T17:00:28Z",
       "source_type": "release_notes",
       "primary_source": "https://github.com/QwenLM/qwen-code/releases/tag/v0.29.1",
       "secondary_sources": [
@@ -542,14 +542,15 @@
         "https://github.com/QwenLM/qwen-code/releases",
         "https://github.com/QwenLM/qwen-code/releases/tag/v0.28.6",
         "https://github.com/QwenLM/qwen-code/releases/tag/v0.28.7",
-        "https://github.com/QwenLM/qwen-code/releases/tag/v0.29.1"
+        "https://github.com/QwenLM/qwen-code/releases/tag/v0.29.1",
+        "https://github.com/QwenLM/qwen-code/releases/tag/v0.29.3"
       ],
-      "summary": "Qwen Code 0.29.2 adds an authenticated read-only API for session skills and runs independent PreToolUse hooks concurrently. The publisher reports the six-read fixture falling from 1,897.54 ms to 385.31 ms. It also adds per-model thinking and context defaults plus Arabic support; the latency figure is a project fixture, not an independent workload result.",
-      "why_it_matters": "For managed-agent teams, session-skill introspection and lower hook latency improve control-plane usability. Parallel hooks may expose ordering assumptions, so test side effects and audit ordering before broad rollout.",
-      "summary_zh": "Qwen Code 0.29.2 加入经过认证的只读 session skills API，并并行执行互不依赖的 PreToolUse hook。发布方报告六次读取 fixture 从 1,897.54 ms 降到 385.31 ms。版本还加入逐模型 thinking 与上下文默认值和阿拉伯语支持；延迟数字来自项目 fixture，不是独立工作负载。",
-      "summary_en": "Qwen Code 0.29.2 adds an authenticated read-only API for session skills and runs independent PreToolUse hooks concurrently. The publisher reports the six-read fixture falling from 1,897.54 ms to 385.31 ms. It also adds per-model thinking and context defaults plus Arabic support; the latency figure is a project fixture, not an independent workload result.",
-      "why_it_matters_zh": "对 managed agent 团队来说，session skill 查询和更低 hook 延迟改善控制面可用性。并行 hook 可能暴露顺序假设，扩大部署前要测试副作用与审计顺序。",
-      "why_it_matters_en": "For managed-agent teams, session-skill introspection and lower hook latency improve control-plane usability. Parallel hooks may expose ordering assumptions, so test side effects and audit ordering before broad rollout.",
+      "summary": "Qwen Code 0.29.3 adds approval recovery for long managed Host-agent conversations, Web Shell status controls and a pull-only harness that prepares and inspects extension packages from object storage. It improves managed-runtime recovery, but scheduling, package integrity and isolation behavior remain supported only by project evidence.",
+      "why_it_matters": "For managed coding agents, approval recovery and extension staging reduce long-task interruptions; object-store packages, concurrent claims and isolation failures still need validation.",
+      "summary_zh": "Qwen Code 0.29.3 增加托管 Host agent 的长会话审批恢复、Web Shell 状态控制，以及从对象存储准备和检查扩展包的 pull-only harness。它改善托管运行的可恢复性，但调度、包完整性和隔离行为仍只有项目方说明。",
+      "summary_en": "Qwen Code 0.29.3 adds approval recovery for long managed Host-agent conversations, Web Shell status controls and a pull-only harness that prepares and inspects extension packages from object storage. It improves managed-runtime recovery, but scheduling, package integrity and isolation behavior remain supported only by project evidence.",
+      "why_it_matters_zh": "对托管编码 agent 来说，审批恢复和扩展暂存减少长任务中断；上线前仍要验证对象存储包、并发认领和隔离失败。",
+      "why_it_matters_en": "For managed coding agents, approval recovery and extension staging reduce long-task interruptions; object-store packages, concurrent claims and isolation failures still need validation.",
       "technical_details": {
         "latest_version": "1.0.0-preview.1",
         "availability": "public GitHub release",
@@ -595,7 +596,8 @@
         "time_basis_2026_12_01": "Official GitHub stable release published 2026-11-29T17:43:37Z inside the strict scan window.",
         "API": "authenticated read-only session-skills endpoint",
         "hooks": "independent PreToolUse hooks run concurrently",
-        "publisher_fixture": "six reads median 1,897.54 ms to 385.31 ms"
+        "publisher_fixture": "six reads median 1,897.54 ms to 385.31 ms",
+        "update_2026_12_03": "0.29.3: managed Host-agent approval recovery, Web Shell status/cancel, pull-only extension package preparation and inspection from object storage."
       },
       "technical_details_zh": {
         "最新版本": "1.0.0-preview.1",
@@ -640,7 +642,8 @@
         "2026-12-01 时间依据": "GitHub 官方稳定版发布于 2026-11-29T17:43:37Z，位于严格扫描窗口内。",
         "API": "经过认证的只读 session skills endpoint",
         "Hook": "独立 PreToolUse hook 并行运行",
-        "发布方 fixture": "六次读取中位数从 1,897.54 ms 降到 385.31 ms"
+        "发布方 fixture": "六次读取中位数从 1,897.54 ms 降到 385.31 ms",
+        "2026_12_03_更新": "0.29.3：托管 Host agent 审批恢复、Web Shell 状态/取消，以及从对象存储准备和检查 pull-only 扩展包。"
       },
       "tags": [
         "qwen-code",
@@ -695,7 +698,8 @@
         "src-3a1fb42fcbe33fb6",
         "src-dbe1dcd65021a0cd",
         "src-743dcd3273cba29e",
-        "src-5ccdb554683c8f8c"
+        "src-5ccdb554683c8f8c",
+        "src-14ec7d2aebd2664e"
       ],
       "project_ids": [
         "qwen-code"
@@ -1110,6 +1114,19 @@
           ],
           "relation": "support",
           "verification": "verified-primary-source"
+        },
+        {
+          "id": "ev-20260922-04-qwen-code-0-29-3-evidence",
+          "claim_zh": "官方稳定版说明确认托管审批、Web Shell 与扩展包流程。",
+          "claim_en": "The official stable release verifies managed approvals, Web Shell and extension-package flows.",
+          "source_ids": [
+            "src-14ec7d2aebd2664e"
+          ],
+          "event_ids": [
+            "ev-20260922-04"
+          ],
+          "relation": "support",
+          "verification": "verified-primary-source; runtime behavior not independently reproduced"
         }
       ],
       "changes": [
@@ -1512,6 +1529,19 @@
           ],
           "historical": false,
           "importance": "major"
+        },
+        {
+          "id": "ev-20260922-04-qwen-code-0-29-3",
+          "kind": "update",
+          "occurred_at": "2026-12-03T04:05:06Z",
+          "discovered_at": "2026-12-03T17:00:28Z",
+          "summary_zh": "Qwen Code 0.29.3 增加审批恢复与托管扩展暂存",
+          "summary_en": "Qwen Code 0.29.3 adds approval recovery and managed extension staging",
+          "evidence_ids": [
+            "ev-20260922-04-qwen-code-0-29-3-evidence"
+          ],
+          "historical": false,
+          "importance": "major"
         }
       ],
       "editorial_pick": {
@@ -1521,10 +1551,10 @@
           "src-5c24af93d6fa5960"
         ]
       },
-      "short_label_zh": "Qwen Code 0.29.1",
-      "short_label_en": "Qwen Code 0.29.1",
-      "next_action_zh": "升级后用有副作用的工具测试并行 hook 顺序、审计记录、失败阻断和延迟。",
-      "next_action_en": "After upgrading, test parallel-hook ordering, audit records, failure blocking and latency with side-effecting tools.",
+      "short_label_zh": "Qwen Code 0.29.3",
+      "short_label_en": "Qwen Code 0.29.3",
+      "next_action_zh": "一天内用两个 worker 拉取同一扩展包并触发审批中断，核对包哈希、重复执行、恢复顺序和隔离失败。",
+      "next_action_en": "Within one day, have two workers pull the same extension package and interrupt an approval; verify package hashes, duplicate execution, recovery order and isolation failure.",
       "last_reviewed_at": "2026-11-30T17:06:52Z"
     },
     {
