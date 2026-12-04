@@ -1243,6 +1243,112 @@
       ],
       "late_discovery": true,
       "published_at_note": "arXiv announced 2026-12-01T18:58:11Z; discovered beyond the configured overlap by active recall and recorded as late discovery."
+    },
+    {
+      "event_id": "ev-20261201-13",
+      "title": "Google releases MedGemma 2 for multimodal clinical workflows",
+      "title_zh": "Google 发布面向临床工作流的 MedGemma 2",
+      "category": "foundation-model",
+      "organization": [
+        "Google"
+      ],
+      "published_at": "2026-12-03",
+      "published_at_note": "The model card release notes give date precision only: 2026-12-03. The repository was created 2026-12-01T10:30:53Z and materially updated 2026-12-03T17:49:43Z. It was recovered by recall audit after the previous run.",
+      "first_seen_at": "2026-12-04T17:09:15Z",
+      "last_updated_at": "2026-12-04T17:09:15Z",
+      "source_type": "hugging_face",
+      "primary_source": "https://huggingface.co/google/medgemma-2-26B-A4B-it",
+      "secondary_sources": [],
+      "summary": "Google released gated MedGemma 2 checkpoints for multimodal medical workflows: a 4B effective model for edge deployment and a 26B MoE model with about 4B active parameters for on-premises servers. Both support text and medical imaging; the 4B model also accepts audio. Access requires accepting health-AI terms, and Google says the outputs must not directly drive diagnosis, treatment or patient management.",
+      "why_it_matters": "For teams prototyping private clinical-document, imaging or EHR workflows, the local deployment paths are testable. The license, publisher-run benchmarks and explicit no-direct-clinical-use boundary make this a watch item until task-specific validation and governance are in place.",
+      "summary_zh": "Google 发布面向多模态医疗工作流的 MedGemma 2：4B effective 版本面向边缘部署，26B MoE 版本每 token 约激活 4B，面向院内部署。两者支持文本与医疗图像，4B 还支持音频。下载需接受 Health AI 条款，Google 明确表示输出不能直接用于诊断、治疗或患者管理。",
+      "summary_en": "Google released gated MedGemma 2 checkpoints for multimodal medical workflows: a 4B effective model for edge deployment and a 26B MoE model with about 4B active parameters for on-premises servers. Both support text and medical imaging; the 4B model also accepts audio. Access requires accepting health-AI terms, and Google says the outputs must not directly drive diagnosis, treatment or patient management.",
+      "why_it_matters_zh": "对试验私有临床文档、影像或 EHR 工作流的团队，本地部署路径已可验证。许可、发布方 benchmark 和明确的“不可直接临床使用”边界意味着，在完成任务级验证与治理前只应观察。",
+      "why_it_matters_en": "For teams prototyping private clinical-document, imaging or EHR workflows, the local deployment paths are testable. The license, publisher-run benchmarks and explicit no-direct-clinical-use boundary make this a watch item until task-specific validation and governance are in place.",
+      "technical_details": {
+        "variants": "4B E4B dense; 26B MoE A4B with about 3.8B active parameters",
+        "modalities": "4B: text, images, volumes, video and audio; 26B: text, images, volumes and video",
+        "context": "validated at 128K for both sizes",
+        "license": "Health AI Developer Foundations terms; gated acceptance",
+        "serving": "Transformers, vLLM, SGLang and Docker paths documented",
+        "benchmark_limit": "mix of open and internally curated datasets; publisher-run",
+        "clinical_boundary": "not intended to directly inform diagnosis, treatment, patient management or clinical calculations",
+        "time_basis": "model card says initial release Dec 3, 2026; precise hour unavailable",
+        "late_discovery": "recovered by recall audit; repository created before overlap"
+      },
+      "technical_details_zh": {
+        "版本": "4B E4B dense；26B MoE A4B，每 token 约激活 3.8B",
+        "模态": "4B：文本、图像、体数据、视频和音频；26B：文本、图像、体数据和视频",
+        "上下文": "两种尺寸均验证到 128K",
+        "许可": "Health AI Developer Foundations 条款；需接受门禁",
+        "推理": "已记录 Transformers、vLLM、SGLang 与 Docker 路径",
+        "评测限制": "混合开放与内部整理数据集；发布方评测",
+        "临床边界": "不可直接用于诊断、治疗、患者管理或临床计算",
+        "时间依据": "模型卡写明 2026-12-03 首发；无精确小时",
+        "补漏": "召回自检补录；仓库创建时间早于 overlap"
+      },
+      "tags": [
+        "medical-ai",
+        "multimodal",
+        "open-weights",
+        "clinical-workflow",
+        "on-premises"
+      ],
+      "technical_impact": 4,
+      "engineering_value": 3,
+      "adoption_signal": 2,
+      "maturity": 2,
+      "verification_cost": 5,
+      "risk": 5,
+      "recommendation": "WATCH",
+      "event_fingerprint": "google-medgemma-2-multimodal-clinical-workflows",
+      "short_label_zh": "MedGemma 2",
+      "short_label_en": "MedGemma 2",
+      "next_action_zh": "等待独立临床评测和明确部署治理方案后再评估；不得直接接入诊断或治疗决策。",
+      "next_action_en": "Reassess after independent clinical evaluation and a concrete deployment-governance plan; do not connect it directly to diagnosis or treatment decisions.",
+      "late_discovery": true,
+      "source_ids": [
+        "src-638e4d02c75fdd85"
+      ],
+      "project_ids": [
+        "medgemma-2"
+      ],
+      "scenario_ids": [
+        "models",
+        "local"
+      ],
+      "evidence_stage": "frontier",
+      "record_origin": "incremental-run",
+      "evidence": [
+        {
+          "id": "ev-20261201-13-evidence",
+          "claim_zh": "官方模型卡确认两种 gated checkpoint、部署路径与临床使用限制；性能主要是 Google 评测。",
+          "claim_en": "The official model card confirms two gated checkpoints, deployment paths and clinical-use restrictions; performance evidence is primarily Google-run.",
+          "source_ids": [
+            "src-638e4d02c75fdd85"
+          ],
+          "event_ids": [
+            "ev-20261201-13"
+          ],
+          "relation": "support",
+          "verification": "verified artifacts and restrictions; performance not independently reproduced"
+        }
+      ],
+      "changes": [
+        {
+          "id": "ev-20261201-13-release",
+          "kind": "new",
+          "occurred_at": "2026-12-03",
+          "discovered_at": "2026-12-04T17:09:15Z",
+          "summary_zh": "MedGemma 2 发布 gated 医疗多模态权重",
+          "summary_en": "MedGemma 2 releases gated multimodal medical weights",
+          "evidence_ids": [
+            "ev-20261201-13-evidence"
+          ],
+          "historical": false,
+          "importance": "major"
+        }
+      ]
     }
   ]
 }

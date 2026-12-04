@@ -141,17 +141,17 @@
         "src-9a218bb1562c9590",
         "src-97276f5c115fb4da"
       ],
-      "last_reviewed_at": "2026-12-03T17:00:28Z",
+      "last_reviewed_at": "2026-12-04T17:09:15Z",
       "judgment": {
         "recommendation": "ADOPT",
-        "judgment_zh": "2.1.335 把 Web MCP、仓库 skills 与 harness 审计接入托管流程；升级要回归旧 hook。",
-        "judgment_en": "Version 2.1.335 connects web MCP, repository skills and harness audit to managed flows; legacy hooks need regression.",
-        "next_action_zh": "升级前回归 connector、仓库 skills、旧 hook 与 runner 状态上报。",
-        "next_action_en": "Before upgrading, regress connectors, repository skills, legacy hooks and runner status reporting.",
+        "judgment_zh": "2.1.336 把托管 hook 接入企业控制台，并修复重启重复执行与续接完整性。稳定版仍适合采用，但要先回归有副作用的后台会话。",
+        "judgment_en": "Version 2.1.336 adds centrally managed hooks and fixes restart duplication and resume integrity. The stable line remains suitable to adopt after regression-testing side-effecting background sessions.",
+        "next_action_zh": "升级后中断并重启含写操作的后台会话，确认不重复执行且托管 hook 继续生效。",
+        "next_action_en": "After upgrading, interrupt and restart a background session with writes; confirm no duplicate execution and that managed hooks still apply.",
         "basis_event_ids": [
           "ev-20260814-04"
         ],
-        "reviewed_at": "2026-12-03T17:00:28Z"
+        "reviewed_at": "2026-12-04T17:09:15Z"
       }
     },
     {
@@ -242,17 +242,17 @@
         "src-5ccdb554683c8f8c",
         "src-14ec7d2aebd2664e"
       ],
-      "last_reviewed_at": "2026-12-03T17:00:28Z",
+      "last_reviewed_at": "2026-12-04T17:09:15Z",
       "judgment": {
         "recommendation": "TRIAL",
-        "judgment_zh": "0.29.3 改善托管审批与扩展暂存，调度和隔离仍需故障注入。",
-        "judgment_en": "Version 0.29.3 improves managed approvals and extension staging; scheduling and isolation still need fault injection.",
-        "next_action_zh": "用并发 worker 与中断审批测试包完整性、重复执行和恢复。",
-        "next_action_en": "Use concurrent workers and interrupted approvals to test package integrity, duplicate execution and recovery.",
+        "judgment_zh": "0.29.4 把 mTLS、纯 pull 调度和跨副本无状态 ACP 带入 Managed Agent。功能值得试验，但多副本故障恢复与滚动升级仍缺独立验证。",
+        "judgment_en": "Version 0.29.4 adds mTLS, pull-only scheduling and stateless ACP across Managed Agent replicas. It is worth trialing, but multi-replica recovery and rolling upgrades still lack independent validation.",
+        "next_action_zh": "一天内用两副本和测试 CA 做滚动升级，故障注入租约、证书轮换与阻断 hook。",
+        "next_action_en": "Within one day, roll two replicas with a test CA and inject lease, certificate-rotation and blocking-hook failures.",
         "basis_event_ids": [
           "ev-20260922-04"
         ],
-        "reviewed_at": "2026-12-03T17:00:28Z"
+        "reviewed_at": "2026-12-04T17:09:15Z"
       }
     },
     {
@@ -413,19 +413,19 @@
         "src-824283cf95f0a1c6",
         "src-b6b696f15133d869"
       ],
-      "last_reviewed_at": "2026-12-02T16:58:28Z",
+      "last_reviewed_at": "2026-12-04T17:09:15Z",
       "judgment": {
         "recommendation": "ADOPT",
-        "judgment_zh": "0.172 增加逐工具审批与 MCP 延迟启动，并修复续接和中断后的状态保留。",
-        "judgment_en": "Version 0.172 adds per-tool review and lazy MCP startup while preserving state through resume and interruption.",
-        "next_action_zh": "升级后按发布说明回归关键恢复与兼容路径。",
-        "next_action_en": "Upgrade and regress the critical recovery and compatibility paths in the release notes.",
+        "judgment_zh": "0.174 统一本地与 Cloud 任务，并加固续接权限和路径别名隔离。稳定版可采用，但混合执行环境仍要做权限回归。",
+        "judgment_en": "Version 0.174 unifies local and Cloud tasks and hardens resumed permissions and path-alias isolation. The stable line remains adoptable after permission regression tests across mixed execution environments.",
+        "next_action_zh": "升级并用只读会话、符号链接目录和断线重连回归权限、队列与历史恢复。",
+        "next_action_en": "Upgrade and regression-test permissions, queues and history recovery with read-only chats, aliased paths and disconnects.",
         "basis_event_ids": [
           "ev-20260814-08",
           "ev-20260818-02",
           "ev-20260910-02"
         ],
-        "reviewed_at": "2026-12-02T16:58:28Z"
+        "reviewed_at": "2026-12-04T17:09:15Z"
       }
     },
     {
@@ -737,7 +737,8 @@
         "ev-20260918-04",
         "ev-20260920-01",
         "ev-20261009-01",
-        "ev-20261111-02"
+        "ev-20261111-02",
+        "ev-20261204-01"
       ],
       "source_ids": [
         "src-ca26bca182f697df",
@@ -757,25 +758,32 @@
         "src-c8c4240a101ac60b",
         "src-167c7efa09e6db36",
         "src-816d21f8560ee97f",
-        "src-c4987566e36ddf6e"
+        "src-c4987566e36ddf6e",
+        "src-479aad624a0c9377",
+        "src-30073375ab84d148",
+        "src-bcefe728b31040f2",
+        "src-a976c1664f369552"
       ],
-      "current_judgment_event_id": "ev-20261111-02",
+      "current_judgment_event_id": "ev-20261204-01",
       "official_source_ids": [
         "src-167c7efa09e6db36",
         "src-816d21f8560ee97f",
-        "src-c4987566e36ddf6e"
+        "src-c4987566e36ddf6e",
+        "src-479aad624a0c9377",
+        "src-30073375ab84d148"
       ],
-      "last_reviewed_at": "2026-11-16T16:59:56Z",
+      "last_reviewed_at": "2026-12-04T17:09:15Z",
       "judgment": {
         "recommendation": "TRIAL",
-        "judgment_zh": "Qwen4-Max 已从限时预览转为有明确价格和稳定 SKU 的生产 API，但效率和 benchmark 仍为厂商自报。",
-        "judgment_en": "Qwen4-Max is now a priced, durable production API rather than an expiring preview, while efficiency and benchmark claims remain vendor-reported.",
-        "next_action_zh": "一天内用 30 个真实 agent 任务对比 qwen3.8-max，记录成功率、总 token、首 token 延迟和单任务成本。",
-        "next_action_en": "Within one day, compare 30 real agent tasks with qwen3.8-max, recording success, total tokens, TTFT and cost per task.",
+        "judgment_zh": "Qwen4 已同时提供生产 API 与 Apache-2.0 开放权重，35B-A3B 版本适合有推理基础设施的团队试验。1M 上下文、质量和成本仍主要来自发布方材料。",
+        "judgment_en": "Qwen4 now has both a production API and Apache-2.0 public weights; the 35B-A3B checkpoint is suitable for teams with serving infrastructure to trial. Its 1M context, quality and cost claims remain mostly publisher-supplied.",
+        "next_action_zh": "一天内用公开权重在目标硬件跑 20 个真实任务，记录成功率、显存、首 token 延迟和总成本。",
+        "next_action_en": "Within one day, run the public weights on 20 real tasks using target hardware and record success, memory, TTFT and total cost.",
         "basis_event_ids": [
-          "ev-20261111-02"
+          "ev-20261111-02",
+          "ev-20261204-01"
         ],
-        "reviewed_at": "2026-11-16T16:59:56Z"
+        "reviewed_at": "2026-12-04T17:09:15Z"
       }
     },
     {
@@ -890,7 +898,7 @@
         "src-b49f2f9239a32873",
         "src-aabff15882004caf"
       ],
-      "last_reviewed_at": "2026-12-03T17:00:28Z",
+      "last_reviewed_at": "2026-12-04T17:09:15Z",
       "judgment": {
         "recommendation": "TRIAL",
         "judgment_zh": "MCP 生态继续扩大，但 Claude Code 与 LiteLLM 的本轮修复说明 skill 加载、重连和 provider schema 仍需逐部署验证。",
@@ -903,7 +911,7 @@
           "ev-20260917-07",
           "ev-20260814-03"
         ],
-        "reviewed_at": "2026-12-03T17:00:28Z"
+        "reviewed_at": "2026-12-04T17:09:15Z"
       }
     },
     {
@@ -7414,17 +7422,17 @@
         "src-aabff15882004caf",
         "src-6784630e1620841e"
       ],
-      "last_reviewed_at": "2026-12-03T17:00:28Z",
+      "last_reviewed_at": "2026-12-04T17:09:15Z",
       "judgment": {
         "recommendation": "TRIAL",
-        "judgment_zh": "1.108.23 LTS 修复流式与 OAuth 故障，但推理默认值说明矛盾，继续 canary。",
-        "judgment_en": "Version 1.108.23 LTS fixes streaming and OAuth failures, but reasoning-default notes conflict; keep it in canary.",
-        "next_action_zh": "抓取实际请求并核对 reasoning_effort、TTFT 与 OAuth 恢复。",
-        "next_action_en": "Capture actual requests and verify reasoning_effort, TTFT and OAuth recovery.",
+        "judgment_zh": "1.108.24 LTS 修复预算重置与跨提供商工具重放。它仍适合在多提供商 gateway 中采用，但升级前必须处理 Anthropic 的 drop_params 配置动作。",
+        "judgment_en": "LiteLLM 1.108.24 LTS fixes budget resets and cross-provider tool replay. It remains suitable for multi-provider gateways after handling the Anthropic drop_params configuration action.",
+        "next_action_zh": "先设置并回归 Anthropic drop_params，再测试预算重置、nullable schema 与 Gemini 工具重放后升级。",
+        "next_action_en": "Set and test Anthropic drop_params, then exercise budget resets, nullable schemas and Gemini tool replay before upgrading.",
         "basis_event_ids": [
           "ev-20260913-01"
         ],
-        "reviewed_at": "2026-12-03T17:00:28Z"
+        "reviewed_at": "2026-12-04T17:09:15Z"
       },
       "changes": []
     },
@@ -12339,6 +12347,72 @@
           "ev-20261029-08"
         ],
         "reviewed_at": "2026-12-03T17:00:28Z"
+      }
+    },
+    {
+      "id": "prelude-9b",
+      "name_zh": "Prelude 9B",
+      "name_en": "Prelude 9B",
+      "type": "model",
+      "aliases": [
+        "Prelude 9B"
+      ],
+      "pattern": "Prelude 9B",
+      "event_ids": [
+        "ev-20261204-02"
+      ],
+      "source_ids": [
+        "src-30db554b6557e91b",
+        "src-84b85266fc8da71f"
+      ],
+      "current_judgment_event_id": "ev-20261204-02",
+      "official_source_ids": [
+        "src-30db554b6557e91b",
+        "src-84b85266fc8da71f"
+      ],
+      "last_reviewed_at": "2026-12-04T17:09:15Z",
+      "judgment": {
+        "recommendation": "TRIAL",
+        "judgment_zh": "完整训练产物适合多语言预训练研究，但当前只是未对齐基座模型。",
+        "judgment_en": "The full training artifacts suit multilingual pretraining research, but the current release is an unaligned base model.",
+        "next_action_zh": "一天内用公开 checkpoint 在三种目标语言跑困惑度和续写测试，并核对数据许可与 256K 显存成本。",
+        "next_action_en": "Within one day, test public checkpoints on perplexity and continuation in three target languages, then check data licenses and 256K memory cost.",
+        "basis_event_ids": [
+          "ev-20261204-02"
+        ],
+        "reviewed_at": "2026-12-04T17:09:15Z"
+      }
+    },
+    {
+      "id": "medgemma-2",
+      "name_zh": "MedGemma 2",
+      "name_en": "MedGemma 2",
+      "type": "model-family",
+      "aliases": [
+        "MedGemma 2"
+      ],
+      "pattern": "MedGemma 2",
+      "event_ids": [
+        "ev-20261201-13"
+      ],
+      "source_ids": [
+        "src-638e4d02c75fdd85"
+      ],
+      "current_judgment_event_id": "ev-20261201-13",
+      "official_source_ids": [
+        "src-638e4d02c75fdd85"
+      ],
+      "last_reviewed_at": "2026-12-04T17:09:15Z",
+      "judgment": {
+        "recommendation": "WATCH",
+        "judgment_zh": "可下载医疗多模态权重已发布，但需接受专用条款，且不得直接用于临床决策。",
+        "judgment_en": "Downloadable medical multimodal weights are available under dedicated terms and must not directly drive clinical decisions.",
+        "next_action_zh": "等待独立临床评测和明确部署治理方案后再评估；不得直接接入诊断或治疗决策。",
+        "next_action_en": "Reassess after independent clinical evaluation and a concrete deployment-governance plan; do not connect it directly to diagnosis or treatment decisions.",
+        "basis_event_ids": [
+          "ev-20261201-13"
+        ],
+        "reviewed_at": "2026-12-04T17:09:15Z"
       }
     }
   ],

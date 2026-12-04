@@ -4,8 +4,8 @@
   "events": [
     {
       "event_id": "ev-20260913-01",
-      "title": "LiteLLM 1.108.23 LTS changes reasoning defaults and repairs streaming retries",
-      "title_zh": "LiteLLM 1.108.23 LTS 调整推理默认值并修复流式重试",
+      "title": "LiteLLM 1.108.24 LTS fixes budget resets and cross-provider tool replay",
+      "title_zh": "LiteLLM 1.108.24 LTS 修复预算重置与跨提供商工具重放",
       "category": "ai-engineering",
       "organization": [
         "BerriAI",
@@ -13,7 +13,7 @@
       ],
       "published_at": "2026-09-13T03:58:55Z",
       "first_seen_at": "2026-09-13T16:00:31Z",
-      "last_updated_at": "2026-12-03T17:00:28Z",
+      "last_updated_at": "2026-12-04T17:09:15Z",
       "source_type": "package_registry",
       "primary_source": "https://github.com/BerriAI/litellm/releases/tag/v1.108.21",
       "secondary_sources": [
@@ -45,14 +45,15 @@
         "https://github.com/BerriAI/litellm/releases/tag/v1.108.18",
         "https://github.com/BerriAI/litellm/releases/tag/v1.108.19",
         "https://github.com/BerriAI/litellm/releases/tag/v1.108.20",
-        "https://github.com/BerriAI/litellm/releases/tag/v1.108.23"
+        "https://github.com/BerriAI/litellm/releases/tag/v1.108.23",
+        "https://github.com/BerriAI/litellm/releases/tag/v1.108.24"
       ],
-      "summary": "LiteLLM 1.108.23 LTS changes the default reasoning_effort for non-Claude deployments and fixes slow first-byte latency during /v1/messages retries plus MCP OAuth stalls after concurrent refresh. Its notes are internally inconsistent about whether default adaptive thinking is medium or high, so actual outgoing requests must be tested before rollout.",
-      "why_it_matters": "Gateway defaults can change cost, latency and answer behavior. MCP OAuth and streaming-retry fixes matter for reliability, but inconsistent notes raise upgrade risk.",
-      "summary_zh": "LiteLLM 1.108.23 LTS 改变非 Claude 部署的默认 reasoning_effort，并修复 /v1/messages 重试导致首字节变慢、MCP OAuth 并发刷新后卡死等问题。说明中对默认 adaptive thinking 是 medium 还是 high 表述不一致，升级前必须实测实际请求。",
-      "summary_en": "LiteLLM 1.108.23 LTS changes the default reasoning_effort for non-Claude deployments and fixes slow first-byte latency during /v1/messages retries plus MCP OAuth stalls after concurrent refresh. Its notes are internally inconsistent about whether default adaptive thinking is medium or high, so actual outgoing requests must be tested before rollout.",
-      "why_it_matters_zh": "网关默认值会改变成本、延迟和答案行为；MCP OAuth 与流式重试修复也直接影响生产可靠性，但文档矛盾提高了升级风险。",
-      "why_it_matters_en": "Gateway defaults can change cost, latency and answer behavior. MCP OAuth and streaming-retry fixes matter for reliability, but inconsistent notes raise upgrade risk.",
+      "summary": "LiteLLM 1.108.24 LTS fixes a budget-reset race that could reject customers still under budget. It also repairs nullable Bedrock tool schemas, Gemini thought-signature replay and heartbeat tool results without call IDs. Some Anthropic deployments receiving `reasoning_effort: none` require `drop_params: true` or may still return 400.",
+      "why_it_matters": "For multi-provider gateways, budget gates and tool-replay defects can cause production rejection or broken agent resumes. The patch is worth adopting after handling its explicit Anthropic configuration action.",
+      "summary_zh": "LiteLLM 1.108.24 LTS 修复预算计数重置时错误拒绝未超额客户的竞态。它还修复 Bedrock nullable tool schema、Gemini thought signature 重放和缺失 call ID 的 heartbeat 结果。部分 Anthropic 部署收到 `reasoning_effort: none` 时需设置 `drop_params: true`，否则仍可能返回 400。",
+      "summary_en": "LiteLLM 1.108.24 LTS fixes a budget-reset race that could reject customers still under budget. It also repairs nullable Bedrock tool schemas, Gemini thought-signature replay and heartbeat tool results without call IDs. Some Anthropic deployments receiving `reasoning_effort: none` require `drop_params: true` or may still return 400.",
+      "why_it_matters_zh": "对多提供商 gateway，预算门禁和工具重放错误会直接造成生产拒绝或 agent 续接失败；这个补丁值得升级，但要先处理明确的 Anthropic 配置动作。",
+      "why_it_matters_en": "For multi-provider gateways, budget gates and tool-replay defects can cause production rejection or broken agent resumes. The patch is worth adopting after handling its explicit Anthropic configuration action.",
       "technical_details": {
         "release": "v1.102.0 stable; first stable PyPI artifact uploaded 2026-09-20T04:41:12.814548Z; Git tag commit 95293834e833b2d2979f87d1bd2a5be45db6728a",
         "agent_skills": "serves registered skills through an Agent Skills well-known index and configures Claude Code or Codex with a gateway key",
@@ -120,7 +121,8 @@
         "Bedrock": "correct knowledge-base filenames and Converse extra_body support",
         "Gemini": "cache_control and realtime health fixes",
         "upgrade": "no action required in release notes",
-        "update_2026_12_03": "1.108.23 LTS changes non-Claude reasoning defaults; fixes /v1/messages retry TTFT and concurrent MCP OAuth refresh stalls. Release wording conflicts on medium vs high adaptive thinking."
+        "update_2026_12_03": "1.108.23 LTS changes non-Claude reasoning defaults; fixes /v1/messages retry TTFT and concurrent MCP OAuth refresh stalls. Release wording conflicts on medium vs high adaptive thinking.",
+        "release_1_108_24_lts": "Fixes budget-reset race, nullable Bedrock schemas, Gemini thought-signature replay and missing-call-id heartbeat results; Anthropic none effort may require drop_params."
       },
       "technical_details_zh": {
         "版本": "v1.102.0 稳定版；首个稳定 PyPI 产物上传于 2026-09-20T04:41:12.814548Z；Git tag 指向 commit 95293834e833b2d2979f87d1bd2a5be45db6728a",
@@ -189,7 +191,8 @@
         "Bedrock": "修复 knowledge base 文件名与 Converse extra_body",
         "Gemini": "修复 cache_control 与 realtime health",
         "升级": "release notes 声明无需操作",
-        "2026_12_03_更新": "1.108.23 LTS 调整非 Claude 推理默认值；修复 /v1/messages 重试首字节延迟和 MCP OAuth 并发刷新卡死。说明对 adaptive thinking 的 medium/high 存在矛盾。"
+        "2026_12_03_更新": "1.108.23 LTS 调整非 Claude 推理默认值；修复 /v1/messages 重试首字节延迟和 MCP OAuth 并发刷新卡死。说明对 adaptive thinking 的 medium/high 存在矛盾。",
+        "release_1_108_24_lts": "Fixes budget-reset race, nullable Bedrock schemas, Gemini thought-signature replay and missing-call-id heartbeat results; Anthropic none effort may require drop_params."
       },
       "tags": [
         "litellm",
@@ -205,7 +208,7 @@
       "maturity": 3,
       "verification_cost": 2,
       "risk": 3,
-      "recommendation": "TRIAL",
+      "recommendation": "ADOPT",
       "event_fingerprint": "litellm-1-102-agent-skills-mcp-gateway-rc",
       "source_ids": [
         "src-d94800da37345499",
@@ -242,7 +245,8 @@
         "src-b49f2f9239a32873",
         "src-3d7e3ee70bde629c",
         "src-aabff15882004caf",
-        "src-6784630e1620841e"
+        "src-6784630e1620841e",
+        "src-a633f802f126d4ff"
       ],
       "project_ids": [
         "mcp",
@@ -621,6 +625,19 @@
           ],
           "relation": "support",
           "verification": "verified-primary-source; runtime behavior not independently reproduced"
+        },
+        {
+          "id": "ev-20260913-01-litellm-1-108-24-evidence",
+          "claim_zh": "1.108.24 LTS 修复预算竞态和多提供商工具重放，并带来一项 Anthropic 配置动作。",
+          "claim_en": "LiteLLM 1.108.24 LTS fixes budget races and cross-provider tool replay, with one Anthropic configuration action.",
+          "source_ids": [
+            "src-a633f802f126d4ff"
+          ],
+          "event_ids": [
+            "ev-20260913-01"
+          ],
+          "relation": "support",
+          "verification": "verified primary release; behavior not independently reproduced"
         }
       ],
       "changes": [
@@ -985,11 +1002,24 @@
           ],
           "historical": false,
           "importance": "major"
+        },
+        {
+          "id": "ev-20260913-01-litellm-1-108-24",
+          "kind": "update",
+          "occurred_at": "2026-12-03T20:29:57Z",
+          "discovered_at": "2026-12-04T17:09:15Z",
+          "summary_zh": "1.108.24 LTS 修复预算竞态和多提供商工具重放，并带来一项 Anthropic 配置动作。",
+          "summary_en": "LiteLLM 1.108.24 LTS fixes budget races and cross-provider tool replay, with one Anthropic configuration action.",
+          "evidence_ids": [
+            "ev-20260913-01-litellm-1-108-24-evidence"
+          ],
+          "historical": false,
+          "importance": "major"
         }
       ],
       "update_2026_09_28": "LiteLLM 1.103.0 adds Claude Code gateway, RFC 8693 token exchange, MCP client/session controls and routing/budget fixes; stays TRIAL",
-      "next_action_zh": "一天内用 canary 抓取 Claude 与非 Claude 请求，核对推理等级、首字节延迟、重试次数和 OAuth 恢复。",
-      "next_action_en": "Within one day, capture Claude and non-Claude canary requests and verify reasoning_effort, first-byte latency, retry counts and recovery after concurrent OAuth refresh.",
+      "next_action_zh": "先设置并回归 Anthropic drop_params，再测试预算重置、nullable schema 与 Gemini 工具重放后升级。",
+      "next_action_en": "Set and test Anthropic drop_params, then exercise budget resets, nullable schemas and Gemini tool replay before upgrading.",
       "short_label_zh": "LiteLLM 1.108.23",
       "short_label_en": "LiteLLM 1.108.23",
       "last_reviewed_at": "2026-11-29T16:59:04Z"

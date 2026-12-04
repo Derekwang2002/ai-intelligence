@@ -500,8 +500,8 @@
     },
     {
       "event_id": "ev-20260922-04",
-      "title": "Qwen Code 0.29.3 adds managed extension staging and approval recovery",
-      "title_zh": "Qwen Code 0.29.3 加入托管扩展暂存与审批恢复",
+      "title": "Qwen Code 0.29.4 hardens managed agents for multi-replica deployment",
+      "title_zh": "Qwen Code 0.29.4 加固托管 agent 多副本部署",
       "category": "developer-tools",
       "organization": [
         "Alibaba",
@@ -509,7 +509,7 @@
       ],
       "published_at": "2026-09-22T15:15:06Z",
       "first_seen_at": "2026-09-24T16:01:46Z",
-      "last_updated_at": "2026-12-03T17:00:28Z",
+      "last_updated_at": "2026-12-04T17:09:15Z",
       "source_type": "release_notes",
       "primary_source": "https://github.com/QwenLM/qwen-code/releases/tag/v0.29.1",
       "secondary_sources": [
@@ -543,14 +543,15 @@
         "https://github.com/QwenLM/qwen-code/releases/tag/v0.28.6",
         "https://github.com/QwenLM/qwen-code/releases/tag/v0.28.7",
         "https://github.com/QwenLM/qwen-code/releases/tag/v0.29.1",
-        "https://github.com/QwenLM/qwen-code/releases/tag/v0.29.3"
+        "https://github.com/QwenLM/qwen-code/releases/tag/v0.29.3",
+        "https://github.com/QwenLM/qwen-code/releases/tag/v0.29.4"
       ],
-      "summary": "Qwen Code 0.29.3 adds approval recovery for long managed Host-agent conversations, Web Shell status controls and a pull-only harness that prepares and inspects extension packages from object storage. It improves managed-runtime recovery, but scheduling, package integrity and isolation behavior remain supported only by project evidence.",
-      "why_it_matters": "For managed coding agents, approval recovery and extension staging reduce long-task interruptions; object-store packages, concurrent claims and isolation failures still need validation.",
-      "summary_zh": "Qwen Code 0.29.3 增加托管 Host agent 的长会话审批恢复、Web Shell 状态控制，以及从对象存储准备和检查扩展包的 pull-only harness。它改善托管运行的可恢复性，但调度、包完整性和隔离行为仍只有项目方说明。",
-      "summary_en": "Qwen Code 0.29.3 adds approval recovery for long managed Host-agent conversations, Web Shell status controls and a pull-only harness that prepares and inspects extension packages from object storage. It improves managed-runtime recovery, but scheduling, package integrity and isolation behavior remain supported only by project evidence.",
-      "why_it_matters_zh": "对托管编码 agent 来说，审批恢复和扩展暂存减少长任务中断；上线前仍要验证对象存储包、并发认领和隔离失败。",
-      "why_it_matters_en": "For managed coding agents, approval recovery and extension staging reduce long-task interruptions; object-store packages, concurrent claims and isolation failures still need validation.",
+      "summary": "Qwen Code 0.29.4 adds native TLS, optional mTLS and certificate rotation to the Managed Agent listener, failing startup on invalid settings. Hosted Harness moves to pull-only scheduling, ACP can run statelessly across replicas and selected hook failures can block actions. The release includes no independent fault-injection results.",
+      "why_it_matters": "For self-hosted coding-agent control planes, multi-replica consistency, mTLS and fail-closed hooks matter more to rollout risk than UI features; validate them with the real database and rolling upgrades.",
+      "summary_zh": "Qwen Code 0.29.4 为 Managed Agent 内部监听器加入原生 TLS、可选 mTLS 和证书热轮换，并在配置无效时拒绝启动。Hosted Harness 改为纯 pull 调度，ACP 可跨副本无状态运行，关键 hook 失败也可阻断操作。官方 release 未提供独立的故障注入结果。",
+      "summary_en": "Qwen Code 0.29.4 adds native TLS, optional mTLS and certificate rotation to the Managed Agent listener, failing startup on invalid settings. Hosted Harness moves to pull-only scheduling, ACP can run statelessly across replicas and selected hook failures can block actions. The release includes no independent fault-injection results.",
+      "why_it_matters_zh": "对自托管 coding agent 控制面，多副本一致性、mTLS 和失败即阻断比 UI 功能更直接决定上线风险；仍需在真实数据库和滚动升级中验证。",
+      "why_it_matters_en": "For self-hosted coding-agent control planes, multi-replica consistency, mTLS and fail-closed hooks matter more to rollout risk than UI features; validate them with the real database and rolling upgrades.",
       "technical_details": {
         "latest_version": "1.0.0-preview.1",
         "availability": "public GitHub release",
@@ -597,7 +598,8 @@
         "API": "authenticated read-only session-skills endpoint",
         "hooks": "independent PreToolUse hooks run concurrently",
         "publisher_fixture": "six reads median 1,897.54 ms to 385.31 ms",
-        "update_2026_12_03": "0.29.3: managed Host-agent approval recovery, Web Shell status/cancel, pull-only extension package preparation and inspection from object storage."
+        "update_2026_12_03": "0.29.3: managed Host-agent approval recovery, Web Shell status/cancel, pull-only extension package preparation and inspection from object storage.",
+        "release_0_29_4": "Native TLS/mTLS, pull-only Hosted Harness scheduling, stateless ACP across replicas and blocking hook failures."
       },
       "technical_details_zh": {
         "最新版本": "1.0.0-preview.1",
@@ -643,7 +645,8 @@
         "API": "经过认证的只读 session skills endpoint",
         "Hook": "独立 PreToolUse hook 并行运行",
         "发布方 fixture": "六次读取中位数从 1,897.54 ms 降到 385.31 ms",
-        "2026_12_03_更新": "0.29.3：托管 Host agent 审批恢复、Web Shell 状态/取消，以及从对象存储准备和检查 pull-only 扩展包。"
+        "2026_12_03_更新": "0.29.3：托管 Host agent 审批恢复、Web Shell 状态/取消，以及从对象存储准备和检查 pull-only 扩展包。",
+        "release_0_29_4": "Native TLS/mTLS, pull-only Hosted Harness scheduling, stateless ACP across replicas and blocking hook failures."
       },
       "tags": [
         "qwen-code",
@@ -699,7 +702,8 @@
         "src-dbe1dcd65021a0cd",
         "src-743dcd3273cba29e",
         "src-5ccdb554683c8f8c",
-        "src-14ec7d2aebd2664e"
+        "src-14ec7d2aebd2664e",
+        "src-64c1c871d9fc8c34"
       ],
       "project_ids": [
         "qwen-code"
@@ -1127,6 +1131,19 @@
           ],
           "relation": "support",
           "verification": "verified-primary-source; runtime behavior not independently reproduced"
+        },
+        {
+          "id": "ev-20260922-04-qwen-code-0-29-4-evidence",
+          "claim_zh": "0.29.4 把 mTLS、无状态 ACP 与纯 pull 调度带入托管部署。",
+          "claim_en": "Qwen Code 0.29.4 brings mTLS, stateless ACP and pull-only scheduling to managed deployments.",
+          "source_ids": [
+            "src-64c1c871d9fc8c34"
+          ],
+          "event_ids": [
+            "ev-20260922-04"
+          ],
+          "relation": "support",
+          "verification": "verified primary release; behavior not independently reproduced"
         }
       ],
       "changes": [
@@ -1542,6 +1559,19 @@
           ],
           "historical": false,
           "importance": "major"
+        },
+        {
+          "id": "ev-20260922-04-qwen-code-0-29-4",
+          "kind": "update",
+          "occurred_at": "2026-12-04T01:10:38Z",
+          "discovered_at": "2026-12-04T17:09:15Z",
+          "summary_zh": "0.29.4 把 mTLS、无状态 ACP 与纯 pull 调度带入托管部署。",
+          "summary_en": "Qwen Code 0.29.4 brings mTLS, stateless ACP and pull-only scheduling to managed deployments.",
+          "evidence_ids": [
+            "ev-20260922-04-qwen-code-0-29-4-evidence"
+          ],
+          "historical": false,
+          "importance": "major"
         }
       ],
       "editorial_pick": {
@@ -1553,8 +1583,8 @@
       },
       "short_label_zh": "Qwen Code 0.29.3",
       "short_label_en": "Qwen Code 0.29.3",
-      "next_action_zh": "一天内用两个 worker 拉取同一扩展包并触发审批中断，核对包哈希、重复执行、恢复顺序和隔离失败。",
-      "next_action_en": "Within one day, have two workers pull the same extension package and interrupt an approval; verify package hashes, duplicate execution, recovery order and isolation failure.",
+      "next_action_zh": "一天内用两副本和测试 CA 做滚动升级，故障注入租约、证书轮换与阻断 hook。",
+      "next_action_en": "Within one day, roll two replicas with a test CA and inject lease, certificate-rotation and blocking-hook failures.",
       "last_reviewed_at": "2026-11-30T17:06:52Z"
     },
     {

@@ -161,8 +161,8 @@
     },
     {
       "event_id": "ev-20260818-02",
-      "title": "Codex 0.173 adds blocking tool hooks and shared MCP connections",
-      "title_zh": "Codex 0.173 加入阻断式工具 hook 与共享 MCP 连接",
+      "title": "Codex 0.174 adds Cloud chat control and hardens resume isolation",
+      "title_zh": "Codex 0.174 接入 Cloud 会话并加固续接隔离",
       "category": "developer-tools",
       "organization": [
         "OpenAI",
@@ -171,7 +171,7 @@
       "published_at": "2026-08-18T22:26:00Z",
       "published_at_note": "GitHub stable release published 2026-08-18T22:26Z by github-actions. In-window.",
       "first_seen_at": "2026-08-19T00:00:17Z",
-      "last_updated_at": "2026-12-02T16:58:28Z",
+      "last_updated_at": "2026-12-04T17:09:15Z",
       "source_type": "primary",
       "primary_source": "https://github.com/openai/codex/releases",
       "secondary_sources": [
@@ -192,14 +192,15 @@
         "https://github.com/openai/codex/releases/tag/rust-v0.168.0",
         "https://github.com/openai/codex/releases/tag/rust-v0.169.0",
         "https://github.com/openai/codex/releases/tag/rust-v0.170.0",
-        "https://github.com/openai/codex/releases/tag/rust-v0.172.0"
+        "https://github.com/openai/codex/releases/tag/rust-v0.172.0",
+        "https://github.com/openai/codex/releases/tag/rust-v0.174.0"
       ],
-      "summary": "Codex 0.173 lets supported synchronous command and MCP hooks block a tool when a PreToolUse check fails. It also shares MCP connections by default, supports older servers that require initialize first and lets administrators disable daemon updates. These controls are stable-release features, but policy compatibility and shared-connection isolation need regression testing.",
-      "why_it_matters": "For managed coding-agent deployments, pre-tool blocking is a concrete enforcement point and shared MCP sessions can reduce overhead. Both can also change failure and isolation behavior, so upgrade behind policy and concurrency tests.",
-      "summary_zh": "Codex 0.173 允许受支持的同步命令与 MCP hook 在 PreToolUse 检查失败时阻止工具执行。它还默认共享 MCP 连接，兼容要求先发 initialize 的旧服务器，并允许管理员禁用 daemon 更新。这些能力已进入稳定版，但策略兼容性和共享连接隔离仍要回归。",
-      "summary_en": "Codex 0.173 lets supported synchronous command and MCP hooks block a tool when a PreToolUse check fails. It also shares MCP connections by default, supports older servers that require initialize first and lets administrators disable daemon updates. These controls are stable-release features, but policy compatibility and shared-connection isolation need regression testing.",
-      "why_it_matters_zh": "对受管 coding agent 部署来说，工具执行前阻断提供了明确强制点，共享 MCP 会话也可能降低开销。两者都会改变失败与隔离行为，升级前要测试策略和并发。",
-      "why_it_matters_en": "For managed coding-agent deployments, pre-tool blocking is a concrete enforcement point and shared MCP sessions can reduce overhead. Both can also change failure and isolation behavior, so upgrade behind policy and concurrency tests.",
+      "summary": "Codex 0.174 can start or resume Cloud chats from the terminal and combines local and Cloud tasks in one Agent Command Center. It adds side-by-side diff review, reasoning-summary controls and richer permission status. Read-only restrictions now persist across repeated resumes, while Linux and Windows sandboxes enforce directory limits through symlink and junction aliases.",
+      "why_it_matters": "For coding-agent workflows spanning local and Cloud execution, the unified task view reduces switching cost while resume-policy and path-alias fixes improve isolation confidence.",
+      "summary_zh": "Codex 0.174 允许从终端新建或恢复 Cloud 会话，并把本地与云端任务放进同一 Agent Command Center。版本还加入并排 diff、推理摘要设置和更完整的权限状态。只读会话在多次续接后仍保留限制，Linux 与 Windows 沙箱也会阻断通过符号链接或 junction 绕过目录约束。",
+      "summary_en": "Codex 0.174 can start or resume Cloud chats from the terminal and combines local and Cloud tasks in one Agent Command Center. It adds side-by-side diff review, reasoning-summary controls and richer permission status. Read-only restrictions now persist across repeated resumes, while Linux and Windows sandboxes enforce directory limits through symlink and junction aliases.",
+      "why_it_matters_zh": "对混合本地与云端的 coding agent 工作流，统一任务面板降低切换成本；续接权限和路径别名修复也直接影响隔离可信度。",
+      "why_it_matters_en": "For coding-agent workflows spanning local and Cloud execution, the unified task view reduces switching cost while resume-policy and path-alias fixes improve isolation confidence.",
       "technical_details": {
         "version": "0.148.0 (stable)",
         "session_forking": "codex exec fork; archive/restore from TUI resume picker",
@@ -244,7 +245,8 @@
         "policy": "PreToolUse hook failures can block supported command and MCP tools",
         "MCP": "connections shared by default; older initialize-first servers supported",
         "administration": "daemon updates can be disabled by managed policy",
-        "time_basis": "GitHub release 2026-12-02T02:16:28Z"
+        "time_basis": "GitHub release 2026-12-02T02:16:28Z",
+        "release_0_174": "Cloud chat create/resume, unified local/cloud task center, side-by-side diff; read-only policies persist and filesystem aliases no longer bypass restrictions."
       },
       "tags": [
         "codex",
@@ -316,7 +318,8 @@
         "策略": "PreToolUse hook 失败可阻断受支持的命令与 MCP 工具",
         "MCP": "默认共享连接；兼容 initialize-first 旧服务器",
         "管理": "可通过受管策略禁用 daemon 更新",
-        "时间依据": "GitHub release 2026-12-02T02:16:28Z"
+        "时间依据": "GitHub release 2026-12-02T02:16:28Z",
+        "release_0_174": "Cloud chat create/resume, unified local/cloud task center, side-by-side diff; read-only policies persist and filesystem aliases no longer bypass restrictions."
       },
       "update_2026_08_20": "0.149.0 stable (2026-08-20T21:04Z, in-window; preceded by five 0.149.0 alphas 8/19-8/20; 0.150.0-alpha.1 already out 8/20 22:06Z). New: interactive agents dashboard for searching, starting, opening, renaming and stopping tasks with configurable shortcuts (#39094 et al.) — first fleet-management UI in a stable CLI agent runtime; `codex queue` sends messages into existing local/remote sessions (#39092), with queued messages reliably waking idle sessions and better duplicate-session-name resolution — cross-session messaging lands in Codex stable, initiated by user/orchestrator rather than agent-to-agent (trend #3 criterion (a) partially satisfied); /cd, /pwd, /cwd TUI commands for working-directory management (#38894); vim mode change motions cw/c$/cc (#39661); codex doctor checks endpoint protection, network/proxy failures, desktop app state, update connectivity (#38827 et al.). Also: GPT-5.6 max context window raised (#39102, no figures in release notes); sandbox hardening — dropped capabilities from Linux sandbox processes (#39103), fail-closed PowerShell Tree-sitter lowerer (#39213), symlink-safe sensitive-file reader (#39200); WebRTC sideband reconnects after transport loss without losing output (#39257); SDK exact CLI config overrides + max/ultra reasoning effort (#38817, #39662); docs now warn on DNS exfiltration risks in secure devcontainers (#39283). Recommendation stays ADOPT.",
       "update_2026_08_26": "Recovered from index (previous run wrote the update note to index/events.json only): 0.150.0 stable (19:37Z): @-mentions reference other Codex tasks; agents can read, create, or message tasks from the terminal (agent-initiated cross-task messaging in stable — meets trend #3 criterion (a)); /copy picker; auto task titles; Interrupt hooks (commands/MCP handlers on turn interruption); security: untrusted-project AGENTS.md ignored, credential redaction in app-server diagnostics, app signature verification, Bedrock multi-agent/compaction fixes",
@@ -347,7 +350,8 @@
         "src-ad076a99b8923baf",
         "src-1e02ab9c34ce90d4",
         "src-824283cf95f0a1c6",
-        "src-b6b696f15133d869"
+        "src-b6b696f15133d869",
+        "src-50a7e58e42437096"
       ],
       "project_ids": [
         "codex"
@@ -566,6 +570,19 @@
           ],
           "relation": "support",
           "verification": "verified-primary-source"
+        },
+        {
+          "id": "ev-20260818-02-codex-0-174-evidence",
+          "claim_zh": "Codex 0.174 统一本地/云端任务，并修复续接和路径别名隔离。",
+          "claim_en": "Codex 0.174 unifies local and Cloud tasks and fixes resume and path-alias isolation.",
+          "source_ids": [
+            "src-50a7e58e42437096"
+          ],
+          "event_ids": [
+            "ev-20260818-02"
+          ],
+          "relation": "support",
+          "verification": "verified primary release; behavior not independently reproduced"
         }
       ],
       "changes": [
@@ -775,11 +792,24 @@
           ],
           "historical": false,
           "importance": "major"
+        },
+        {
+          "id": "ev-20260818-02-codex-0-174",
+          "kind": "update",
+          "occurred_at": "2026-12-04T02:05:06Z",
+          "discovered_at": "2026-12-04T17:09:15Z",
+          "summary_zh": "Codex 0.174 统一本地/云端任务，并修复续接和路径别名隔离。",
+          "summary_en": "Codex 0.174 unifies local and Cloud tasks and fixes resume and path-alias isolation.",
+          "evidence_ids": [
+            "ev-20260818-02-codex-0-174-evidence"
+          ],
+          "historical": false,
+          "importance": "major"
         }
       ],
       "update_2026_09_28": "Codex 0.158.0: MCP OAuth client secrets, authenticated exec-server WebSockets, default terminal-input approval and cross-platform sandbox fixes; stays ADOPT",
-      "next_action_zh": "升级后回归阻断 hook、共享 MCP 并发隔离、旧服务器初始化和 daemon 更新策略。",
-      "next_action_en": "After upgrading, regress blocking hooks, shared-MCP concurrency isolation, legacy initialization and daemon-update policy.",
+      "next_action_zh": "升级并用只读会话、符号链接目录和断线重连回归权限、队列与历史恢复。",
+      "next_action_en": "Upgrade and regression-test permissions, queues and history recovery with read-only chats, aliased paths and disconnects.",
       "short_label_zh": "Codex 0.172",
       "short_label_en": "Codex 0.172",
       "last_reviewed_at": "2026-11-24T17:07:26Z",
