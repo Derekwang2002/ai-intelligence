@@ -389,6 +389,112 @@
           "importance": "major"
         }
       ]
+    },
+    {
+      "event_id": "ev-20261203-05",
+      "title": "OpenBMB releases MiniCPM5-15B-A2.5B for on-device agents",
+      "title_zh": "OpenBMB 发布端侧 agent 模型 MiniCPM5-15B-A2.5B",
+      "category": "foundation-model",
+      "organization": [
+        "OpenBMB"
+      ],
+      "published_at": "2026-12-03T12:15:38Z",
+      "first_seen_at": "2026-12-05T17:09:09Z",
+      "last_updated_at": "2026-12-05T17:09:09Z",
+      "source_type": "hugging_face",
+      "primary_source": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B",
+      "secondary_sources": [
+        "https://github.com/OpenBMB/MiniCPM/commit/6d719a8a2d30c2f50810ce0296cb235465796bdb"
+      ],
+      "summary": "OpenBMB released Apache-2.0 weights for MiniCPM5-15B-A2.5B, a sparse 15B-total model that activates about 2.5B parameters per token. Public artifacts include base, mid-training, SFT, post-trained, GGUF, MLX, GPTQ, LiteRT and speculative-decoding variants, plus deployment and fine-tuning guides. Benchmark and phone-speed claims remain publisher-reported.",
+      "summary_en": "OpenBMB released Apache-2.0 weights for MiniCPM5-15B-A2.5B, a sparse 15B-total model that activates about 2.5B parameters per token. Public artifacts include base, mid-training, SFT, post-trained, GGUF, MLX, GPTQ, LiteRT and speculative-decoding variants, plus deployment and fine-tuning guides. Benchmark and phone-speed claims remain publisher-reported.",
+      "summary_zh": "OpenBMB 发布 MiniCPM5-15B-A2.5B 的 Apache-2.0 权重。该稀疏模型总参数 15B，每个 token 约激活 2.5B。公开产物包括 base、mid-training、SFT、post-trained、GGUF、MLX、GPTQ、LiteRT 与推测解码版本，并提供部署和微调指南；benchmark 与手机速度仍是发布方结果。",
+      "why_it_matters": "For teams building local agents, the release offers unusually broad runtime and checkpoint coverage at a size that can fit consumer devices. Trial tool calling, memory and battery on the exact device before product use.",
+      "why_it_matters_en": "For teams building local agents, the release offers unusually broad runtime and checkpoint coverage at a size that can fit consumer devices. Trial tool calling, memory and battery on the exact device before product use.",
+      "why_it_matters_zh": "对本地 agent 团队来说，这个体量配合多种运行时与 checkpoint，降低了消费级设备试验门槛。产品使用前仍要在目标设备实测工具调用、内存和耗电。",
+      "technical_details": {
+        "architecture": "15B total / about 2.5B active sparse MoE",
+        "license": "Apache-2.0",
+        "context": "524,288 tokens in the documented vLLM default path",
+        "artifacts": "base, mid-training, SFT, post-trained, GGUF, MLX, GPTQ, LiteRT and DSpark variants",
+        "runtimes": "Transformers, SGLang, vLLM main/nightly, llama.cpp main, MLX, Ollama, LM Studio and LiteRT",
+        "evidence_limit": "benchmark, RL+OPD gain and phone throughput are publisher-reported",
+        "time_basis": "Official release documentation commit authored 2026-12-03T12:15:38Z; HF repository was created earlier and updated 2026-12-03T14:02:41Z"
+      },
+      "technical_details_zh": {
+        "架构": "总参数 15B / 每 token 约激活 2.5B 的稀疏 MoE",
+        "许可": "Apache-2.0",
+        "上下文": "vLLM 文档默认路径为 524,288 token",
+        "公开产物": "base、mid-training、SFT、post-trained、GGUF、MLX、GPTQ、LiteRT 与 DSpark 版本",
+        "运行时": "Transformers、SGLang、vLLM main/nightly、llama.cpp main、MLX、Ollama、LM Studio 与 LiteRT",
+        "证据限制": "benchmark、RL+OPD 增益与手机吞吐均为发布方自报",
+        "时间依据": "官方发布文档 commit authored 2026-12-03T12:15:38Z；HF 仓库更早创建并于 2026-12-03T14:02:41Z 更新"
+      },
+      "tags": [
+        "on-device",
+        "agent",
+        "open-weight",
+        "MoE",
+        "tool-calling",
+        "local-inference"
+      ],
+      "technical_impact": 3,
+      "engineering_value": 4,
+      "adoption_signal": 3,
+      "maturity": 3,
+      "verification_cost": 2,
+      "risk": 2,
+      "recommendation": "TRIAL",
+      "event_fingerprint": "openbmb-minicpm5-15b-a2-5b-release",
+      "short_label_zh": "MiniCPM5-15B-A2.5B",
+      "short_label_en": "MiniCPM5-15B-A2.5B",
+      "next_action_zh": "一天内用公开 Q4 GGUF 在目标设备跑 20 个工具任务，记录成功率、TTFT、内存和耗电。",
+      "next_action_en": "Within one day, run 20 tool tasks with the public Q4 GGUF on the target device; record success, TTFT, memory and power.",
+      "late_discovery": true,
+      "source_ids": [
+        "src-8eb5062b143a8a3b",
+        "src-c9d8c3b9018ac125"
+      ],
+      "project_ids": [
+        "minicpm5-15b-a2-5b"
+      ],
+      "scenario_ids": [
+        "agents",
+        "local",
+        "models"
+      ],
+      "evidence_stage": "verified",
+      "evidence": [
+        {
+          "id": "ev-20261203-05-release-evidence",
+          "claim_zh": "Apache-2.0 权重、多阶段 checkpoint 与多运行时文档已公开；效果仍待独立复现。",
+          "claim_en": "Apache-2.0 weights, staged checkpoints and multi-runtime documentation are public; performance awaits independent reproduction.",
+          "source_ids": [
+            "src-8eb5062b143a8a3b",
+            "src-c9d8c3b9018ac125"
+          ],
+          "event_ids": [
+            "ev-20261203-05"
+          ],
+          "relation": "support",
+          "verification": "verified primary artifacts; performance publisher-reported"
+        }
+      ],
+      "changes": [
+        {
+          "id": "ev-20261203-05-release",
+          "kind": "new",
+          "occurred_at": "2026-12-03T12:15:38Z",
+          "discovered_at": "2026-12-05T17:09:09Z",
+          "summary_zh": "OpenBMB 公开 MiniCPM5-15B-A2.5B 权重与多运行时路径。",
+          "summary_en": "OpenBMB releases MiniCPM5-15B-A2.5B weights and multi-runtime paths.",
+          "evidence_ids": [
+            "ev-20261203-05-release-evidence"
+          ],
+          "historical": false,
+          "importance": "major"
+        }
+      ]
     }
   ]
 }

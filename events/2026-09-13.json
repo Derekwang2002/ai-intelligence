@@ -4,8 +4,8 @@
   "events": [
     {
       "event_id": "ev-20260913-01",
-      "title": "LiteLLM 1.108.24 LTS fixes budget resets and cross-provider tool replay",
-      "title_zh": "LiteLLM 1.108.24 LTS 修复预算重置与跨提供商工具重放",
+      "title": "LiteLLM 1.108.25 LTS repairs Copilot login and streamed cost accounting",
+      "title_zh": "LiteLLM 1.108.25 LTS 修复 Copilot 登录与流式计费",
       "category": "ai-engineering",
       "organization": [
         "BerriAI",
@@ -13,7 +13,7 @@
       ],
       "published_at": "2026-09-13T03:58:55Z",
       "first_seen_at": "2026-09-13T16:00:31Z",
-      "last_updated_at": "2026-12-04T17:09:15Z",
+      "last_updated_at": "2026-12-05T17:09:09Z",
       "source_type": "package_registry",
       "primary_source": "https://github.com/BerriAI/litellm/releases/tag/v1.108.21",
       "secondary_sources": [
@@ -46,14 +46,15 @@
         "https://github.com/BerriAI/litellm/releases/tag/v1.108.19",
         "https://github.com/BerriAI/litellm/releases/tag/v1.108.20",
         "https://github.com/BerriAI/litellm/releases/tag/v1.108.23",
-        "https://github.com/BerriAI/litellm/releases/tag/v1.108.24"
+        "https://github.com/BerriAI/litellm/releases/tag/v1.108.24",
+        "https://github.com/BerriAI/litellm/releases/tag/v1.108.25"
       ],
-      "summary": "LiteLLM 1.108.24 LTS fixes a budget-reset race that could reject customers still under budget. It also repairs nullable Bedrock tool schemas, Gemini thought-signature replay and heartbeat tool results without call IDs. Some Anthropic deployments receiving `reasoning_effort: none` require `drop_params: true` or may still return 400.",
-      "why_it_matters": "For multi-provider gateways, budget gates and tool-replay defects can cause production rejection or broken agent resumes. The patch is worth adopting after handling its explicit Anthropic configuration action.",
-      "summary_zh": "LiteLLM 1.108.24 LTS 修复预算计数重置时错误拒绝未超额客户的竞态。它还修复 Bedrock nullable tool schema、Gemini thought signature 重放和缺失 call ID 的 heartbeat 结果。部分 Anthropic 部署收到 `reasoning_effort: none` 时需设置 `drop_params: true`，否则仍可能返回 400。",
-      "summary_en": "LiteLLM 1.108.24 LTS fixes a budget-reset race that could reject customers still under budget. It also repairs nullable Bedrock tool schemas, Gemini thought-signature replay and heartbeat tool results without call IDs. Some Anthropic deployments receiving `reasoning_effort: none` require `drop_params: true` or may still return 400.",
-      "why_it_matters_zh": "对多提供商 gateway，预算门禁和工具重放错误会直接造成生产拒绝或 agent 续接失败；这个补丁值得升级，但要先处理明确的 Anthropic 配置动作。",
-      "why_it_matters_en": "For multi-provider gateways, budget gates and tool-replay defects can cause production rejection or broken agent resumes. The patch is worth adopting after handling its explicit Anthropic configuration action.",
+      "summary": "LiteLLM 1.108.25 LTS adds CLI-based GitHub Copilot account linking and fixes shared, per-user and GHE.com Copilot authentication. It also repairs zero response cost after streamed SDK calls, bridged Responses API failures and malformed Ollama tool arguments. Gemini agent endpoints now require GEMINI_API_BASE on the proxy rather than per-request api_base.",
+      "why_it_matters": "For multi-provider gateways, authentication and final stream cost are control-plane facts. Apply the Gemini configuration change and replay Copilot login and billing before upgrading.",
+      "summary_zh": "LiteLLM 1.108.25 LTS 新增通过 CLI 关联 GitHub Copilot 账户，并修复共享登录、逐用户登录及 GHE.com 租户认证。它还修复流式 SDK 调用结束后费用为零、Responses API 桥接报错和 Ollama 工具参数异常。Gemini agent endpoint 现在要求在 proxy 上设置 GEMINI_API_BASE，不能再逐请求传 api_base。",
+      "summary_en": "LiteLLM 1.108.25 LTS adds CLI-based GitHub Copilot account linking and fixes shared, per-user and GHE.com Copilot authentication. It also repairs zero response cost after streamed SDK calls, bridged Responses API failures and malformed Ollama tool arguments. Gemini agent endpoints now require GEMINI_API_BASE on the proxy rather than per-request api_base.",
+      "why_it_matters_zh": "对多提供商 gateway 来说，身份认证和流结束后的最终费用都是控制面事实。升级前应先处理 Gemini 配置变化，并回放 Copilot 登录与计费。",
+      "why_it_matters_en": "For multi-provider gateways, authentication and final stream cost are control-plane facts. Apply the Gemini configuration change and replay Copilot login and billing before upgrading.",
       "technical_details": {
         "release": "v1.102.0 stable; first stable PyPI artifact uploaded 2026-09-20T04:41:12.814548Z; Git tag commit 95293834e833b2d2979f87d1bd2a5be45db6728a",
         "agent_skills": "serves registered skills through an Agent Skills well-known index and configures Claude Code or Codex with a gateway key",
@@ -109,7 +110,7 @@
         "time_basis_2026_11_23": "GitHub release published 2026-11-21T21:35:07Z inside the strict scan window.",
         "update_2026_11_24": "1.108.16 LTS: Anthropic sampling/version handling, Gemini media and cache behavior, Bedrock/Vertex routing, Responses tool replay and accounting fixes; Gemini Decision support",
         "update_2026_11_25": "1.108.17 LTS: streamed OpenAI tool arguments, chat-latest first turn, Bedrock shared $defs, Agents API spend, Gemini ranges and DeepSeek V4 effort fixes.",
-        "latest_lts": "1.108.21",
+        "latest_lts": "1.108.25",
         "update_2026_11_27": "1.108.18 adds deferred-tool cache preservation and guardrail fixes; 1.108.19 fixes mid-stream aborts reported as stop, rewritten tool IDs, agent billing, reasoning signatures and streamed usage.",
         "time_basis_2026_11_27": "1.108.18 published 2026-11-26T17:06:13Z; 1.108.19 published 2026-11-26T19:05:42Z.",
         "update_2026_11_28": "Rejects non-string Anthropic tool-call IDs; retains provider usage on cancelled OpenAI/Azure Responses streams; fixes GET /audit after team or key updates.",
@@ -122,7 +123,8 @@
         "Gemini": "cache_control and realtime health fixes",
         "upgrade": "no action required in release notes",
         "update_2026_12_03": "1.108.23 LTS changes non-Claude reasoning defaults; fixes /v1/messages retry TTFT and concurrent MCP OAuth refresh stalls. Release wording conflicts on medium vs high adaptive thinking.",
-        "release_1_108_24_lts": "Fixes budget-reset race, nullable Bedrock schemas, Gemini thought-signature replay and missing-call-id heartbeat results; Anthropic none effort may require drop_params."
+        "release_1_108_24_lts": "Fixes budget-reset race, nullable Bedrock schemas, Gemini thought-signature replay and missing-call-id heartbeat results; Anthropic none effort may require drop_params.",
+        "update_2026_12_04": "GitHub Copilot CLI linking and auth fixes; streamed response_cost fix; Responses and Ollama tool replay fixes; GEMINI_API_BASE migration required for /v1beta/agents."
       },
       "technical_details_zh": {
         "版本": "v1.102.0 稳定版；首个稳定 PyPI 产物上传于 2026-09-20T04:41:12.814548Z；Git tag 指向 commit 95293834e833b2d2979f87d1bd2a5be45db6728a",
@@ -179,7 +181,7 @@
         "2026-11-23 时间依据": "GitHub release 发布于 2026-11-21T21:35:07Z，位于严格扫描窗口内。",
         "update_2026_11_24": "1.108.16 LTS：Anthropic 采样/version、Gemini 媒体与缓存、Bedrock/Vertex 路由、Responses 工具 replay 与计费修复；加入 Gemini Decision",
         "2026-11-25 更新": "1.108.17 LTS：修复 OpenAI 流式工具参数、chat-latest 首轮、Bedrock 共享 $defs、Agents API 费用、Gemini 范围与 DeepSeek V4 effort。",
-        "最新 LTS": "1.108.21",
+        "最新 LTS": "1.108.25",
         "2026-11-27 更新": "1.108.18 修复 deferred tool 缓存与护栏；1.108.19 修复中途断流被记为 stop、工具 ID 改写、agent 计费、reasoning signature 与流式用量。",
         "2026-11-27 时间依据": "1.108.18 发布于 2026-11-26T17:06:13Z；1.108.19 发布于 2026-11-26T19:05:42Z。",
         "2026-11-28 更新": "拒绝非字符串 Anthropic tool-call ID；取消 OpenAI／Azure Responses 流时保留 provider usage；修复团队或 key 更新后的 GET /audit。",
@@ -192,7 +194,8 @@
         "Gemini": "修复 cache_control 与 realtime health",
         "升级": "release notes 声明无需操作",
         "2026_12_03_更新": "1.108.23 LTS 调整非 Claude 推理默认值；修复 /v1/messages 重试首字节延迟和 MCP OAuth 并发刷新卡死。说明对 adaptive thinking 的 medium/high 存在矛盾。",
-        "release_1_108_24_lts": "Fixes budget-reset race, nullable Bedrock schemas, Gemini thought-signature replay and missing-call-id heartbeat results; Anthropic none effort may require drop_params."
+        "release_1_108_24_lts": "Fixes budget-reset race, nullable Bedrock schemas, Gemini thought-signature replay and missing-call-id heartbeat results; Anthropic none effort may require drop_params.",
+        "2026-12-04 更新": "GitHub Copilot CLI 关联与认证修复；流式 response_cost 修复；Responses 和 Ollama 工具重放修复；/v1beta/agents 需迁移 GEMINI_API_BASE。"
       },
       "tags": [
         "litellm",
@@ -246,7 +249,8 @@
         "src-3d7e3ee70bde629c",
         "src-aabff15882004caf",
         "src-6784630e1620841e",
-        "src-a633f802f126d4ff"
+        "src-a633f802f126d4ff",
+        "src-fd8bf40204374795"
       ],
       "project_ids": [
         "mcp",
@@ -638,6 +642,19 @@
           ],
           "relation": "support",
           "verification": "verified primary release; behavior not independently reproduced"
+        },
+        {
+          "id": "ev-20260913-01-litellm-1-108-25-evidence",
+          "claim_zh": "1.108.25 LTS 修复 Copilot 认证、流式费用与工具重放，并要求迁移 Gemini endpoint 配置。",
+          "claim_en": "LiteLLM 1.108.25 LTS fixes Copilot authentication, streamed cost and tool replay, with a Gemini endpoint configuration migration.",
+          "source_ids": [
+            "src-fd8bf40204374795"
+          ],
+          "event_ids": [
+            "ev-20260913-01"
+          ],
+          "relation": "support",
+          "verification": "verified primary release; provider behavior not independently replayed"
         }
       ],
       "changes": [
@@ -1015,14 +1032,27 @@
           ],
           "historical": false,
           "importance": "major"
+        },
+        {
+          "id": "ev-20260913-01-litellm-1-108-25",
+          "kind": "update",
+          "occurred_at": "2026-12-04T22:08:19Z",
+          "discovered_at": "2026-12-05T17:09:09Z",
+          "summary_zh": "LiteLLM 1.108.25 LTS 修复 Copilot 认证和流式计费。",
+          "summary_en": "LiteLLM 1.108.25 LTS fixes Copilot authentication and streamed cost accounting.",
+          "evidence_ids": [
+            "ev-20260913-01-litellm-1-108-25-evidence"
+          ],
+          "historical": false,
+          "importance": "major"
         }
       ],
       "update_2026_09_28": "LiteLLM 1.103.0 adds Claude Code gateway, RFC 8693 token exchange, MCP client/session controls and routing/budget fixes; stays TRIAL",
-      "next_action_zh": "先设置并回归 Anthropic drop_params，再测试预算重置、nullable schema 与 Gemini 工具重放后升级。",
-      "next_action_en": "Set and test Anthropic drop_params, then exercise budget resets, nullable schemas and Gemini tool replay before upgrading.",
-      "short_label_zh": "LiteLLM 1.108.23",
-      "short_label_en": "LiteLLM 1.108.23",
-      "last_reviewed_at": "2026-11-29T16:59:04Z"
+      "next_action_zh": "迁移 GEMINI_API_BASE，并回放 Copilot 三种登录、流式费用与 Responses 工具调用后升级。",
+      "next_action_en": "Migrate GEMINI_API_BASE, then replay three Copilot login paths, streamed cost and Responses tool calls before upgrading.",
+      "short_label_zh": "LiteLLM 1.108.25",
+      "short_label_en": "LiteLLM 1.108.25",
+      "last_reviewed_at": "2026-12-05T17:09:09Z"
     }
   ]
 }

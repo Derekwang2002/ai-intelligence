@@ -227,6 +227,202 @@
           "importance": "major"
         }
       ]
+    },
+    {
+      "event_id": "ev-20261204-03",
+      "title": "GitHub requires expiring user tokens for newly registered apps",
+      "title_zh": "GitHub 要求新注册应用使用短期用户 token",
+      "category": "agent-security",
+      "organization": [
+        "GitHub"
+      ],
+      "published_at": "2026-12-04T22:59:55Z",
+      "first_seen_at": "2026-12-05T17:09:09Z",
+      "last_updated_at": "2026-12-05T17:09:09Z",
+      "source_type": "official_announcement",
+      "primary_source": "https://github.blog/changelog/2026-12-04-require-expiring-user-tokens-for-new-github-apps-and-oauth-apps-ga-ga/",
+      "secondary_sources": [],
+      "summary": "Starting January 5, 2027, newly registered GitHub Apps and OAuth apps on GitHub.com and GHE.com can issue only expiring user access tokens. Existing applications and tokens issued before the date are not changed. New integrations must support refresh-token rotation.",
+      "summary_en": "Starting January 5, 2027, newly registered GitHub Apps and OAuth apps on GitHub.com and GHE.com can issue only expiring user access tokens. Existing applications and tokens issued before the date are not changed. New integrations must support refresh-token rotation.",
+      "summary_zh": "从 2027 年 1 月 5 日起，GitHub.com 与 GHE.com 新注册的 GitHub App 和 OAuth app 只能签发会过期的用户 access token。现有应用和该日期前签发的 token 不受影响。新集成必须支持 refresh token 轮换。",
+      "why_it_matters": "For agent and developer-tool integrations, permanent user credentials stop being an option for new registrations. Implement refresh-token rotation and failure handling before the effective date.",
+      "why_it_matters_en": "For agent and developer-tool integrations, permanent user credentials stop being an option for new registrations. Implement refresh-token rotation and failure handling before the effective date.",
+      "why_it_matters_zh": "对 agent 和开发工具集成来说，新应用将不能再选择永久用户凭据。应在生效日前实现 refresh token 轮换和失败恢复。",
+      "technical_details": {
+        "announcement": "2026-12-04T22:59:55Z",
+        "effective_at": "2027-01-05",
+        "scope": "new GitHub Apps and OAuth apps on GitHub.com and GHE.com",
+        "not_affected": "existing apps and tokens issued before the effective date",
+        "required_change": "refresh-token flow and rotation"
+      },
+      "technical_details_zh": {
+        "公布时间": "2026-12-04T22:59:55Z",
+        "生效时间": "2027-01-05",
+        "范围": "GitHub.com 与 GHE.com 新注册的 GitHub App 和 OAuth app",
+        "不受影响": "现有应用及生效日前签发的 token",
+        "所需改动": "refresh token 流程与轮换"
+      },
+      "tags": [
+        "oauth",
+        "github-app",
+        "access-token",
+        "credential-rotation",
+        "agent-security"
+      ],
+      "technical_impact": 2,
+      "engineering_value": 4,
+      "adoption_signal": 5,
+      "maturity": 4,
+      "verification_cost": 2,
+      "risk": 2,
+      "recommendation": "ADOPT",
+      "event_fingerprint": "github-new-apps-expiring-user-token-requirement",
+      "short_label_zh": "GitHub 短期 token",
+      "short_label_en": "GitHub expiring tokens",
+      "next_action_zh": "在 2027 年 1 月 5 日前为新应用实现 refresh token 轮换、并发刷新与失效恢复测试。",
+      "next_action_en": "Before January 5, 2027, implement and test refresh-token rotation, concurrent refresh and expiry recovery for new apps.",
+      "source_ids": [
+        "src-2ec16d68dcceb2a9"
+      ],
+      "project_ids": [],
+      "scenario_ids": [
+        "agents"
+      ],
+      "evidence_stage": "verified",
+      "evidence": [
+        {
+          "id": "ev-20261204-03-policy-evidence",
+          "claim_zh": "官方公告确认新注册应用自 2027 年 1 月 5 日起只能使用会过期的用户 token。",
+          "claim_en": "The official changelog confirms that newly registered apps must use expiring user tokens from January 5, 2027.",
+          "source_ids": [
+            "src-2ec16d68dcceb2a9"
+          ],
+          "event_ids": [
+            "ev-20261204-03"
+          ],
+          "relation": "support",
+          "verification": "verified primary source"
+        }
+      ],
+      "changes": [
+        {
+          "id": "ev-20261204-03-policy",
+          "kind": "new",
+          "occurred_at": "2026-12-04T22:59:55Z",
+          "discovered_at": "2026-12-05T17:09:09Z",
+          "summary_zh": "GitHub 宣布新注册应用将强制使用短期用户 token。",
+          "summary_en": "GitHub announces expiring user tokens for newly registered apps.",
+          "evidence_ids": [
+            "ev-20261204-03-policy-evidence"
+          ],
+          "historical": false,
+          "importance": "major"
+        }
+      ]
+    },
+    {
+      "event_id": "ev-20261204-04",
+      "title": "Black Forest Labs releases FLUNG 8B for parallel text decoding",
+      "title_zh": "Black Forest Labs 发布并行文本解码模型 FLUNG 8B",
+      "category": "research",
+      "organization": [
+        "Black Forest Labs"
+      ],
+      "published_at": "2026-12-04T09:17:50Z",
+      "first_seen_at": "2026-12-05T17:09:09Z",
+      "last_updated_at": "2026-12-05T17:09:09Z",
+      "source_type": "hugging_face",
+      "primary_source": "https://huggingface.co/black-forest-labs/flung-8b",
+      "secondary_sources": [
+        "https://arxiv.org/abs/2612.06003"
+      ],
+      "summary": "Black Forest Labs released FLUNG 8B, a 7.9B-parameter language-flow transformer that refines 128-token blocks in parallel instead of generating one token at a time. The public research weights run through custom Transformers code, and the authors report up to 6.5 decoded tokens per forward pass. The CC BY-NC 4.0 license excludes commercial use and the benchmark results are publisher-reported.",
+      "summary_en": "Black Forest Labs released FLUNG 8B, a 7.9B-parameter language-flow transformer that refines 128-token blocks in parallel instead of generating one token at a time. The public research weights run through custom Transformers code, and the authors report up to 6.5 decoded tokens per forward pass. The CC BY-NC 4.0 license excludes commercial use and the benchmark results are publisher-reported.",
+      "summary_zh": "Black Forest Labs 发布 FLUNG 8B。这个 7.9B 参数的 language-flow transformer 不逐 token 生成，而是并行细化 128-token block。公开研究权重通过自定义 Transformers 代码运行；作者报告每次 forward pass 最多解码 6.5 个 token。CC BY-NC 4.0 禁止商业使用，benchmark 仍是发布方结果。",
+      "why_it_matters": "For inference researchers, FLUNG makes block-parallel language generation directly testable at single-GPU scale. It is a research path, not a production substitute, until wall-clock latency, quality and custom-code risk are reproduced independently.",
+      "why_it_matters_en": "For inference researchers, FLUNG makes block-parallel language generation directly testable at single-GPU scale. It is a research path, not a production substitute, until wall-clock latency, quality and custom-code risk are reproduced independently.",
+      "why_it_matters_zh": "对推理研究者来说，FLUNG 让 block-parallel 文本生成能在单 GPU 上直接试验。在独立复现端到端延迟、质量和自定义代码风险前，它只是研究路线，不是生产替代品。",
+      "technical_details": {
+        "architecture": "7.9B parameters excluding embeddings; 128-token language-flow blocks",
+        "training": "about 1T open-source-data tokens plus SFT, distillation, DPO and GRPO",
+        "publisher_speed": "4.8 tokens per forward pass by default; 6.5 at 32 steps with early stop",
+        "runtime": "Transformers 4.57.6 with trust_remote_code; model card also names vLLM and SGLang integration",
+        "license": "CC BY-NC 4.0",
+        "evidence_limit": "three-seed publisher benchmarks; GPT-4.1 judges MT-Bench; no independent wall-clock result reviewed",
+        "time_basis": "Hugging Face repository created 2026-12-04T09:17:50Z; overlap late discovery"
+      },
+      "technical_details_zh": {
+        "架构": "不含 embedding 为 7.9B 参数；按 128-token language-flow block 生成",
+        "训练": "约 1T open-source-data token，另含 SFT、蒸馏、DPO 与 GRPO",
+        "发布方速度": "默认每次 forward pass 4.8 token；32 step 加 early stop 为 6.5",
+        "运行时": "Transformers 4.57.6 且需 trust_remote_code；模型卡还列出 vLLM 与 SGLang 集成",
+        "许可": "CC BY-NC 4.0",
+        "证据限制": "发布方三次随机种子 benchmark；MT-Bench 由 GPT-4.1 评分；未见独立端到端时间结果",
+        "时间依据": "Hugging Face 仓库创建于 2026-12-04T09:17:50Z；在 overlap 中补录"
+      },
+      "tags": [
+        "language-flow",
+        "parallel-decoding",
+        "open-weight",
+        "non-autoregressive",
+        "inference"
+      ],
+      "technical_impact": 4,
+      "engineering_value": 3,
+      "adoption_signal": 2,
+      "maturity": 2,
+      "verification_cost": 3,
+      "risk": 3,
+      "recommendation": "WATCH",
+      "event_fingerprint": "black-forest-labs-flung-8b-language-flow",
+      "short_label_zh": "FLUNG 8B",
+      "short_label_en": "FLUNG 8B",
+      "next_action_zh": "等独立端到端延迟与质量复现、且有商业可用许可后再评估生产试验。",
+      "next_action_en": "Reassess for production trials after independent wall-clock quality reproduction and a commercially usable license.",
+      "late_discovery": true,
+      "source_ids": [
+        "src-e92152ecb59a0d59",
+        "src-7d53788a49da1f85"
+      ],
+      "project_ids": [
+        "flung-8b"
+      ],
+      "scenario_ids": [
+        "models",
+        "inference"
+      ],
+      "evidence_stage": "frontier",
+      "evidence": [
+        {
+          "id": "ev-20261204-04-release-evidence",
+          "claim_zh": "非商业权重和论文已公开；并行解码速度与质量仍待独立复现。",
+          "claim_en": "Noncommercial weights and the paper are public; parallel-decoding speed and quality await independent reproduction.",
+          "source_ids": [
+            "src-e92152ecb59a0d59",
+            "src-7d53788a49da1f85"
+          ],
+          "event_ids": [
+            "ev-20261204-04"
+          ],
+          "relation": "support",
+          "verification": "verified artifacts; performance publisher-reported"
+        }
+      ],
+      "changes": [
+        {
+          "id": "ev-20261204-04-release",
+          "kind": "new",
+          "occurred_at": "2026-12-04T09:17:50Z",
+          "discovered_at": "2026-12-05T17:09:09Z",
+          "summary_zh": "Black Forest Labs 公开 FLUNG 8B 权重与 language-flow 训练论文。",
+          "summary_en": "Black Forest Labs releases FLUNG 8B weights and its language-flow training paper.",
+          "evidence_ids": [
+            "ev-20261204-04-release-evidence"
+          ],
+          "historical": false,
+          "importance": "major"
+        }
+      ]
     }
   ]
 }

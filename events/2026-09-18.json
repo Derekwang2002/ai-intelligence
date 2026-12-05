@@ -95,28 +95,29 @@
     },
     {
       "event_id": "ev-20260918-02",
-      "title": "SGLang 0.5.23 broadens hardware support and speeds MoE serving",
-      "title_zh": "SGLang 0.5.23 扩展硬件支持并加速 MoE serving",
+      "title": "SGLang 1.0 makes invalid serving configurations fail closed",
+      "title_zh": "SGLang 1.0 让无效 serving 配置直接失败",
       "category": "infrastructure",
       "organization": [
         "SGLang"
       ],
       "published_at": "2026-09-18T22:41:33Z",
       "first_seen_at": "2026-09-18T23:21:35Z",
-      "last_updated_at": "2026-11-03T17:02:48Z",
+      "last_updated_at": "2026-12-05T17:09:09Z",
       "source_type": "github_release",
       "primary_source": "https://github.com/sgl-project/sglang/releases/tag/v0.5.20",
       "secondary_sources": [
         "https://github.com/sgl-project/sglang/releases/tag/v0.5.21",
         "https://github.com/sgl-project/sglang/releases/tag/v0.5.22",
-        "https://github.com/sgl-project/sglang/releases/tag/v0.5.23"
+        "https://github.com/sgl-project/sglang/releases/tag/v0.5.23",
+        "https://github.com/sgl-project/sglang/releases/tag/v1.0.0"
       ],
-      "summary": "SGLang 0.5.23 adds Google TPU7x support, opt-in Paged Experts for models larger than GPU memory, LoRA on quantized MoE models and file-backed L3 prefix caching for decode context parallelism. The project reports 30–58% lower first-token latency for several MoE models on H200 and up to 1.5× prefill throughput for DeepSeek-V4.1 on GB300. These figures are not independently reproduced.",
-      "why_it_matters": "For inference teams, one release changes accelerator coverage, memory strategy and latency-sensitive serving. Trial on real traffic before adopting because several paths are opt-in and benchmark claims come from the project.",
-      "summary_zh": "SGLang 0.5.23 新增 Google TPU7x 支持、让超出显存的模型按需加载专家的 Paged Experts、量化 MoE 上的 LoRA，以及用于 decode context parallelism 的文件级 L3 前缀缓存。项目报告多款 MoE 在 H200 上的首 token 延迟降低 30%–58%，DeepSeek-V4.1 在 GB300 上的 prefill 吞吐最高提升 1.5 倍；这些数字尚未独立复现。",
-      "summary_en": "SGLang 0.5.23 adds Google TPU7x support, opt-in Paged Experts for models larger than GPU memory, LoRA on quantized MoE models and file-backed L3 prefix caching for decode context parallelism. The project reports 30–58% lower first-token latency for several MoE models on H200 and up to 1.5× prefill throughput for DeepSeek-V4.1 on GB300. These figures are not independently reproduced.",
-      "why_it_matters_zh": "对推理团队来说，一个版本同时改变加速器覆盖、显存策略和低延迟 serving。多条路径仍需显式开启，benchmark 也由项目自报，因此应先用真实流量试跑。",
-      "why_it_matters_en": "For inference teams, one release changes accelerator coverage, memory strategy and latency-sensitive serving. Trial on real traffic before adopting because several paths are opt-in and benchmark claims come from the project.",
+      "summary": "SGLang 1.0 starts the 1.x line with strict startup and request validation, a versioned Rust router and separate keys for administrative routes. Deprecated 0.5 options are removed, and unsupported settings now fail instead of being silently adjusted. The project reports higher throughput and lower first-token latency, but those figures are not independently reproduced.",
+      "why_it_matters": "For inference teams, fail-closed configuration reduces silent deployment drift, while the router and admin-key changes require an explicit migration. Canary the upgrade on real traces.",
+      "summary_zh": "SGLang 1.0 开启 1.x 系列，加入严格的启动与请求校验、版本化 Rust router，并为管理接口单独设置密钥。0.5 中废弃的选项已移除，不支持的配置不再静默调整，而是直接失败。项目报告吞吐与首 token 延迟提升，但这些数字尚未独立复现。",
+      "summary_en": "SGLang 1.0 starts the 1.x line with strict startup and request validation, a versioned Rust router and separate keys for administrative routes. Deprecated 0.5 options are removed, and unsupported settings now fail instead of being silently adjusted. The project reports higher throughput and lower first-token latency, but those figures are not independently reproduced.",
+      "why_it_matters_zh": "对推理团队来说，配置失败即阻断可以减少静默漂移，但 router 与管理密钥变化需要明确迁移。应先用真实 trace 做 canary。",
+      "why_it_matters_en": "For inference teams, fail-closed configuration reduces silent deployment drift, while the router and admin-key changes require an explicit migration. Canary the upgrade on real traces.",
       "technical_details": {
         "version": "0.5.22 stable; 950 PRs from 245 contributors",
         "requirements": "Python 3.11 or newer",
@@ -125,10 +126,12 @@
         "model_paths": "DeepSeek-V4.1 up to 2.3x H200 throughput; Apple Silicon standard PyTorch backend; additional diffusion and multimodal models",
         "correctness_fix": "wrong Mamba state could resume when speculative decoding and structured output were combined",
         "evidence_limit": "performance figures are project benchmarks and need workload-specific reproduction",
-        "latest_stable": "0.5.23",
+        "latest_stable": "1.0.0",
         "hardware": "CUDA 13, ROCm 10, Intel GPU/CPU and Google TPU7x images or plugins",
-        "project_reported_performance": "30–58% lower TTFT on H200 MoE tests; up to 1.5× prefill throughput on GB300; up to 30× over CPU offload for Paged Experts",
-        "time_basis": "GitHub release published 2026-11-02T22:14:10Z"
+        "project_reported_performance": "Up to 59% more throughput per GPU on a DeepSeek-V4.1-Flash GB300 trace; up to 49% faster TTFT with long shared prefixes",
+        "time_basis": "GitHub release published 2026-12-04T22:25:32Z",
+        "upgrade_boundary": "Deprecated 0.5 options removed; unsupported settings fail at startup or with 4xx; admin routes require --admin-api-key",
+        "router": "sgl-router 0.1.0 replaces sgl-model-gateway"
       },
       "technical_details_zh": {
         "版本": "0.5.22 stable；950 个 PR、245 位贡献者",
@@ -138,10 +141,12 @@
         "模型路径": "DeepSeek-V4.1 在 H200 上吞吐最高 2.3 倍；Apple Silicon 标准 PyTorch backend；扩展 diffusion 与多模态模型",
         "正确性修复": "推测解码与结构化输出同时使用时，可能从错误 Mamba 状态继续生成",
         "证据限制": "性能数字来自项目 benchmark，需要按实际负载复现",
-        "最新稳定版": "0.5.23",
+        "最新稳定版": "1.0.0",
         "硬件": "CUDA 13、ROCm 10、Intel GPU/CPU 与 Google TPU7x 镜像或插件",
-        "项目自报性能": "H200 MoE 测试首 token 延迟降低 30%–58%；GB300 prefill 吞吐最高 1.5 倍；Paged Experts 相对 CPU offload 最高 30 倍",
-        "时间依据": "GitHub release published 2026-11-02T22:14:10Z"
+        "项目自报性能": "DeepSeek-V4.1-Flash GB300 trace 每 GPU 吞吐最高增加 59%；长共享前缀首 token 延迟最高降低 49%",
+        "时间依据": "GitHub release published 2026-12-04T22:25:32Z",
+        "升级边界": "移除 0.5 废弃选项；不支持的设置在启动或请求入口直接失败；管理接口需 --admin-api-key",
+        "Router": "sgl-router 0.1.0 取代 sgl-model-gateway"
       },
       "tags": [
         "SGLang",
@@ -163,7 +168,8 @@
         "src-0f607943d6da27d6",
         "src-9b2f8ba750283adb",
         "src-6d0f4e95afe7efb2",
-        "src-383355db37c4680a"
+        "src-383355db37c4680a",
+        "src-fd9f9562ecf164b9"
       ],
       "project_ids": [
         "sglang"
@@ -226,6 +232,19 @@
           ],
           "relation": "support",
           "verification": "vendor-claimed"
+        },
+        {
+          "id": "ev-20260918-02-sglang-1-0-evidence",
+          "claim_zh": "SGLang 1.0 移除废弃选项、收紧配置与管理接口，并发布新 Rust router。",
+          "claim_en": "SGLang 1.0 removes deprecated options, tightens configuration and admin routes, and ships a versioned Rust router.",
+          "source_ids": [
+            "src-fd9f9562ecf164b9"
+          ],
+          "event_ids": [
+            "ev-20260918-02"
+          ],
+          "relation": "support",
+          "verification": "verified primary release; performance remains project-reported"
         }
       ],
       "changes": [
@@ -279,19 +298,33 @@
           ],
           "historical": false,
           "importance": "major"
+        },
+        {
+          "id": "ev-20260918-02-sglang-1-0",
+          "kind": "update",
+          "occurred_at": "2026-12-04T22:25:32Z",
+          "discovered_at": "2026-12-05T17:09:09Z",
+          "summary_zh": "SGLang 1.0 收紧配置、管理鉴权与无效请求处理。",
+          "summary_en": "SGLang 1.0 tightens configuration, administrative authentication and invalid-request handling.",
+          "evidence_ids": [
+            "ev-20260918-02-sglang-1-0-evidence"
+          ],
+          "historical": false,
+          "importance": "major"
         }
       ],
-      "short_label_zh": "SGLang 0.5.23",
-      "short_label_en": "SGLang 0.5.23",
-      "next_action_zh": "一天内用固定 trace 比较 0.5.22/0.5.23 的正确率、TTFT、吞吐、显存和回滚。",
-      "next_action_en": "Within one day, compare 0.5.22 and 0.5.23 on fixed traces for correctness, TTFT, throughput, memory and rollback.",
+      "short_label_zh": "SGLang 1.0",
+      "short_label_en": "SGLang 1.0",
+      "next_action_zh": "一天内在 canary 回放 0.5 配置与真实 trace，核对启动失败、4xx、管理鉴权、TTFT 与回滚。",
+      "next_action_en": "Within one day, replay 0.5 configs and real traces on a canary; verify startup failures, 4xx, admin auth, TTFT and rollback.",
       "editorial_pick": {
         "reason_zh": "推测解码与结构化输出组合可能静默恢复错误状态；这是生产升级前必须回归的正确性问题。",
         "reason_en": "Speculative decoding plus structured output could silently resume the wrong state, making this a correctness regression test before production upgrade.",
         "source_ids": [
           "src-6d0f4e95afe7efb2"
         ]
-      }
+      },
+      "last_reviewed_at": "2026-12-05T17:09:09Z"
     },
     {
       "event_id": "ev-20260918-03",

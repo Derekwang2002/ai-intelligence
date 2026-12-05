@@ -364,8 +364,8 @@
     },
     {
       "event_id": "ev-20260814-04",
-      "title": "Claude Code 2.1.336 adds managed hooks and repairs restart integrity",
-      "title_zh": "Claude Code 2.1.336 纳管 hook 并修复重启完整性",
+      "title": "Claude Code 2.1.337 makes background work safer to resume",
+      "title_zh": "Claude Code 2.1.337 加固后台任务续接",
       "category": "developer-tools",
       "organization": [
         "Anthropic"
@@ -373,7 +373,7 @@
       "published_at": "2026-08-14",
       "published_at_note": "2.1.232 dated 2026-08-13, 2.1.233 dated 2026-08-14 (GitHub release 22:20Z), 2.1.234 dated 2026-08-17 in official changelog.",
       "first_seen_at": "2026-08-15T12:26:05Z",
-      "last_updated_at": "2026-12-04T17:09:15Z",
+      "last_updated_at": "2026-12-05T17:09:09Z",
       "source_type": "release_notes",
       "primary_source": "https://code.claude.com/docs/en/changelog",
       "secondary_sources": [
@@ -433,14 +433,15 @@
         "https://github.com/anthropics/claude-code/releases/tag/v2.1.332",
         "https://github.com/anthropics/claude-code/releases/tag/v2.1.333",
         "https://github.com/anthropics/claude-code/releases/tag/v2.1.335",
-        "https://github.com/anthropics/claude-code/releases/tag/v2.1.336"
+        "https://github.com/anthropics/claude-code/releases/tag/v2.1.336",
+        "https://github.com/anthropics/claude-code/releases/tag/v2.1.337"
       ],
-      "summary": "Claude Code 2.1.336 brings organization-managed hooks and settings into Enterprise Admin Console and expands base-URL and identity sign-in support across managed gateways. It fixes repeated background work after restart, missing messages after resume and completed tools running again. The release claims have not been independently regression-tested.",
-      "why_it_matters": "For enterprise coding-agent deployments, managed hooks and recovery integrity directly affect policy enforcement and side-effect safety; test restart and resume paths before rollout.",
-      "summary_zh": "Claude Code 2.1.336 将组织托管的 hook 与设置接入 Enterprise Admin Console，并扩展多种企业 gateway 的 base URL 与身份登录。它修复后台会话重启后重复执行、续接丢消息和完成工具再次运行等完整性问题。官方说明尚未经过独立回归。",
-      "summary_en": "Claude Code 2.1.336 brings organization-managed hooks and settings into Enterprise Admin Console and expands base-URL and identity sign-in support across managed gateways. It fixes repeated background work after restart, missing messages after resume and completed tools running again. The release claims have not been independently regression-tested.",
-      "why_it_matters_zh": "对企业 coding agent 部署来说，托管 hook 与恢复完整性直接影响策略执行和副作用安全；升级前应故障注入重启与续接路径。",
-      "why_it_matters_en": "For enterprise coding-agent deployments, managed hooks and recovery integrity directly affect policy enforcement and side-effect safety; test restart and resume paths before rollout.",
+      "summary": "Claude Code 2.1.337 adds background execution for skills across Desktop, cloud and Remote Control. It fixes cancelled turns rerunning after restart, finished agents being repeated, lost post-compaction messages and incomplete streamed tool calls. The release also changes headless auto-mode failures to exit nonzero by default.",
+      "why_it_matters": "For coding-agent operators, restart integrity and damaged-stream detection directly limit duplicate side effects. Regression-test cancelled and background work before broad rollout.",
+      "summary_zh": "Claude Code 2.1.337 让 skill 可在 Desktop、云端与 Remote Control 中转入后台执行。它修复取消的 turn 在重启后再次运行、已完成 agent 被重复执行、压缩后的消息丢失，以及流式响应受损时仍执行不完整工具调用等问题。无头 auto mode 无法完成安全检查时，默认改为非零退出。",
+      "summary_en": "Claude Code 2.1.337 adds background execution for skills across Desktop, cloud and Remote Control. It fixes cancelled turns rerunning after restart, finished agents being repeated, lost post-compaction messages and incomplete streamed tool calls. The release also changes headless auto-mode failures to exit nonzero by default.",
+      "why_it_matters_zh": "对 coding agent 运维者来说，重启完整性与损坏流检测直接决定是否会重复产生外部副作用。大规模升级前，应回归取消任务和后台任务的恢复路径。",
+      "why_it_matters_en": "For coding-agent operators, restart integrity and damaged-stream detection directly limit duplicate side effects. Regression-test cancelled and background work before broad rollout.",
       "technical_details": {
         "forking": "default on; inherits conversation + prompt cache",
         "messaging": "SendMessage via @-mentions across live sessions; no history/files/permissions exchange",
@@ -480,7 +481,7 @@
         "release_2026_10_26": "Claude Code 2.1.311 stable",
         "reliability_2026_10_26": "Fresh memory/instruction reload after compaction; no duplicate restarted skill; background worktree and session recovery fixes",
         "time_basis_2026_10_26": "GitHub stable release published 2026-10-26T21:51:23Z",
-        "latest_stable": "2.1.319",
+        "latest_stable": "2.1.337",
         "published_at": "2026-10-27T20:24:20Z",
         "release_time": "2026-10-30T01:06:26Z",
         "release_2026_10_30": "All-mode out-of-worktree write blocking, gateway IdP group routing, Bedrock guardrail trace, idle compaction above 200K; managed-policy and resume sandbox fixes",
@@ -517,7 +518,9 @@
         "gateway": "config validation without startup; bad managed policy reported before PostgreSQL connection",
         "compatibility": "mTLS session fix and retry without unsupported thinking-off setting",
         "update_2026_12_03": "2.1.335: web MCP connectors, cloud repository skills, claude-api harness-audit, Interrupt hook, organization required version and self-hosted runner status fixes.",
-        "release_2_1_336": "Managed Admin Console hooks and gateway identity support; fixes duplicate background work, lost resume messages and repeated completed tools."
+        "release_2_1_336": "Managed Admin Console hooks and gateway identity support; fixes duplicate background work, lost resume messages and repeated completed tools.",
+        "update_2026_12_04": "Background skills across Desktop/cloud/Remote Control; restart and compaction integrity fixes; incomplete streamed replies detected before tool execution; headless auto-mode safety-check failure exits 1 by default.",
+        "time_basis_2026_12_04": "GitHub release published 2026-12-04T19:25:32Z"
       },
       "update_2026_08_17": "2.1.234 (2026-08-17, in-window): rejects Windows NT-namespace (\\??\\) paths across remote file reads, session restore, CLAUDE.md includes, workflow scripts and uploads — hardens pre-approval file accesses against the NTLM credential-leak vector; GitLab MR footer badge (draft/pending/green states, glab repos); auto-continue sessions when usage limit resets (toggle in /config); claude-api skill context cost cut from ~200k+ to ~25k tokens; selection:clear keybinding; CLAUDE_CODE_PROJECT_DIR_NAME env var; many Remote Control / permission-preview / TUI fixes.",
       "update_2026_08_18": "2.1.235 (2026-08-18, in-window): security-relevant fix — Shift+Tab in the permission prompt's comment field no longer wrongly grants session-wide edit permission; new optional `spellcheck` setting (aspell/hunspell/ispell); fix for whole-prompt-cache invalidation when a language server disconnects mid-session; nested markdown list misalignment fix (depth 3+); lower memory/CPU usage for background cloud sessions (/ultrareview); permission dialogs now display exactly what a grant covers; VS Code focus fix after window restore. Recommendation stays ADOPT; upgrading also picks up the 2.1.234 NTLM hardening.",
@@ -575,7 +578,7 @@
         "2026-10-26 版本": "Claude Code 2.1.311 稳定版",
         "2026-10-26 可靠性": "压缩后重新读取最新 memory / instruction；避免重启后重复执行 skill；修复后台 worktree 与会话恢复",
         "2026-10-26 时间依据": "GitHub 稳定版发布于 2026-10-26T21:51:23Z",
-        "最新稳定版": "2.1.319",
+        "最新稳定版": "2.1.337",
         "发布时间": "2026-10-30T01:06:26Z",
         "2026-10-30 更新": "全权限模式目录外写入阻断、gateway IdP 组路由、Bedrock 护栏 trace、200K 以上空闲压缩；修复托管策略与恢复沙箱",
         "2026-11-03 更新": "SDK hook 失败即阻断、邮箱出网确认、定时任务 connector 警告、gateway 成本报表与多项恢复修复",
@@ -608,7 +611,9 @@
         "Gateway": "可不启动就校验配置；连接 PostgreSQL 前报告错误受管策略",
         "兼容性": "修复 mTLS 会话；模型不支持关闭 thinking 时移除该设置重试",
         "2026_12_03_更新": "2.1.335：Web MCP connector、云端仓库 skills、claude-api harness-audit、Interrupt hook、组织必需版本与自托管 runner 状态修复。",
-        "release_2_1_336": "Managed Admin Console hooks and gateway identity support; fixes duplicate background work, lost resume messages and repeated completed tools."
+        "release_2_1_336": "Managed Admin Console hooks and gateway identity support; fixes duplicate background work, lost resume messages and repeated completed tools.",
+        "2026-12-04 更新": "Desktop、云端与 Remote Control 支持后台 skill；修复重启和压缩完整性；在工具执行前识别受损流式响应；无头 auto mode 安全检查失败时默认退出 1。",
+        "时间依据 2026-12-04": "GitHub release published 2026-12-04T19:25:32Z"
       },
       "update_2026_08_20": "2.1.237 + 2.1.238 (both 2026-08-20, in-window). 2.1.237: fixed prompt caching for sessions using an LLM gateway or custom base URL (directly relevant to gateway deployments); added a built-in 'Concise' output style ('Claude leads with results and skips preamble and narration') selectable via /config. 2.1.238: fixed unbounded memory growth in long interactive sessions — subagent tool results are now freed after leaving the recent display window, directly relevant to long-running multi-agent sessions; plugin marketplaces gained `headersHelper` for URL marketplaces/catalog entries (mints short-lived HTTP headers such as tokens for catalog and same-origin archive fetches, shown to the user first with [y/N] confirmation, no inherited credential env vars) — private/enterprise plugin distribution; self-hosted runner `--defer-shutdown-max-min` (keep serving attached sessions on SIGTERM, then park and exit) and `--proxy-authorization-command`/`--proxy-authorization-file` for proxies needing a fresh Proxy-Authorization header per connection; numerous Remote Control fixes (mid-turn messages vanishing from transcripts, model picks on phone/web not updating the terminal, 'login expired' on brief network hiccups now retries, crashed-session reuse, env-var leaks, per-task Stop, ListAgents/SendMessage wrongly reporting 'not connected' in server mode); cross-session messaging hardening (refused inboxes now report 'refused'; rate-limited/dropped messages notify the sender instead of vanishing); MCP fixes (stdio servers no longer receive server/discover before initialize — lazy servers no longer start on every open; elicitation dialogs fixed for URLs over 4,096 chars; disabled servers listed without health-checking). Recommendation stays ADOPT.",
       "update_2026_08_21": "2.1.239 (2026-08-21T17:18Z, in-window). Cost/estimation: /cost, the status line and --max-budget-usd now include the 1.1x US-only-inference premium for data-residency workspaces; the usage-limit message now states when the session or weekly limit resets. Bedrock: fixed streaming behind proxies that strip the response Content-Type header (which silently doubled billed API calls by re-running every turn non-streaming) and fixed startup hangs behind an HTTPS proxy with SSO profiles + awsAuthRefresh. Cloud sessions: plugins synced from claude.ai now show as name@synced and work with `claude plugin enable/disable <name>@synced` (never overriding a same-named locally installed plugin); fixed remote MCP servers staying failed after a transient 5xx on mid-session reconnect; fixed resuming out of plan mode after an idle worker restart. Multi-agent/messaging refinements (same primitive family, not new primitives): ListAgents now lists live teammates and tells a session its own peer name; SendMessage to your own name now says so; fixed sessions titled with a leading / being unaddressable; fixed runaway Remote Control session-title syncing (2.1.232 regression). /goal: repeat check-ins on long-running background work now back off (30 min -> 1 h -> 2 h); `claude --resume` restores the active goal. Also: Alpine/musl native add-ons (paste/clipboard/audio), `/claude-api upgrade` for anthropic 0.x -> 1.x Python migration, MCP elicitation form scroll fix in fullscreen, OpenTelemetry trace-fragmentation fix for hook-deferred tool calls, vim-mode agent-view Escape fix. Recommendation stays ADOPT.",
@@ -686,7 +691,8 @@
         "src-97174fffe966ea45",
         "src-9a218bb1562c9590",
         "src-97276f5c115fb4da",
-        "src-56d181441129aabe"
+        "src-56d181441129aabe",
+        "src-638751a4bc9cb018"
       ],
       "project_ids": [
         "claude-code"
@@ -1259,6 +1265,19 @@
           ],
           "relation": "support",
           "verification": "verified primary release; behavior not independently reproduced"
+        },
+        {
+          "id": "ev-20260814-04-claude-2-1-337-evidence",
+          "claim_zh": "2.1.337 增加后台 skill，并修复多条重启、压缩与流完整性路径。",
+          "claim_en": "Version 2.1.337 adds background skills and fixes restart, compaction and stream-integrity paths.",
+          "source_ids": [
+            "src-638751a4bc9cb018"
+          ],
+          "event_ids": [
+            "ev-20260814-04"
+          ],
+          "relation": "support",
+          "verification": "verified primary release; behavior not independently regression-tested"
         }
       ],
       "changes": [
@@ -1818,6 +1837,19 @@
           ],
           "historical": false,
           "importance": "major"
+        },
+        {
+          "id": "ev-20260814-04-claude-2-1-337",
+          "kind": "update",
+          "occurred_at": "2026-12-04T19:25:32Z",
+          "discovered_at": "2026-12-05T17:09:09Z",
+          "summary_zh": "Claude Code 2.1.337 加固后台任务的取消、重启与流完整性。",
+          "summary_en": "Claude Code 2.1.337 hardens cancellation, restart and stream integrity for background work.",
+          "evidence_ids": [
+            "ev-20260814-04-claude-2-1-337-evidence"
+          ],
+          "historical": false,
+          "importance": "major"
         }
       ],
       "editorial_pick": {
@@ -1827,11 +1859,11 @@
           "src-10bdc73097cfd238"
         ]
       },
-      "next_action_zh": "升级后中断并重启含写操作的后台会话，确认不重复执行且托管 hook 继续生效。",
-      "next_action_en": "After upgrading, interrupt and restart a background session with writes; confirm no duplicate execution and that managed hooks still apply.",
-      "short_label_zh": "Claude Code 2.1.335",
-      "short_label_en": "Claude Code 2.1.335",
-      "last_reviewed_at": "2026-12-01T17:27:49Z"
+      "next_action_zh": "升级后取消并重启含写操作的后台任务，确认不重复执行且损坏流不会触发工具。",
+      "next_action_en": "Cancel and restart a background task with writes; confirm no replay and no tool execution from a damaged stream.",
+      "short_label_zh": "Claude Code 2.1.337",
+      "short_label_en": "Claude Code 2.1.337",
+      "last_reviewed_at": "2026-12-05T17:09:09Z"
     },
     {
       "event_id": "ev-20260814-05",

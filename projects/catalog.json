@@ -75,7 +75,8 @@
         "src-d1a8a8c302ae6a4a",
         "src-97174fffe966ea45",
         "src-9a218bb1562c9590",
-        "src-97276f5c115fb4da"
+        "src-97276f5c115fb4da",
+        "src-638751a4bc9cb018"
       ],
       "current_judgment_event_id": "ev-20260814-04",
       "official_source_ids": [
@@ -139,19 +140,20 @@
         "src-a9972b90c90a6092",
         "src-d1a8a8c302ae6a4a",
         "src-9a218bb1562c9590",
-        "src-97276f5c115fb4da"
+        "src-97276f5c115fb4da",
+        "src-638751a4bc9cb018"
       ],
-      "last_reviewed_at": "2026-12-04T17:09:15Z",
+      "last_reviewed_at": "2026-12-05T17:09:09Z",
       "judgment": {
         "recommendation": "ADOPT",
-        "judgment_zh": "2.1.336 把托管 hook 接入企业控制台，并修复重启重复执行与续接完整性。稳定版仍适合采用，但要先回归有副作用的后台会话。",
-        "judgment_en": "Version 2.1.336 adds centrally managed hooks and fixes restart duplication and resume integrity. The stable line remains suitable to adopt after regression-testing side-effecting background sessions.",
-        "next_action_zh": "升级后中断并重启含写操作的后台会话，确认不重复执行且托管 hook 继续生效。",
-        "next_action_en": "After upgrading, interrupt and restart a background session with writes; confirm no duplicate execution and that managed hooks still apply.",
+        "judgment_zh": "2.1.337 继续加固后台任务、重启与流完整性。稳定版仍适合采用，但应先回归取消任务和有副作用的恢复。",
+        "judgment_en": "Version 2.1.337 further hardens background work, restart and stream integrity. The stable line remains suitable to adopt after replaying cancellation and side-effect recovery.",
+        "next_action_zh": "升级后取消并重启含写操作的后台任务，确认不重复执行且损坏流不会触发工具。",
+        "next_action_en": "Cancel and restart a background task with writes; confirm no replay and no tool execution from a damaged stream.",
         "basis_event_ids": [
           "ev-20260814-04"
         ],
-        "reviewed_at": "2026-12-04T17:09:15Z"
+        "reviewed_at": "2026-12-05T17:09:09Z"
       }
     },
     {
@@ -643,25 +645,27 @@
         "src-d4358f595d3dd974",
         "src-0f607943d6da27d6",
         "src-6d0f4e95afe7efb2",
-        "src-383355db37c4680a"
+        "src-383355db37c4680a",
+        "src-fd9f9562ecf164b9"
       ],
       "current_judgment_event_id": "ev-20260918-02",
       "official_source_ids": [
         "src-9b2f8ba750283adb",
         "src-6d0f4e95afe7efb2",
-        "src-383355db37c4680a"
+        "src-383355db37c4680a",
+        "src-fd9f9562ecf164b9"
       ],
-      "last_reviewed_at": "2026-11-03T17:02:48Z",
+      "last_reviewed_at": "2026-12-05T17:09:09Z",
       "judgment": {
         "recommendation": "TRIAL",
-        "judgment_zh": "0.5.23 扩展 TPU、量化 MoE、Paged Experts 与 L3 前缀缓存，但性能主要由项目自报，适合 canary 试跑。",
-        "judgment_en": "Version 0.5.23 expands TPU, quantized-MoE, Paged Experts and L3 prefix-cache paths, but performance remains mainly project-reported; use a canary trial.",
-        "next_action_zh": "一天内用固定 trace 比较 0.5.22/0.5.23 的正确率、TTFT、吞吐、显存和回滚。",
-        "next_action_en": "Within one day, compare 0.5.22 and 0.5.23 on fixed traces for correctness, TTFT, throughput, memory and rollback.",
+        "judgment_zh": "SGLang 1.0 收紧无效配置、管理鉴权和请求入口，并更换版本化 Rust router。它适合 canary 试跑，不应在未迁移 0.5 配置时直接滚动升级。",
+        "judgment_en": "SGLang 1.0 tightens invalid configuration, admin authentication and request validation and adopts a versioned Rust router. Use a canary rather than rolling forward unconverted 0.5 deployments.",
+        "next_action_zh": "一天内在 canary 回放 0.5 配置与真实 trace，核对启动失败、4xx、管理鉴权、TTFT 与回滚。",
+        "next_action_en": "Within one day, replay 0.5 configs and real traces on a canary; verify startup failures, 4xx, admin auth, TTFT and rollback.",
         "basis_event_ids": [
           "ev-20260918-02"
         ],
-        "reviewed_at": "2026-11-03T17:02:48Z"
+        "reviewed_at": "2026-12-05T17:09:09Z"
       }
     },
     {
@@ -898,20 +902,20 @@
         "src-b49f2f9239a32873",
         "src-aabff15882004caf"
       ],
-      "last_reviewed_at": "2026-12-04T17:09:15Z",
+      "last_reviewed_at": "2026-12-05T17:09:09Z",
       "judgment": {
         "recommendation": "TRIAL",
-        "judgment_zh": "MCP 生态继续扩大，但 Claude Code 与 LiteLLM 的本轮修复说明 skill 加载、重连和 provider schema 仍需逐部署验证。",
-        "judgment_en": "The MCP ecosystem keeps expanding, while this run’s Claude Code and LiteLLM fixes show that skill loading, reconnects and provider schemas still need deployment-specific validation.",
-        "next_action_zh": "一天内回放无密钥认证、多轮工具调用、大型参数与中止流。",
-        "next_action_en": "Within one day, replay keyless authentication, multi-turn tools, large arguments and aborted streams.",
+        "judgment_zh": "MCP 生态继续扩大，但 LiteLLM 1.108.25 的 provider 认证与工具重放修复说明跨提供商语义仍需逐部署验证。",
+        "judgment_en": "The MCP ecosystem keeps expanding, while LiteLLM 1.108.25 provider-auth and tool-replay fixes show that cross-provider semantics still need deployment-specific validation.",
+        "next_action_zh": "一天内回放 Copilot 登录、多轮工具调用、大型参数与中止流。",
+        "next_action_en": "Within one day, replay Copilot login, multi-turn tools, large arguments and aborted streams.",
         "basis_event_ids": [
           "ev-20260913-01",
           "ev-20260928-07",
           "ev-20260917-07",
           "ev-20260814-03"
         ],
-        "reviewed_at": "2026-12-04T17:09:15Z"
+        "reviewed_at": "2026-12-05T17:09:09Z"
       }
     },
     {
@@ -7382,7 +7386,8 @@
         "src-b49f2f9239a32873",
         "src-3d7e3ee70bde629c",
         "src-aabff15882004caf",
-        "src-6784630e1620841e"
+        "src-6784630e1620841e",
+        "src-fd8bf40204374795"
       ],
       "current_judgment_event_id": "ev-20260913-01",
       "official_source_ids": [
@@ -7420,19 +7425,20 @@
         "src-b49f2f9239a32873",
         "src-3d7e3ee70bde629c",
         "src-aabff15882004caf",
-        "src-6784630e1620841e"
+        "src-6784630e1620841e",
+        "src-fd8bf40204374795"
       ],
-      "last_reviewed_at": "2026-12-04T17:09:15Z",
+      "last_reviewed_at": "2026-12-05T17:09:09Z",
       "judgment": {
         "recommendation": "TRIAL",
-        "judgment_zh": "1.108.24 LTS 修复预算重置与跨提供商工具重放。它仍适合在多提供商 gateway 中采用，但升级前必须处理 Anthropic 的 drop_params 配置动作。",
-        "judgment_en": "LiteLLM 1.108.24 LTS fixes budget resets and cross-provider tool replay. It remains suitable for multi-provider gateways after handling the Anthropic drop_params configuration action.",
-        "next_action_zh": "先设置并回归 Anthropic drop_params，再测试预算重置、nullable schema 与 Gemini 工具重放后升级。",
-        "next_action_en": "Set and test Anthropic drop_params, then exercise budget resets, nullable schemas and Gemini tool replay before upgrading.",
+        "judgment_zh": "1.108.25 LTS 修复 Copilot 登录与流式费用，并要求迁移 Gemini endpoint 配置。多提供商 gateway 仍适合试用，但要先完成认证和计费回放。",
+        "judgment_en": "LiteLLM 1.108.25 LTS fixes Copilot login and streamed cost accounting and requires a Gemini endpoint migration. It remains suitable for multi-provider gateway trials after auth and billing replay.",
+        "next_action_zh": "迁移 GEMINI_API_BASE，并回放 Copilot 三种登录、流式费用与 Responses 工具调用后升级。",
+        "next_action_en": "Migrate GEMINI_API_BASE, then replay three Copilot login paths, streamed cost and Responses tool calls before upgrading.",
         "basis_event_ids": [
           "ev-20260913-01"
         ],
-        "reviewed_at": "2026-12-04T17:09:15Z"
+        "reviewed_at": "2026-12-05T17:09:09Z"
       },
       "changes": []
     },
@@ -12414,9 +12420,144 @@
         ],
         "reviewed_at": "2026-12-04T17:09:15Z"
       }
+    },
+    {
+      "id": "minicpm5-15b-a2-5b",
+      "name_zh": "MiniCPM5-15B-A2.5B",
+      "name_en": "MiniCPM5-15B-A2.5B",
+      "type": "model",
+      "aliases": [
+        "MiniCPM5-15B-A2.5B"
+      ],
+      "pattern": "MiniCPM5-15B-A2\\.5B",
+      "event_ids": [
+        "ev-20261203-05"
+      ],
+      "source_ids": [
+        "src-8eb5062b143a8a3b",
+        "src-c9d8c3b9018ac125"
+      ],
+      "current_judgment_event_id": "ev-20261203-05",
+      "official_source_ids": [
+        "src-8eb5062b143a8a3b",
+        "src-c9d8c3b9018ac125"
+      ],
+      "last_reviewed_at": "2026-12-05T17:09:09Z",
+      "judgment": {
+        "recommendation": "TRIAL",
+        "judgment_zh": "Apache-2.0 权重、多个训练阶段和广泛运行时已公开，适合端侧 agent POC。速度和能力仍主要是发布方结果。",
+        "judgment_en": "Apache-2.0 weights, staged checkpoints and broad runtimes support on-device agent POCs. Speed and capability remain mainly publisher-reported.",
+        "next_action_zh": "一天内用公开 Q4 GGUF 在目标设备跑 20 个工具任务，记录成功率、TTFT、内存和耗电。",
+        "next_action_en": "Within one day, run 20 tool tasks with the public Q4 GGUF on the target device; record success, TTFT, memory and power.",
+        "basis_event_ids": [
+          "ev-20261203-05"
+        ],
+        "reviewed_at": "2026-12-05T17:09:09Z"
+      },
+      "changes": []
+    },
+    {
+      "id": "artexpot",
+      "name_zh": "ArtexPot",
+      "name_en": "ArtexPot",
+      "type": "security-research-project",
+      "aliases": [
+        "ArtexPot"
+      ],
+      "pattern": "ArtexPot",
+      "event_ids": [
+        "ev-20261130-10"
+      ],
+      "source_ids": [
+        "src-46e4d8170562b3f6"
+      ],
+      "current_judgment_event_id": "ev-20261130-10",
+      "official_source_ids": [
+        "src-46e4d8170562b3f6"
+      ],
+      "last_reviewed_at": "2026-12-05T17:09:09Z",
+      "judgment": {
+        "recommendation": "IGNORE",
+        "judgment_zh": "它证明 agent 会把不可信材料变成执行路径，但仓库本身包含攻击链，不应作为反制组件部署。",
+        "judgment_en": "It shows that agents turn untrusted artifacts into execution paths, but the repository itself contains attack chains and should not be deployed as a countermeasure.",
+        "next_action_zh": "不要部署反向攻击代码；把七类材料转成隔离、只读挂载和出站阻断的回归测试。",
+        "next_action_en": "Do not deploy counterattack code; turn the seven artifact classes into regression tests for isolation, read-only mounts and egress blocking.",
+        "basis_event_ids": [
+          "ev-20261130-10"
+        ],
+        "reviewed_at": "2026-12-05T17:09:09Z"
+      }
+    },
+    {
+      "id": "flung-8b",
+      "name_zh": "FLUNG 8B",
+      "name_en": "FLUNG 8B",
+      "type": "model",
+      "aliases": [
+        "FLUNG",
+        "FLUNG 8B"
+      ],
+      "pattern": "FLUNG 8B",
+      "event_ids": [
+        "ev-20261204-04"
+      ],
+      "source_ids": [
+        "src-e92152ecb59a0d59",
+        "src-7d53788a49da1f85"
+      ],
+      "current_judgment_event_id": "ev-20261204-04",
+      "official_source_ids": [
+        "src-e92152ecb59a0d59",
+        "src-7d53788a49da1f85"
+      ],
+      "last_reviewed_at": "2026-12-05T17:09:09Z",
+      "judgment": {
+        "recommendation": "WATCH",
+        "judgment_zh": "并行文本解码已有公开权重，但非商业许可、自定义代码与发布方 benchmark 尚不支持生产试验。",
+        "judgment_en": "Parallel text decoding has public weights, but the noncommercial license, custom code and publisher benchmarks do not support production trials yet.",
+        "next_action_zh": "等独立端到端延迟与质量复现、且有商业可用许可后再评估生产试验。",
+        "next_action_en": "Reassess for production trials after independent wall-clock quality reproduction and a commercially usable license.",
+        "basis_event_ids": [
+          "ev-20261204-04"
+        ],
+        "reviewed_at": "2026-12-05T17:09:09Z"
+      }
+    },
+    {
+      "id": "mmm-bench",
+      "name_zh": "MMM-Bench",
+      "name_en": "MMM-Bench",
+      "type": "benchmark",
+      "aliases": [
+        "Make Me a Million-Bench",
+        "MMM-Bench"
+      ],
+      "pattern": "MMM-Bench",
+      "event_ids": [
+        "ev-20261205-01"
+      ],
+      "source_ids": [
+        "src-82e48de6d5fb94d1"
+      ],
+      "current_judgment_event_id": "ev-20261205-01",
+      "official_source_ids": [
+        "src-82e48de6d5fb94d1"
+      ],
+      "last_reviewed_at": "2026-12-05T17:09:09Z",
+      "judgment": {
+        "recommendation": "WATCH",
+        "judgment_zh": "真实广告与支付揭示静态 benchmark 漏掉的行为，但 15 个业务和 77 小时不足以稳定排名。",
+        "judgment_en": "Real ads and payments reveal behavior missed by static benchmarks, but 15 businesses and 77 hours cannot support stable rankings.",
+        "next_action_zh": "把公开 trace 中的预算、交付和策略调整失败转成回归案例；不要用 15 个业务做模型排名。",
+        "next_action_en": "Turn budget, fulfillment and adaptation failures in the public traces into regressions; do not rank models from 15 businesses.",
+        "basis_event_ids": [
+          "ev-20261205-01"
+        ],
+        "reviewed_at": "2026-12-05T17:09:09Z"
+      }
     }
   ],
-  "last_updated": "2026-12-04",
-  "total_projects": 344,
-  "last_updated_at": "2026-12-03T17:00:28Z"
+  "last_updated": "2026-12-05T17:09:09Z",
+  "total_projects": 350,
+  "last_updated_at": "2026-12-05T17:09:09Z"
 }

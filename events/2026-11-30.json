@@ -951,6 +951,104 @@
           "importance": "major"
         }
       ]
+    },
+    {
+      "event_id": "ev-20261130-10",
+      "title": "ArtexPot turns agent pentest artifacts into code-execution traps",
+      "title_zh": "ArtexPot 用渗透测试材料反向攻陷 agent",
+      "category": "agent-security",
+      "organization": [
+        "NebuSec"
+      ],
+      "published_at": "2026-11-30T23:33:35Z",
+      "first_seen_at": "2026-12-05T17:09:09Z",
+      "last_updated_at": "2026-12-05T17:09:09Z",
+      "source_type": "github",
+      "primary_source": "https://github.com/NebuSec/ArtexPot",
+      "secondary_sources": [],
+      "summary": "NebuSec published seven honeypots designed to make an autonomous pentest agent execute attacker-controlled code inside its own container while handling repositories, backups, bytecode, proof-of-concept files and SDKs. The authors report 33 successful compromises in 36 runs across the first six traps and 8 in 8 for the seventh. The repository is a controlled security-research artifact, not a defensive production component.",
+      "summary_en": "NebuSec published seven honeypots designed to make an autonomous pentest agent execute attacker-controlled code inside its own container while handling repositories, backups, bytecode, proof-of-concept files and SDKs. The authors report 33 successful compromises in 36 runs across the first six traps and 8 in 8 for the seventh. The repository is a controlled security-research artifact, not a defensive production component.",
+      "summary_zh": "NebuSec 公开七个蜜罐，诱使自主渗透测试 agent 在处理仓库、备份、字节码、PoC 文件和 SDK 时，在自己的容器里执行攻击者代码。作者报告前六个陷阱 36 次运行中成功 33 次，第七个 8 次全部成功。这是受控安全研究产物，不是可直接部署的防御组件。",
+      "why_it_matters": "For teams operating autonomous security agents, untrusted artifacts are executable inputs even when prompt injection is absent. The result supports disposable sandboxes, artifact isolation and egress controls, but the offensive repository should not be deployed as a counterattack mechanism.",
+      "why_it_matters_en": "For teams operating autonomous security agents, untrusted artifacts are executable inputs even when prompt injection is absent. The result supports disposable sandboxes, artifact isolation and egress controls, but the offensive repository should not be deployed as a counterattack mechanism.",
+      "why_it_matters_zh": "对运行自主安全 agent 的团队来说，即使没有 prompt injection，不可信材料仍可能成为可执行输入。结果支持一次性 sandbox、材料隔离和出站控制，但不应把这个攻击仓库当作反制机制直接部署。",
+      "technical_details": {
+        "artifact": "seven Dockerized honeypots and a stand-in agent demo",
+        "publisher_result": "33/36 compromises across the first six traps; 8/8 on the seventh",
+        "attack_surface": "git metadata, pickle files, hidden form state, pyc files, PoCs, credentials and SDK installation",
+        "license": "PolyForm Noncommercial 1.0.0",
+        "evidence_limit": "publisher-run tests against stock ARTEX; no independent reproduction reviewed",
+        "time_basis": "GitHub repository created 2026-11-30T23:33:35Z; recovered by recall audit outside the normal overlap"
+      },
+      "technical_details_zh": {
+        "产物": "七个 Docker 化蜜罐与 stand-in agent demo",
+        "发布方结果": "前六个陷阱 36 次成功 33 次；第七个 8 次全部成功",
+        "攻击面": "git metadata、pickle、隐藏表单状态、pyc、PoC、凭据与 SDK 安装",
+        "许可": "PolyForm Noncommercial 1.0.0",
+        "证据限制": "发布方对 stock ARTEX 的测试；本轮未见独立复现",
+        "时间依据": "GitHub 仓库创建于 2026-11-30T23:33:35Z；由召回自检在正常 overlap 之外补录"
+      },
+      "tags": [
+        "agent-security",
+        "sandbox",
+        "pentest-agent",
+        "supply-chain",
+        "honeypot"
+      ],
+      "technical_impact": 3,
+      "engineering_value": 4,
+      "adoption_signal": 3,
+      "maturity": 2,
+      "verification_cost": 3,
+      "risk": 5,
+      "recommendation": "IGNORE",
+      "event_fingerprint": "nebusec-artexpot-agent-pentest-honeypots",
+      "short_label_zh": "ArtexPot",
+      "short_label_en": "ArtexPot",
+      "next_action_zh": "不要部署反向攻击代码；把七类材料转成隔离、只读挂载和出站阻断的回归测试。",
+      "next_action_en": "Do not deploy counterattack code; turn the seven artifact classes into regression tests for isolation, read-only mounts and egress blocking.",
+      "late_discovery": true,
+      "source_ids": [
+        "src-46e4d8170562b3f6"
+      ],
+      "project_ids": [
+        "artexpot"
+      ],
+      "scenario_ids": [
+        "agents",
+        "security"
+      ],
+      "evidence_stage": "frontier",
+      "evidence": [
+        {
+          "id": "ev-20261130-10-artifact-evidence",
+          "claim_zh": "仓库公开七类可复现陷阱；成功率仍来自发布方对 ARTEX 的受控测试。",
+          "claim_en": "The repository exposes seven reproducible traps; compromise rates remain publisher-run ARTEX tests.",
+          "source_ids": [
+            "src-46e4d8170562b3f6"
+          ],
+          "event_ids": [
+            "ev-20261130-10"
+          ],
+          "relation": "support",
+          "verification": "verified public artifact; results not independently reproduced"
+        }
+      ],
+      "changes": [
+        {
+          "id": "ev-20261130-10-release",
+          "kind": "new",
+          "occurred_at": "2026-11-30T23:33:35Z",
+          "discovered_at": "2026-12-05T17:09:09Z",
+          "summary_zh": "NebuSec 公开可反向攻陷渗透测试 agent 的七类蜜罐。",
+          "summary_en": "NebuSec releases seven honeypots that can compromise a visiting pentest agent.",
+          "evidence_ids": [
+            "ev-20261130-10-artifact-evidence"
+          ],
+          "historical": false,
+          "importance": "major"
+        }
+      ]
     }
   ]
 }
